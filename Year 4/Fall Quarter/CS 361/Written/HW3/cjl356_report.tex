@@ -1,0 +1,188 @@
+% Mark Boady
+% Drexel University 2021
+% CS361 - Homework Questions
+
+%Show Answers
+%\documentclass[addpoints,answers]{exam}
+
+%To Hide Answers
+\documentclass[addpoints]{exam}
+
+
+\usepackage{listings}
+\usepackage{amsmath}
+\usepackage{algpseudocode}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{hyperref}
+\usepackage{logicproof}
+\usepackage{multicol}
+\usepackage{environ}
+\usepackage{xcolor}
+\usepackage{makecell}
+
+%These setting will make the code areas look Pretty
+\lstset{
+	escapechar=~,
+	numbers=left, 
+	%numberstyle=\tiny, 
+	stepnumber=1, 
+	firstnumber=1,
+	%numbersep=5pt,
+	language=C++,
+	stringstyle=\ttfamily,
+	%basicstyle=\footnotesize, 
+	showstringspaces=false,
+	frame=single
+}
+
+
+%Basic Header Information
+\newcommand{\class}[0]{CS 361}
+\newcommand{\week}[0]{}
+\newcommand{\lab}[0]{Homework 03 - Report}
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Start of Document
+
+\begin{document}
+
+%Title Stuff
+\pagestyle{headandfoot}
+\runningheadrule
+\firstpageheader{\class}{\lab}{\week}
+\runningheader{\class}{\lab}{\week}
+\firstpagefooter{}{\thepage}{}
+\runningfooter{}{\thepage}{}
+
+\title{\class{} - \lab{}}
+\author{Caleb Liang}
+\date{\week}
+\maketitle
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Introduction Section
+
+%\section{Overview}
+
+
+%This homework consists of a few theory questions. The focus is on possible scenarios of execution for atomic statements.
+
+%All answers must be {\bf typed} and submitted as a single {\bf PDF}. The PDF must include your name and all questions must be clearly labeled. You do not have to repeat the question text, only label the questions clearly.
+
+%For all algorithm examples, lines that are not given numbers are considered starting conditions and not part of the algorithm. For example, if an algorithm has a local variable that starts at value $x=10$, this might not be given a line number. It is a started condition for the process.
+
+%All lines are assumed to be {\bf atomic statements}. Execution will never context switch in the middle of completing a numbered line.
+
+%When a question says {\bf Explain} that means you may give a essay style answer, you do not need a full proof.
+
+
+%\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\section{Questions}
+
+%This homework is worth \numpoints{} points.
+
+%Set up for Questions
+\begin{questions}
+\qformat{Question \thequestion{} : \totalpoints{} \points \hfill}
+
+
+\question[10]
+
+Provide the timings you collected in tables/plots/etc.
+
+\begin{center}
+\begin{tabular}{| r | r | r | r | r | r |}
+	\hline
+	\multicolumn{6}{| c |}{{\bf Mergesort vs Threaded Mergesort Time Results in Microseconds}} \\ \hline
+	{\bf Array Size} & {\bf Merge} & {\bf TMerge 2} & {\bf TMerge 4} & {\bf TMerge 16} & {\bf TMerge 32} \\ \hline
+    1 & 0 & 0 & 0 & 0 & 0 \\
+    2 & 1 & 455 & 0 & 0 & 0 \\
+    4 & 0 & 248 & 207 & 0 & 0 \\
+    8 & 1 & 160 & 236 & 1 & 0 \\
+    16 & 2 & 155 & 192 & 1635 & 2 \\
+    32 & 4 & 163 & 137 & 1681 & 4975 \\
+    64 & 9 & 946 & 405 & 2901 & 6256 \\
+    128 & 21 & 234 & 210 & 1382 & 4748 \\
+    256 & 44 & 233 & 274 & 1603 & 3694 \\
+    512 & 95 & 263 & 175 & 4141 & 5027 \\
+    1024 & 223 & 489 & 394 & 2273 & 4128 \\
+    2048 & 446 & 478 & 677 & 2098 & 4488 \\
+    4096 & 1003 & 806 & 881 & 1544 & 3277 \\
+    8192 & 2666 & 1552 & 1599 & 2718 & 4184 \\
+    16384 & 4595 & 3193 & 2929 & 2244 & 4163 \\
+    32768 & 9482 & 5515 & 5394 & 4162 & 4687 \\
+    65536 & 21248 & 11214 & 11533 & 6687 & 7748 \\
+    131072 & 43527 & 23226 & 23208 & 12305 & 12975 \\
+    262144 & 88909 & 48069 & 47389 & 25438 & 22309 \\
+    524288 & 189242 & 99937 & 98745 & 51274 & 48467 \\
+    1048576 & 405958 & 212519 & 207899 & 89051 & 91586 \\ \hline
+\end{tabular}
+\end{center}
+
+\vspace{1em}
+
+\question[4]
+
+Did threading improve the speed of sorting? If yes, where do you think the advantage came from? If
+no, what do you think could have caused this?
+
+\vspace{1em}
+
+Yes, threading did improve the speed of sorting. The advantage came from the fact that multiple
+threads were able to sort different sections of the array concurrently, which reduced the overall
+time complexity of the sorting process. By dividing the array into smaller sections and sorting them
+simultaneously instead of sequentially, the threaded version of the algorithm was able to run faster.
+
+But as we can see from the results above, threaded merge sort does not always outperform the
+original merge sort algorithm. This is likely due to the overhead of creating and managing multiple
+threads, which can outweigh the benefits of concurrent execution for smaller arrays. But for larger
+arrays, the benefits of threading become more apparent as the time taken to sort the array decreases
+significantly compared to the original merge sort algorithm. I can also see that as the array size
+increases, having more threads also improves the speed of sorting as long as your machine can handle
+the increased thread count.
+
+\newpage
+
+\question[3]
+
+What was the most difficult part of coding this assignment?
+
+\vspace{1em}
+
+The most difficult part of coding this assignment was figuring out how to properly implement 
+threading into the merge sort algorithm. I started out by dividing the array into sections depending
+on the number of threads available, but I had trouble coding the nested loops to merge the sections
+back together after each thread had sorted its section. I eventually realized that I was better off
+using a recursive approach like the original merge sort algorithm, where each thread would handle
+the sorting of a section and then merge the sorted sections back together but using threads to sort
+each section concurrently until I either ran out of threads or I reached the base case. 
+
+\vspace{1em}
+
+\question[3]
+
+What was the easiest part of coding this assignment?
+
+\vspace{1em}
+
+The easiest part of coding this assignment was implementing the original merge sort algorithm. I already
+had experience coding merge sort from previous classes and the algorithm was already provided in
+pseudocode in the assignment instructions, so I was able to quickly implement the original merge sort
+algorithm before moving on to the threaded version.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% End of Document
+
+
+\end{questions}
+\end{document}

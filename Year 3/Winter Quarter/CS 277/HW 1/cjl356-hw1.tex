@@ -1,0 +1,409 @@
+\documentclass[12pt]{article}
+
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{fancyhdr}
+\usepackage{csquotes}
+
+\setlength{\headheight}{15pt}
+\addtolength{\topmargin}{-3pt}
+\pagestyle{fancy}
+\setlist[enumerate,1]{itemsep=1em, leftmargin=1em}
+\setlist[enumerate,2]{parsep=1em}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\lhead{Caleb Liang}
+\chead{CS 277 Homework 1}
+\rhead{February 12, 2025}
+
+\cfoot{\thepage}
+
+\begin{document}
+\begin{enumerate}
+
+\item Use the definitions of Big-O and Big-Omega (or, the combined definition from CLRS) to prove
+the following statements. If a statement isn't true, show that.
+\begin{enumerate}
+\item $17n^3 + 4n^2\cos n + 7n + 12 \in \text{O}(n^3)$
+    
+To prove this, we must show that:
+\[
+17n^3 + 4n^2\cos n + 7n + 12 \leq c_2 n^3, \quad \forall n \geq n_0
+\]
+for some constants \( c_2 \) and \( n_0 \):
+\begin{align}
+    17n^3 &\leq 17n^3 &\quad \forall n \geq 0, &\qquad\qquad\\
+    |\cos n| \leq 1 \implies 4n^2\cos n &\leq 4n^3 &\quad \forall n \geq 0, &\qquad\qquad\qquad\\
+    7n &\leq 7n^3 &\quad \forall n \geq 0, &\qquad\qquad\\
+    12 &\leq 12n^3 &\quad \forall n \geq 1. &\qquad\qquad\\
+    17n^3 + 4n^2\cos n + 7n + 12 &\leq 40n^3 &\quad \forall n \geq 1. &\qquad\qquad
+\end{align}
+
+Therefore, setting \( c_2 = 40 \) and \( n_0 = 1 \), we can conclude:
+\[
+17n^3 + 4n^2\cos n + 7n + 12 \in \text{O}(n^3).
+\]
+
+\setcounter{equation}{0}
+
+\item $42n^2 + 18n - 121 \in \Theta(n^2)$
+
+To prove this, we must show that $42n^2 + 18n - 121 \in \text{O}(n^2)$ and $42n^2 + 18n - 121 
+\in \Omega(n^2)$.
+
+If $42n^2 + 18n - 121 \in \text{O}(n^2)$, then $42n^2 + 18n - 121 \leq c_2 n^2$ for some constants
+$c_2$ and $n_0$:
+\begin{align}
+    42n^2 &\leq 42n^2 &\quad \forall n \geq 0, &\qquad\qquad\\
+    18n &\leq 18n^2 &\quad \forall n \geq 0, &\qquad\qquad\\
+    42n^2 + 18n - 121 &\leq 70n^2 &\quad \forall n \geq 0. &\qquad\qquad
+\end{align}
+Thus, setting $c_2 = 79$ and $n_0 = 0$, we have shown that $42n^2 + 18n - 121 \in \text{O}(n^2)$.
+
+If $42n^2 + 18n - 121 \in \Omega(n^2)$, then $42n^2 + 18n - 121 \geq c_1 n^2$ for some constants
+$c_1$ and $n_0$:
+\begin{align}
+    42n^2 &\geq 42n^2 &\quad \forall n \geq 0, &\qquad\qquad\\
+    42n^2 + 18n &\geq 42n^2 &\quad \forall n \geq 0, &\qquad\qquad\\
+    18n &\geq 121 &\quad \forall n \geq 7, &\qquad\qquad\\
+    42n^2 + 18n - 121 &\geq 42n^2 &\quad \forall n \geq 7. &\qquad\qquad
+\end{align}
+Thus, setting $c_1 = 42$ and $n_0 = 7$, we have shown that $42n^2 + 18n - 121 \in \Omega(n^2)$.
+
+Therefore, we have proven that $42n^2 + 18n - 121 \in \Theta(n^2)$.
+
+\setcounter{equation}{0}
+
+\item $27n^2 \sqrt{n} + 12n^2 + 3n + 7 \in \Theta(n^2)$
+
+To prove this, we must show that $27n^2 \sqrt{n} + 12n^2 + 3n + 7 \in \text{O}(n^2)$ and $27n^2
+\sqrt{n} + 12n^2 + 3n + 7 \in \Omega(n^2)$.
+
+If $27n^2 \sqrt{n} + 12n^2 + 3n + 7 \in \text{O}(n^2)$, then $27n^2 \sqrt{n} + 12n^2 + 3n + 7 \leq
+c_2 n^2$ for some constants $c_2$ and $n_0$:
+\begin{align}
+    n^2 \sqrt{n} + 12n^2 + 3n + 7 &\leq c_2n^2 &\quad \forall n_0 \geq 0, &\qquad\qquad\\
+    27n^2 \sqrt{n} &\leq c_2n^2 &\quad \forall n_0 \geq 0, &\qquad\qquad\\
+    27\sqrt{n} &\leq c_2 &\quad \text{contradiction}. &\qquad\qquad
+\end{align}
+Since we reached a contradiction, that means $27n^2 \sqrt{n} + 12n^2 + 3n + 7 \notin \text{O}(n^2)$. 
+
+Therefore, by the definition of $\Theta$, we can conclude that $27n^2 \sqrt{n} + 12n^2 + 3n + 7 
+\notin \Theta(n^2)$.
+
+\end{enumerate}
+
+\setcounter{equation}{0}
+
+\item Use asymptotic ratios of functions to show the following:
+\begin{enumerate}
+\item $3n^2 + 5 \notin \Theta(n^3)$
+    
+To prove this, we must show that:
+\[
+\lim_{n \to \infty} \frac{3n^2 + 5}{n^3} \neq c
+\]
+for any constant $c \neq 0$. Taking the limit:
+\[
+\lim_{n \to \infty} \frac{3n^2 + 5}{n^3} = \lim_{n \to \infty} \frac{3n^2}{n^3} + \lim_{n \to 
+\infty} \frac{5}{n^3} = \lim_{n \to \infty} \frac{3}{n} = 0
+\]
+Therefore, $3n^2 + 5 \notin \Theta(n^3)$.
+
+\item $5n^3 \lg n + 7n^2 + 57 \in \omega(n^3)$
+
+To prove this, we must show that:
+\[
+\lim_{n \to \infty} \frac{5n^3 \lg n + 7n^2 + 57}{n^3} = \infty
+\]
+
+Taking the limit:
+\[
+\lim_{n \to \infty} \frac{5n^3 \lg n + 7n^2 + 57}{n^3} = \lim_{n \to \infty} \left( 5\lg n + \frac
+{7n^2}{n^3} + \frac{57}{n^3} \right) = \lim_{n \to \infty} 5\lg n = \infty
+\]
+Therefore, $5n^3 \lg n + 7n^2 + 57 \in \omega(n^3)$.
+
+\end{enumerate}
+
+\newpage
+
+\item Use Induction to prove the following statements:
+\begin{enumerate}
+\item $\sum_{i=1}^{m} \frac{1}{i(i+1)} = \frac{m}{m+1}$
+
+\textbf{Base Case:} For $m = 1$:
+\begin{align}
+    \sum_{i=1}^{1} \frac{1}{i(i+1)} &= \frac{1}{1+1} \qquad\qquad\\
+    \frac{1}{2} &= \frac{1}{2}
+\end{align}
+The base case holds since both sides are equal.
+
+\textbf{Inductive Hypothesis:} Assume the statement holds for $m = k$:
+\[
+\sum_{i=1}^{k} \frac{1}{i(i+1)} = \frac{k}{k+1}
+\]
+
+\textbf{Inductive Case:} Prove the statement holds for $m = k + 1$:
+\begin{align}
+    \sum_{i=1}^{k+1} \frac{1}{i(i+1)} &= \frac{k+1}{(k+1)+1} \qquad\qquad\qquad\\
+    \sum_{i=1}^{k} \frac{1}{i(i+1)} + \frac{1}{(k+1)(k+2)} &= \frac{k+1}{k+2}\\
+    (\text{IH}) \qquad\frac{k}{k+1} + \frac{1}{(k+1)(k+2)} &= \frac{k+1}{k+2}\\
+    \frac{k(k+2) + 1}{(k+1)(k+2)} &= \frac{k+1}{k+2}\\
+    \frac{k^2 + 2k + 1}{(k+1)(k+2)} &= \frac{k+1}{k+2}\\
+    \frac{(k+1)^2}{(k+1)(k+2)} &= \frac{k+1}{k+2}\\
+    \frac{k+1}{k+2} &= \frac{k+1}{k+2}
+\end{align}
+The inductive case holds since both sides are equal.
+
+Therefore, by induction, the formula
+\[
+\sum_{i=1}^{m} \frac{1}{i(i+1)} = \frac{m}{m+1}
+\]
+is true for all $m \ge 1$.
+
+\setcounter{equation}{0}
+
+\item $\sum_{i=1}^{m} (4i - 1) = m(2m + 1)$
+
+\textbf{Base Case:} For $m = 1$:
+\begin{align}
+    \sum_{i=1}^{1} (4i - 1) &= 1(2(1) + 1) \qquad\quad\\
+    4 - 1 &= 2 + 1\\
+    3 &= 3
+\end{align}
+The base case holds since both sides are equal.
+
+\textbf{Inductive Hypothesis:} Assume the statement holds for $m = k$:
+\[
+    \sum_{i=1}^{k} (4i - 1) = k(2k + 1)
+\]
+
+\textbf{Inductive Case:} Prove the statement holds for $m = k + 1$:
+\begin{align}
+    \sum_{i=1}^{k + 1} (4i - 1) &= (k + 1)(2(k + 1) + 1) \qquad\qquad\qquad\\
+    \sum_{i=1}^{k} (4i - 1) + 4k + 3 &= (k + 1)(2k + 3)\\
+    (\text{IH}) \qquad k(2k + 1) + 4k + 3 &= (k + 1)(2k + 3)\\
+    2k^2 + k + 4k + 3 &= (k + 1)(2k + 3)\\
+    2k^2 + 5k + 3 &= (k + 1)(2k + 3)\\
+    (k + 1)(2k + 3) &= (k + 1)(2k + 3)
+\end{align}
+The inductive case holds since both sides are equal.
+
+Therefore, by induction, the formula
+\[
+    \sum_{i=1}^{m} (4i - 1) = m(2m + 1)
+\]
+is true for all $m \ge 1$.
+
+\end{enumerate}
+
+\setcounter{equation}{0}
+
+\item Consider De Morgan's Law for sets $A$ and $B$:
+\[
+\overline{A \cup B} = \overline{A} \cap \overline{B}
+\]
+Use induction to show the generalised result:
+\[
+\overline{A_1 \cup A_2 \cup \cdots \cup A_n} = \overline{A_1} \cap \overline{A_2} \cap \cdots 
+\cap \overline{A_n}
+\]
+
+\textbf{Base Case:} For \( n = 2 \), De Morgan’s Law states:
+\begin{align}
+\overline{A_1 \cup A_2} = \overline{A_1} \cap \overline{A_2}
+\end{align}
+This is given as a known fact so our base case holds.
+
+\textbf{Inductive Hypothesis:} Assume that the statement holds for \( n = k \):
+\[
+\overline{A_1 \cup A_2 \cup \dots \cup A_k} = \overline{A_1} \cap \overline{A_2} \cap \dots \cap 
+\overline{A_k}.
+\]
+
+\textbf{Inductive Case:} Prove that the statement holds for \( n = k+1 \):
+\begin{align}
+    \overline{A_1 \cup A_2 \cup \dots \cup A_k \cup A_{k+1}} &= \overline{A_1} \cap \overline{A_2} 
+    \cap \dots \cap \overline{A_k} \cap \overline{A_{k+1}}\\
+    \overline{(A_1 \cup A_2 \cup \dots \cup A_k) \cup A_{k+1}} &= \overline{A_1} \cap \overline{A_2} 
+    \cap \dots \cap \overline{A_k} \cap \overline{A_{k+1}}\\
+    \overline{A_1 \cup A_2 \cup \dots \cup A_k} \cap \overline{A_{k+1}} &= \overline{A_1} \cap 
+    \overline{A_2} \cap \dots \cap \overline{A_k} \cap \overline{A_{k+1}}\\
+    (\text{IH}) \qquad \overline{A_1} \cap \overline{A_2} \cap \dots \cap \overline{A_k} \cap 
+    \overline{A_{k+1}} &= \overline{A_1} \cap \overline{A_2} \cap \dots \cap \overline{A_k} \cap 
+    \overline{A_{k+1}}\qquad\qquad\quad
+\end{align}
+The inductive case holds since both sides are equal.
+
+Therefore, by induction, the generalised result
+\[
+\overline{A_1 \cup A_2 \cup \cdots \cup A_n} = \overline{A_1} \cap \overline{A_2} \cap \cdots 
+\cap \overline{A_n}
+\]
+is true for all $n \ge 2$.
+
+\setcounter{equation}{0}
+
+\item Consider the following loop:
+\vspace{-10pt}
+\begin{verbatim}
+function pow(x: integer, e: integer) : integer
+    r <- 1
+    b <- x
+    y <- e
+    while y > 0 do
+        if y % 2 = 1 then
+            r <- r * b
+        y <- y / 2
+        b <- b * b
+    return r
+\end{verbatim}
+Returns $x^e$, given integers $x$ and $e, e \ge 0$.
+
+\begin{enumerate}
+\item Show that at the loop test, line 11, $rby = x^e$.
+    
+\textbf{Base Case:}  
+Initially, before entering the loop:
+\[
+r = 1, \quad b = x, \quad y = e.
+\]
+Thus, we check the invariant:
+\[
+r \cdot b^y = 1 \cdot x^e = x^e.
+\]
+So, the invariant holds at the beginning.
+
+\textbf{Inductive Hypothesis:} Assume that after some \( k \) iterations of the loop, the 
+invariant holds:
+\[
+r \cdot b^y = x^e.
+\]
+
+\textbf{Inductive Case:}  
+Consider the next iteration of the loop. 
+
+The update rules inside the loop depend on whether \( y \) is odd or even:
+
+- If \( y \) is odd, then the update rules are:
+  \[
+  r \gets r \cdot b, \quad y \gets \lfloor y / 2 \rfloor, \quad b \gets b^2.
+  \]
+  Before updating \( r \), we have:
+  \[
+  r \cdot b^y = x^e.
+  \]
+  Multiplying both sides by \( b \) (which is valid since \( y \) is odd and at least 1):
+  \[
+  (r \cdot b) \cdot b^{y-1} = x^e.
+  \]
+  After updating \( y \), we have \( y' = \lfloor y/2 \rfloor \), so we rewrite:
+  \[
+  r' \cdot b'^{y'} = (r \cdot b) \cdot (b^2)^{\lfloor \frac{y}{2} \rfloor}.
+  \]
+  Since \( b^2 \) replaces \( b \), this simplifies back to:
+  \[
+  r' \cdot (b')^{y'} = x^e.
+  \]
+  Thus, the invariant holds.
+
+- If \( y \) is even, then we only update:
+  \[
+  y \gets y / 2, \quad b \gets b^2.
+  \]
+  The invariant before updating is:
+  \[
+  r \cdot b^y = x^e.
+  \]
+  Since \( y' = y/2 \) and \( b' = b^2 \), we rewrite:
+  \[
+  r \cdot (b^2)^{\lfloor \frac{y}{2} \rfloor} = r \cdot b^y = x^e.
+  \]
+  Again, the invariant holds.
+
+Therefore, by induction, the invariant holds at every iteration.
+
+\item Use your result from the previous question to conclude that the function returns $x^e$.
+
+At the end of the loop, \( y = 0 \), so:
+\[
+r \cdot b^0 = x^e.
+\]
+Since \( b^0 = 1 \), we get:
+\[
+r = x^e.
+\]
+Thus, the function correctly returns \( x^e \).
+
+\end{enumerate}
+
+\item Consider the set $S$: \\
+\hspace*{1.5cm} 1. \( a \in S \) \\  
+\hspace*{1.5cm} 2. \( x \in S \implies bbxbb \in S \)
+
+\begin{enumerate}
+\item Show that all strings in $S$ are of odd length.
+
+\textbf{Base Case:}  
+The initial string in \( S \) is \( a \), which has length \( 1 \), an odd number.
+
+\textbf{Inductive Hypothesis:}  
+Suppose that for some \( x \in S \), the length of \( x \) is odd.
+
+\textbf{Inductive Case:}  
+By the second rule of \( S \), if \( x \in S \), then \( bbxbb \in S \). The length of \( bbxbb \) 
+is:
+\[
+|bbxbb| = |bb| + |x| + |bb| = 2 + |x| + 2 = |x| + 4.
+\]
+Since we assumed \( |x| \) is odd (by the IH), adding 4 preserves odd parity. Thus, \( |bbxbb| \) 
+is also odd.
+
+By induction, all strings in \( S \) have odd length.
+
+\item Show that all strings in $S$ are of the form $b^iab^i$, where $i \in \{0, 2, 4, 6, 8, \ldots\}$.
+
+\textbf{Base Case:}  
+The initial string in \( S \) is \( a \), which can be written as \( b^0 a b^0 \), where \( i = 0 
+\), an even number.
+
+\textbf{Inductive Hypothesis:}  
+Assume that for some \( x \in S \), we can write \( x = b^k a b^k \) where \( k \) is even.
+
+\textbf{Inductive Step:}  
+By the second rule, the new string formed is:
+\[
+bbxbb = bb(b^k a b^k)bb.
+\]
+Rearranging, we get:
+\[
+bb b^k a b^k bb = b^{k+2} a b^{k+2}.
+\]
+Since \( k \) is even, \( k+2 \) is also even.
+
+By induction, all strings in \( S \) are of the form \( b^i a b^i \) where \( i \) is even.
+
+\end{enumerate}
+
+\item Write an unambiguous grammar for Boolean Expressions. The operators, in order of decreasing
+precedence, are !, *, and +. They associate left-to-right. There are 2 literals, true and false.
+Let single, uppercase letters be variables.
+\begin{align}
+    \langle\text{Expression}\rangle &\to \langle\text{Expression}\rangle + \langle\text{Term}
+    \rangle \mid \langle\text{Term}\rangle \\
+    \langle\text{Term}\rangle &\to \langle\text{Term}\rangle * \langle\text{Factor}\rangle 
+    \mid \langle\text{Factor}\rangle \\
+    \langle\text{Factor}\rangle &\to \,\, !\langle\text{Factor}\rangle \mid \langle\text{Primary}
+    \rangle \\
+    \langle\text{Primary}\rangle &\to \text{true} \mid \text{false} \mid \langle\text{Variable}
+    \rangle \mid (\langle\text{Expression}\rangle) \\
+    \langle\text{Variable}\rangle &\to A \mid B \mid C \mid \dots \mid Z
+\end{align}
+
+\setcounter{equation}{0}
+
+\end{enumerate}
+\end{document}

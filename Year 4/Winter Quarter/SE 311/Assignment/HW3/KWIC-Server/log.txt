@@ -1,0 +1,2 @@
+Total search requests: 2
+Successful search requests: 1

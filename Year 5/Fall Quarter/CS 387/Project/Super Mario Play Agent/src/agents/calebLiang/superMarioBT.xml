@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Children are ordered left to right, matching Super_Mario_BT.drawio. -->
+<selector>
+    <sequence>
+        <condition>HoleAhead</condition>
+        <selector>
+            <sequence>
+                <condition>CanJumpOverHole</condition>
+                <action>JumpOverHole</action>
+            </sequence>
+            <sequence>
+                <condition>CanJumpToPlatform</condition>
+                <action>JumpToPlatform</action>
+            </sequence>
+            <action>RunLeft</action>
+        </selector>
+    </sequence>
+    <sequence>
+        <condition>EnemyAhead</condition>
+        <selector>
+            <sequence>
+                <condition>CanFireball</condition>
+                <action>Fireball</action>
+            </sequence>
+            <sequence>
+                <condition>CanStompEnemy</condition>
+                <action>StompEnemy</action>
+            </sequence>
+            <sequence>
+                <condition>CanJumpOverEnemy</condition>
+                <action>JumpOverEnemy</action>
+            </sequence>
+            <action>RunLeft</action>
+        </selector>
+    </sequence>
+    <sequence>
+        <condition>ObstacleAhead</condition>
+        <action>JumpObstacle</action>
+    </sequence>
+    <sequence>
+        <!-- Existing condition targets question-mark boxes only. -->
+        <condition>RewardBoxClaimable</condition>
+        <action>HitRewardBox</action>
+    </sequence>
+    <sequence>
+        <condition>CoinReachable</condition>
+        <action>MoveToCoin</action>
+    </sequence>
+    <action>RunRight</action>
+</selector>

@@ -1,0 +1,10 @@
+Runtime Table | Trial 1  | Trial 2  | Trial 3  
+--------------|----------|----------|----------
+client-cc3    | 0.006380 | 0.009444 | 0.005176  
+client-ka3    | 0.001594 | 0.001990 | 0.002012 
+
+As we can see from the timing results, the keep alive version of the HTTP client consistently outperforms the 
+close connection version across all trials. The average runtime of the keep alive version is significantly 
+lower than that of the close connection version, showing that reusing the same connection for multiple requests
+is more efficient than opening and closing a new connection for each request because it removes the additional
+overhead caused by multiple TCP connection establishments.

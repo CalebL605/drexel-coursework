@@ -1,0 +1,3 @@
+Hello, I just wanted to say that the place my serialized files are stored are in the "serialSave" folder. Inside that folder there will be four folders, one to store the surveys, one to store the tests, one to store survey responses, and the last one to store test responses. Inside the survey and test folder you will find the two sample files each that I provided. Inside the two response folders, you will see more folders because I decided to separate the responses of different surveys for organization purposes. Inside those folders, you will find some sample response files.
+
+Everything should work fine and my code should not crash or quit unexpectedly.

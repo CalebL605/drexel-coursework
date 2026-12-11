@@ -1,0 +1,98 @@
+<h1>User Management</h1>
+
+{{#if success}}
+    <div class="alert alert-success">{{success}}</div>
+{{/if}}
+
+{{#if error}}
+    <div class="alert alert-danger">{{error}}</div>
+{{/if}}
+
+<!-- Filter Form -->
+<form method="GET" class="mb-4">
+    <div class="row g-3">
+        <div class="col-md-4">
+            <input type="text" class="form-control" name="search" placeholder="Search users..." value="{{filters.search}}">
+        </div>
+        <div class="col-md-3">
+            <select class="form-select" name="role">
+                <option value="">All Roles</option>
+                <option value="0" {{#eq filters.role '0'}}selected{{/eq}}>Viewer</option>
+                <option value="1" {{#eq filters.role '1'}}selected{{/eq}}>Submitter</option>
+                <option value="2" {{#eq filters.role '2'}}selected{{/eq}}>Editor</option>
+                <option value="3" {{#eq filters.role '3'}}selected{{/eq}}>Admin</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select class="form-select" name="active">
+                <option value="">All Status</option>
+                <option value="1" {{#eq filters.active '1'}}selected{{/eq}}>Active</option>
+                <option value="0" {{#eq filters.active '0'}}selected{{/eq}}>Inactive</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-outline-primary w-100">
+                <i class="fas fa-search"></i> Filter
+            </button>
+        </div>
+    </div>
+</form>
+
+{{#if users.length}}
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Permissions</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each users}}
+                    <tr {{#unless active}}class="table-secondary"{{/unless}}>
+                        <td>{{firstName}} {{lastName}}</td>
+                        <td>{{email}}</td>
+                        <td>
+                            {{#eq permissions 0}}Viewer{{/eq}}
+                            {{#eq permissions 1}}Submitter{{/eq}}
+                            {{#eq permissions 2}}Editor{{/eq}}
+                            {{#eq permissions 3}}Admin{{/eq}}
+                        </td>
+                        <td>
+                            {{#if active}}
+                                <span class="badge bg-success">Active</span>
+                            {{else}}
+                                <span class="badge bg-secondary">Inactive</span>
+                            {{/if}}
+                        </td>
+                        <td>{{formatDate created}}</td>
+                        <td>
+                            <div class="btn-group btn-group-sm">
+                                <a href="/admin/home/USER/edit" class="btn btn-outline-primary">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                {{#unless (eq userID ../user.userID)}}
+                                    <form method="POST" action="/admin/home/USER/delete" class="d-inline">
+                                        <button type="submit" class="btn btn-outline-danger" onclick="return confirm('Delete this user? This action cannot be undone.')">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
+                                {{/unless}}
+                            </div>
+                        </td>
+                    </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+{{else}}
+    <div class="text-center py-5">
+        <i class="fas fa-users text-muted" style="font-size: 3rem;"></i>
+        <h3 class="mt-3 text-muted">No users found</h3>
+        <p class="text-muted">No users match your current filter criteria.</p>
+    </div>
+{{/if}}

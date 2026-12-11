@@ -1,0 +1,68 @@
+name:          lambda
+version:       0.1
+cabal-version: >= 1.10
+
+build-type: Simple
+
+library
+  exposed-modules:
+    Eval
+    Lambda
+    ParseLambda
+    Parsing
+    Pretty
+    Subst
+
+  build-depends:
+    base       >= 4 && < 5,
+    containers >= 0.6 && < 0.7
+
+  hs-source-dirs: src
+
+  default-language: Haskell2010
+
+  ghc-options: -Wall
+
+executable lambda
+  main-is: Main.hs
+
+  other-modules:
+    Eval
+    Lambda
+    ParseLambda
+    Parsing
+    Pretty
+    Subst
+
+  build-depends:
+    base       >= 4 && < 5,
+    containers >= 0.6 && < 0.7
+
+  hs-source-dirs: src
+
+  default-language: Haskell2010
+
+  ghc-options: -Wall
+
+test-suite spec
+  type:    exitcode-stdio-1.0
+  main-is: Spec.hs
+
+  hs-source-dirs: test
+
+  other-modules:
+    LambdaSpec
+    TestUtil
+
+  build-depends:
+    lambda,
+    base       >= 4   && < 5,
+    hspec      >= 2.10 && < 2.11,
+    QuickCheck >= 2.13 && < 2.15,
+    lifted-async
+
+  default-language: Haskell2010
+
+  ghc-options:
+    -fno-omit-yields
+    -rtsopts

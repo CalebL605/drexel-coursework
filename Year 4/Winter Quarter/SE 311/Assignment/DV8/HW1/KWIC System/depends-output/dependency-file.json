@@ -1,0 +1,1539 @@
+{
+  "schemaVersion" : "1.0",
+  "name" : "dependency-file-sdsm",
+  "variables" : [ "Alphabetizer/Alphabetizer.java", "Alphabetizer/AscendingAlphabetizer.java", "Controller/CommandProcessor.java", "Controller/SystemConfig.java", "Controller/SystemFactory.java", "Function/IndexGeneration.java", "Function/KWIC.java", "Function/KeywordSearch.java", "Input/InputReader.java", "Input/TextInputReader.java", "Main.java", "Model/KeywordIndex.java", "Model/Line.java", "Output/ConsoleOutputWriter.java", "Output/OutputWriter.java" ],
+  "cells" : [ {
+    "src" : 1,
+    "dest" : 11,
+    "values" : {
+      "Import" : 1.0
+    },
+    "details" : [ {
+      "src" : {
+        "object" : "Alphabetizer\\AscendingAlphabetizer.java",
+        "file" : "Alphabetizer/AscendingAlphabetizer.java",
+        "type" : "file",
+        "lineNumber" : 0
+      },
+      "dest" : {
+        "object" : "Model.KeywordIndex",
+        "file" : "Model/KeywordIndex.java",
+        "type" : "type",
+        "lineNumber" : 5
+      },
+      "type" : "Import"
+    } ]
+  }, {
+    "src" : 1,
+    "dest" : 12,
+    "values" : {
+      "Import" : 1.0
+    },
+    "details" : [ {
+      "src" : {
+        "object" : "Alphabetizer\\AscendingAlphabetizer.java",
+        "file" : "Alphabetizer/AscendingAlphabetizer.java",
+        "type" : "file",
+        "lineNumber" : 0
+      },
+      "dest" : {
+        "object" : "Model.Line",
+        "file" : "Model/Line.java",
+        "type" : "type",
+        "lineNumber" : 3
+      },
+      "type" : "Import"
+    } ]
+  }, {
+    "src" : 7,
+    "dest" : 12,
+    "values" : {
+      "Call" : 1.0,
+      "Import" : 1.0,
+      "Create" : 1.0,
+      "Use" : 1.0,
+      "Parameter" : 1.0
+    },
+    "details" : [ {
+      "src" : {
+        "object" : "Function.KeywordSearch.runKeywordSearch",
+        "file" : "Function/KeywordSearch.java",
+        "type" : "function",
+        "lineNumber" : 25
+      },
+      "dest" : {
+        "object" : "Model.Line",
+        "file" : "Model/Line.java",
+        "type" : "type",
+        "lineNumber" : 3
+      },
+      "type" : "Call"
+    }, {
+      "src" : {
+        "object" : "Function\\KeywordSearch.java",
+        "file" : "Function/KeywordSearch.java",
+        "type" : "file",
+        "lineNumber" : 0
+      },
+      "dest" : {
+        "object" : "Model.Line",
+        "file" : "Model/Line.java",
+        "type" : "type",
+        "lineNumber" : 3
+      },
+      "type" : "Import"
+    }, {
+      "src" : {
+        "object" : "Function.KeywordSearch.runKeywordSearch",
+        "file" : "Function/KeywordSearch.java",
+        "type" : "function",
+        "lineNumber" : 25
+      },
+      "dest" : {
+        "object" : "Model.Line",
+        "file" : "Model/Line.java",
+        "type" : "type",
+        "lineNumber" : 3
+      },
+      "type" : "Create"
+    }, {
+      "src" : {
+        "object" : "Function.KeywordSearch.runKeywordSearch.keywordLines",
+        "file" : "Function/KeywordSearch.java",
+        "type" : "var",
+        "lineNumber" : 14
+      },
+      "dest" : {
+        "object" : "Model.Line",
+        "file" : "Model/Line.java",
+        "type" : "type",
+        "lineNumber" : 3
+      },
+      "type" : "Use"
+    }, {
+      "src" : {
+        "object" : "Function.KeywordSearch.runKeywordSearch.keywordLines",
+        "file" : "Function/KeywordSearch.java",
+        "type" : "var",
+        "lineNumber" : 3
+      },
+      "dest" : {
+        "object" : "Model.Line",
+        "file" : "Model/Line.java",
+        "type" : "type",
+        "lineNumber" : 3
+      },
+      "type" : "Parameter"
+    } ]
+  }, {
+    "src" : 6,
+    "dest" : 0,
+    "values" : {
+      "Call" : 1.0,
+      "Import" : 1.0,
+      "Use" : 1.0,
+      "Parameter" : 1.0,
+      "Contain" : 1.0
+    },
+    "details" : [ {
+      "src" : {
+        "object" : "Function.KWIC.runKWIC",
+        "file" : "Function/KWIC.java",
+        "type" : "function",
+        "lineNumber" : 29
+      },
+      "dest" : {
+        "object" : "Alphabetizer.Alphabetizer.alphabetizeLines",
+        "file" : "Alphabetizer/Alphabetizer.java",
+        "type" : "function",
+        "lineNumber" : 11
+      },
+      "type" : "Call"
+    }, {
+      "src" : {
+        "object" : "Function\\KWIC.java",
+        "file" : "Function/KWIC.java",
+        "type" : "file",
+        "lineNumber" : 0
+      },
+      "dest" : {
+        "object" : "Alphabetizer.Alphabetizer",
+        "file" : "Alphabetizer/Alphabetizer.java",
+        "type" : "type",
+        "lineNumber" : 9
+      },
+      "type" : "Import"
+    }, {
+      "src" : {
+        "object" : "Function.KWIC.KWIC",
+        "file" : "Function/KWIC.java",
+        "type" : "function",
+        "lineNumber" : 15
+      },
+      "dest" : {
+        "object" : "Alphabetizer.Alphabetizer",
+        "file" : "Alphabetizer/Alphabetizer.java",
+        "type" : "type",
+        "lineNumber" : 9
+      },
+      "type" : "Use"
+    }, {
+      "src" : {
+        "object" : "Function.KWIC.KWIC",
+        "file" : "Function/KWIC.java",
+        "type" : "function",
+        "lineNumber" : 14
+      },
+      "dest" : {
+        "object" : "Alphabetizer.Alphabetizer",
+        "file" : "Alphabetizer/Alphabetizer.java",
+        "type" : "type",
+        "lineNumber" : 9
+      },
+      "type" : "Parameter"
+    }, {
+      "src" : {
+        "object" : "Function.KWIC",
+        "file" : "Function/KWIC.java",
+        "type" : "type",
+        "lineNumber" : 11
+      },
+      "dest" : {
+        "object" : "Alphabetizer.Alphabetizer",
+        "file" : "Alphabetizer/Alphabetizer.java",
+        "type" : "type",
+        "lineNumber" : 9
+      },
+      "type" : "Contain"
+    } ]
+  }, {
+    "src" : 4,
+    "dest" : 14,
+    "values" : {
+      "Return" : 1.0
+    },
+    "details" : [ {
+      "src" : {
+        "object" : "Controller.SystemFactory.createOutputWriter",
+        "file" : "Controller/SystemFactory.java",
+        "type" : "function",
+        "lineNumber" : 32
+      },
+      "dest" : {
+        "object" : "Output.OutputWriter",
+        "file" : "Output/OutputWriter.java",
+        "type" : "type",
+        "lineNumber" : 8
+      },
+      "type" : "Return"
+    } ]
+  }, {
+    "src" : 5,
+    "dest" : 0,
+    "values" : {
+      "Call" : 1.0,
+      "Import" : 1.0,
+      "Use" : 1.0,
+      "Parameter" : 1.0,
+      "Contain" : 1.0
+    },
+    "details" : [ {
+      "src" : {
+        "object" : "Function.IndexGeneration.runIndexGeneration",
+        "file" : "Function/IndexGeneration.java",
+        "type" : "function",
+        "lineNumber" : 32
+      },
+      "dest" : {
+        "object" : "Alphabetizer.Alphabetizer.alphabetizeIndices",
+        "file" : "Alphabetizer/Alphabetizer.java",
+        "type" : "function",
+        "lineNumber" : 14
+      },
+      "type" : "Call"
+    }, {
+      "src" : {
+        "object" : "Function\\IndexGeneration.java",
+        "file" : "Function/IndexGeneration.java",
+        "type" : "file",
+        "lineNumber" : 0
+      },
+      "dest" : {
+        "object" : "Alphabetizer.Alphabetizer",
+        "file" : "Alphabetizer/Alphabetizer.java",
+        "type" : "type",
+        "lineNumber" : 9
+      },
+      "type" : "Import"
+    }, {
+      "src" : {
+        "object" : "Function.IndexGeneration.IndexGeneration",
+        "file" : "Function/IndexGeneration.java",
+        "type" : "function",
+        "lineNumber" : 15
+      },
+      "dest" : {
+        "object" : "Alphabetizer.Alphabetizer",
+        "file" : "Alphabetizer/Alphabetizer.java",
+        "type" : "type",
+        "lineNumber" : 9
+      },
+      "type" : "Use"
+    }, {
+      "src" : {
+        "object" : "Function.IndexGeneration.IndexGeneration",
+        "file" : "Function/IndexGeneration.java",
+        "type" : "function",
+        "lineNumber" : 14
+      },
+      "dest" : {
+        "object" : "Alphabetizer.Alphabetizer",
+        "file" : "Alphabetizer/Alphabetizer.java",
+        "type" : "type",
+        "lineNumber" : 9
+      },
+      "type" : "Parameter"
+    }, {
+      "src" : {
+        "object" : "Function.IndexGeneration",
+        "file" : "Function/IndexGeneration.java",
+        "type" : "type",
+        "lineNumber" : 11
+      },
+      "dest" : {
+        "object" : "Alphabetizer.Alphabetizer",
+        "file" : "Alphabetizer/Alphabetizer.java",
+        "type" : "type",
+        "lineNumber" : 9
+      },
+      "type" : "Contain"
+    } ]
+  }, {
+    "src" : 4,
+    "dest" : 13,
+    "values" : {
+      "Call" : 1.0,
+      "Create" : 1.0
+    },
+    "details" : [ {
+      "src" : {
+        "object" : "Controller.SystemFactory.createOutputWriter",
+        "file" : "Controller/SystemFactory.java",
+        "type" : "function",
+        "lineNumber" : 37
+      },
+      "dest" : {
+        "object" : "Output.ConsoleOutputWriter",
+        "file" : "Output/ConsoleOutputWriter.java",
+        "type" : "type",
+        "lineNumber" : 8
+      },
+      "type" : "Call"
+    }, {
+      "src" : {
+        "object" : "Controller.SystemFactory.createOutputWriter",
+        "file" : "Controller/SystemFactory.java",
+        "type" : "function",
+        "lineNumber" : 37
+      },
+      "dest" : {
+        "object" : "Output.ConsoleOutputWriter",
+        "file" : "Output/ConsoleOutputWriter.java",
+        "type" : "type",
+        "lineNumber" : 8
+      },
+      "type" : "Create"
+    } ]
+  }, {
+    "src" : 2,
+    "dest" : 0,
+    "values" : {
+      "Import" : 1.0,
+      "Parameter" : 1.0
+    },
+    "details" : [ {
+      "src" : {
+        "object" : "Controller\\CommandProcessor.java",
+        "file" : "Controller/CommandProcessor.java",
+        "type" : "file",
+        "lineNumber" : 0
+      },
+      "dest" : {
+        "object" : "Alphabetizer.Alphabetizer",
+        "file" : "Alphabetizer/Alphabetizer.java",
+        "type" : "type",
+        "lineNumber" : 9
+      },
+      "type" : "Import"
+    }, {
+      "src" : {
+        "object" : "Controller.CommandProcessor.CommandProcessor",
+        "file" : "Controller/CommandProcessor.java",
+        "type" : "function",
+        "lineNumber" : 20
+      },
+      "dest" : {
+        "object" : "Alphabetizer.Alphabetizer",
+        "file" : "Alphabetizer/Alphabetizer.java",
+        "type" : "type",
+        "lineNumber" : 9
+      },
+      "type" : "Parameter"
+    } ]
+  }, {
+    "src" : 2,
+    "dest" : 8,
+    "values" : {
+      "Call" : 1.0,
+      "Import" : 1.0,
+      "Parameter" : 1.0
+    },
+    "details" : [ {
+      "src" : {
+        "object" : "Controller.CommandProcessor.CommandProcessor",
+        "file" : "Controller/CommandProcessor.java",
+        "type" : "function",
+        "lineNumber" : 23
+      },
+      "dest" : {
+        "object" : "Input.InputReader.readInput",
+        "file" : "Input/InputReader.java",
+        "type" : "function",
+        "lineNumber" : 8
+      },
+      "type" : "Call"
+    }, {
+      "src" : {
+        "object" : "Controller\\CommandProcessor.java",
+        "file" : "Controller/CommandProcessor.java",
+        "type" : "file",
+        "lineNumber" : 0
+      },
+      "dest" : {
+        "object" : "Input.InputReader",
+        "file" : "Input/InputReader.java",
+        "type" : "type",
+        "lineNumber" : 6
+      },
+      "type" : "Import"
+    }, {
+      "src" : {
+        "object" : "Controller.CommandProcessor.CommandProcessor",
+        "file" : "Controller/CommandProcessor.java",
+        "type" : "function",
+        "lineNumber" : 20
+      },
+      "dest" : {
+        "object" : "Input.InputReader",
+        "file" : "Input/InputReader.java",
+        "type" : "type",
+        "lineNumber" : 6
+      },
+      "type" : "Parameter"
+    } ]
+  }, {
+    "src" : 2,
+    "dest" : 5,
+    "values" : {
+      "Call" : 2.0,
+      "Use" : 1.0,
+      "Create" : 1.0,
+      "Contain" : 1.0
+    },
+    "details" : [ {
+      "src" : {
+        "object" : "Controller.CommandProcessor.CommandProcessor",
+        "file" : "Controller/CommandProcessor.java",
+        "type" : "function",
+        "lineNumber" : 26
+      },
+      "dest" : {
+        "object" : "Function.IndexGeneration",
+        "file" : "Function/IndexGeneration.java",
+        "type" : "type",
+        "lineNumber" : 9
+      },
+      "type" : "Call"
+    }, {
+      "src" : {
+        "object" : "Controller.CommandProcessor.processCommands",
+        "file" : "Controller/CommandProcessor.java",
+        "type" : "function",
+        "lineNumber" : 70
+      },
+      "dest" : {
+        "object" : "Function.IndexGeneration.runIndexGeneration",
+        "file" : "Function/IndexGeneration.java",
+        "type" : "function",
+        "lineNumber" : 21
+      },
+      "type" : "Call"
+    }, {
+      "src" : {
+        "object" : "Controller.CommandProcessor.CommandProcessor",
+        "file" : "Controller/CommandProcessor.java",
+        "type" : "function",
+        "lineNumber" : 26
+      },
+      "dest" : {
+        "object" : "Function.IndexGeneration",
+        "file" : "Function/IndexGeneration.java",
+        "type" : "type",
+        "lineNumber" : 9
+      },
+      "type" : "Use"
+    }, {
+      "src" : {
+        "object" : "Controller.CommandProcessor.CommandProcessor",
+        "file" : "Controller/CommandProcessor.java",
+        "type" : "function",
+        "lineNumber" : 26
+      },
+      "dest" : {
+        "object" : "Function.IndexGeneration",
+        "file" : "Function/IndexGeneration.java",
+        "type" : "type",
+        "lineNumber" : 9
+      },
+      "type" : "Create"
+    }, {
+      "src" : {
+        "object" : "Controller.CommandProcessor",
+        "file" : "Controller/CommandProcessor.java",
+        "type" : "type",
+        "lineNumber" : 17
+      },
+      "dest" : {
+        "object" : "Function.IndexGeneration",
+        "file" : "Function/IndexGeneration.java",
+        "type" : "type",
+        "lineNumber" : 9
+      },
+      "type" : "Contain"
+    } ]
+  }, {
+    "src" : 2,
+    "dest" : 7,
+    "values" : {
+      "Call" : 2.0,
+      "Use" : 1.0,
+      "Create" : 1.0,
+      "Contain" : 1.0
+    },
+    "details" : [ {
+      "src" : {
+        "object" : "Controller.CommandProcessor.CommandProcessor",
+        "file" : "Controller/CommandProcessor.java",
+        "type" : "function",
+        "lineNumber" : 25
+      },
+      "dest" : {
+        "object" : "Function.KeywordSearch",
+        "file" : "Function/KeywordSearch.java",
+        "type" : "type",
+        "lineNumber" : 10
+      },
+      "type" : "Call"
+    }, {
+      "src" : {
+        "object" : "Controller.CommandProcessor.processCommands",
+        "file" : "Controller/CommandProcessor.java",
+        "type" : "function",
+        "lineNumber" : 66
+      },
+      "dest" : {
+        "object" : "Function.KeywordSearch.runKeywordSearch",
+        "file" : "Function/KeywordSearch.java",
+        "type" : "function",
+        "lineNumber" : 12
+      },
+      "type" : "Call"
+    }, {
+      "src" : {
+        "object" : "Controller.CommandProcessor.CommandProcessor",
+        "file" : "Controller/CommandProcessor.java",
+        "type" : "function",
+        "lineNumber" : 25
+      },
+      "dest" : {
+        "object" : "Function.KeywordSearch",
+        "file" : "Function/KeywordSearch.java",
+        "type" : "type",
+        "lineNumber" : 10
+      },
+      "type" : "Use"
+    }, {
+      "src" : {
+        "object" : "Controller.CommandProcessor.CommandProcessor",
+        "file" : "Controller/CommandProcessor.java",
+        "type" : "function",
+        "lineNumber" : 25
+      },
+      "dest" : {
+        "object" : "Function.KeywordSearch",
+        "file" : "Function/KeywordSearch.java",
+        "type" : "type",
+        "lineNumber" : 10
+      },
+      "type" : "Create"
+    }, {
+      "src" : {
+        "object" : "Controller.CommandProcessor",
+        "file" : "Controller/CommandProcessor.java",
+        "type" : "type",
+        "lineNumber" : 16
+      },
+      "dest" : {
+        "object" : "Function.KeywordSearch",
+        "file" : "Function/KeywordSearch.java",
+        "type" : "type",
+        "lineNumber" : 10
+      },
+      "type" : "Contain"
+    } ]
+  }, {
+    "src" : 2,
+    "dest" : 6,
+    "values" : {
+      "Call" : 2.0,
+      "Use" : 1.0,
+      "Create" : 1.0,
+      "Contain" : 1.0
+    },
+    "details" : [ {
+      "src" : {
+        "object" : "Controller.CommandProcessor.CommandProcessor",
+        "file" : "Controller/CommandProcessor.java",
+        "type" : "function",
+        "lineNumber" : 24
+      },
+      "dest" : {
+        "object" : "Function.KWIC",
+        "file" : "Function/KWIC.java",
+        "type" : "type",
+        "lineNumber" : 9
+      },
+      "type" : "Call"
+    }, {
+      "src" : {
+        "object" : "Controller.CommandProcessor.processCommands",
+        "file" : "Controller/CommandProcessor.java",
+        "type" : "function",
+        "lineNumber" : 55
+      },
+      "dest" : {
+        "object" : "Function.KWIC.runKWIC",
+        "file" : "Function/KWIC.java",
+        "type" : "function",
+        "lineNumber" : 21
+      },
+      "type" : "Call"
+    }, {
+      "src" : {
+        "object" : "Controller.CommandProcessor.CommandProcessor",
+        "file" : "Controller/CommandProcessor.java",
+        "type" : "function",
+        "lineNumber" : 24
+      },
+      "dest" : {
+        "object" : "Function.KWIC",
+        "file" : "Function/KWIC.java",
+        "type" : "type",
+        "lineNumber" : 9
+      },
+      "type" : "Use"
+    }, {
+      "src" : {
+        "object" : "Controller.CommandProcessor.CommandProcessor",
+        "file" : "Controller/CommandProcessor.java",
+        "type" : "function",
+        "lineNumber" : 24
+      },
+      "dest" : {
+        "object" : "Function.KWIC",
+        "file" : "Function/KWIC.java",
+        "type" : "type",
+        "lineNumber" : 9
+      },
+      "type" : "Create"
+    }, {
+      "src" : {
+        "object" : "Controller.CommandProcessor",
+        "file" : "Controller/CommandProcessor.java",
+        "type" : "type",
+        "lineNumber" : 15
+      },
+      "dest" : {
+        "object" : "Function.KWIC",
+        "file" : "Function/KWIC.java",
+        "type" : "type",
+        "lineNumber" : 9
+      },
+      "type" : "Contain"
+    } ]
+  }, {
+    "src" : 10,
+    "dest" : 4,
+    "values" : {
+      "Call" : 4.0,
+      "Import" : 1.0,
+      "Create" : 1.0,
+      "Contain" : 1.0
+    },
+    "details" : [ {
+      "src" : {
+        "object" : "Main.main",
+        "file" : "Main.java",
+        "type" : "function",
+        "lineNumber" : 20
+      },
+      "dest" : {
+        "object" : "Controller.SystemFactory",
+        "file" : "Controller/SystemFactory.java",
+        "type" : "type",
+        "lineNumber" : 10
+      },
+      "type" : "Call"
+    }, {
+      "src" : {
+        "object" : "Main.main",
+        "file" : "Main.java",
+        "type" : "function",
+        "lineNumber" : 23
+      },
+      "dest" : {
+        "object" : "Controller.SystemFactory.createInputReader",
+        "file" : "Controller/SystemFactory.java",
+        "type" : "function",
+        "lineNumber" : 22
+      },
+      "type" : "Call"
+    }, {
+      "src" : {
+        "object" : "Main.main",
+        "file" : "Main.java",
+        "type" : "function",
+        "lineNumber" : 23
+      },
+      "dest" : {
+        "object" : "Controller.SystemFactory.createOutputWriter",
+        "file" : "Controller/SystemFactory.java",
+        "type" : "function",
+        "lineNumber" : 32
+      },
+      "type" : "Call"
+    }, {
+      "src" : {
+        "object" : "Main.main",
+        "file" : "Main.java",
+        "type" : "function",
+        "lineNumber" : 24
+      },
+      "dest" : {
+        "object" : "Controller.SystemFactory.createAlphabetizer",
+        "file" : "Controller/SystemFactory.java",
+        "type" : "function",
+        "lineNumber" : 42
+      },
+      "type" : "Call"
+    }, {
+      "src" : {
+        "object" : "Main.java",
+        "file" : "Main.java",
+        "type" : "file",
+        "lineNumber" : 0
+      },
+      "dest" : {
+        "object" : "Controller.SystemFactory",
+        "file" : "Controller/SystemFactory.java",
+        "type" : "type",
+        "lineNumber" : 10
+      },
+      "type" : "Import"
+    }, {
+      "src" : {
+        "object" : "Main.main",
+        "file" : "Main.java",
+        "type" : "function",
+        "lineNumber" : 20
+      },
+      "dest" : {
+        "object" : "Controller.SystemFactory",
+        "file" : "Controller/SystemFactory.java",
+        "type" : "type",
+        "lineNumber" : 10
+      },
+      "type" : "Create"
+    }, {
+      "src" : {
+        "object" : "Main.main",
+        "file" : "Main.java",
+        "type" : "function",
+        "lineNumber" : 20
+      },
+      "dest" : {
+        "object" : "Controller.SystemFactory",
+        "file" : "Controller/SystemFactory.java",
+        "type" : "type",
+        "lineNumber" : 10
+      },
+      "type" : "Contain"
+    } ]
+  }, {
+    "src" : 10,
+    "dest" : 2,
+    "values" : {
+      "Call" : 2.0,
+      "Import" : 1.0,
+      "Create" : 1.0,
+      "Contain" : 1.0
+    },
+    "details" : [ {
+      "src" : {
+        "object" : "Main.main",
+        "file" : "Main.java",
+        "type" : "function",
+        "lineNumber" : 23
+      },
+      "dest" : {
+        "object" : "Controller.CommandProcessor",
+        "file" : "Controller/CommandProcessor.java",
+        "type" : "type",
+        "lineNumber" : 11
+      },
+      "type" : "Call"
+    }, {
+      "src" : {
+        "object" : "Main.main",
+        "file" : "Main.java",
+        "type" : "function",
+        "lineNumber" : 25
+      },
+      "dest" : {
+        "object" : "Controller.CommandProcessor.processCommands",
+        "file" : "Controller/CommandProcessor.java",
+        "type" : "function",
+        "lineNumber" : 32
+      },
+      "type" : "Call"
+    }, {
+      "src" : {
+        "object" : "Main.java",
+        "file" : "Main.java",
+        "type" : "file",
+        "lineNumber" : 0
+      },
+      "dest" : {
+        "object" : "Controller.CommandProcessor",
+        "file" : "Controller/CommandProcessor.java",
+        "type" : "type",
+        "lineNumber" : 11
+      },
+      "type" : "Import"
+    }, {
+      "src" : {
+        "object" : "Main.main",
+        "file" : "Main.java",
+        "type" : "function",
+        "lineNumber" : 23
+      },
+      "dest" : {
+        "object" : "Controller.CommandProcessor",
+        "file" : "Controller/CommandProcessor.java",
+        "type" : "type",
+        "lineNumber" : 11
+      },
+      "type" : "Create"
+    }, {
+      "src" : {
+        "object" : "Main.main",
+        "file" : "Main.java",
+        "type" : "function",
+        "lineNumber" : 23
+      },
+      "dest" : {
+        "object" : "Controller.CommandProcessor",
+        "file" : "Controller/CommandProcessor.java",
+        "type" : "type",
+        "lineNumber" : 11
+      },
+      "type" : "Contain"
+    } ]
+  }, {
+    "src" : 5,
+    "dest" : 11,
+    "values" : {
+      "Call" : 4.0,
+      "Import" : 1.0,
+      "Use" : 1.0,
+      "Create" : 1.0,
+      "Parameter" : 1.0,
+      "Contain" : 1.0
+    },
+    "details" : [ {
+      "src" : {
+        "object" : "Function.IndexGeneration.generateKeywords",
+        "file" : "Function/IndexGeneration.java",
+        "type" : "function",
+        "lineNumber" : 41
+      },
+      "dest" : {
+        "object" : "Model.KeywordIndex.getKeyword",
+        "file" : "Model/KeywordIndex.java",
+        "type" : "function",
+        "lineNumber" : 36
+      },
+      "type" : "Call"
+    }, {
+      "src" : {
+        "object" : "Function.IndexGeneration.generateKeywords",
+        "file" : "Function/IndexGeneration.java",
+        "type" : "function",
+        "lineNumber" : 45
+      },
+      "dest" : {
+        "object" : "Model.KeywordIndex",
+        "file" : "Model/KeywordIndex.java",
+        "type" : "type",
+        "lineNumber" : 5
+      },
+      "type" : "Call"
+    }, {
+      "src" : {
+        "object" : "Function.IndexGeneration.generateKeywords",
+        "file" : "Function/IndexGeneration.java",
+        "type" : "function",
+        "lineNumber" : 49
+      },
+      "dest" : {
+        "object" : "Model.KeywordIndex.getKeyword",
+        "file" : "Model/KeywordIndex.java",
+        "type" : "function",
+        "lineNumber" : 36
+      },
+      "type" : "Call"
+    }, {
+      "src" : {
+        "object" : "Function.IndexGeneration.generateKeywords",
+        "file" : "Function/IndexGeneration.java",
+        "type" : "function",
+        "lineNumber" : 50
+      },
+      "dest" : {
+        "object" : "Model.KeywordIndex.addLineNumber",
+        "file" : "Model/KeywordIndex.java",
+        "type" : "function",
+        "lineNumber" : 45
+      },
+      "type" : "Call"
+    }, {
+      "src" : {
+        "object" : "Function\\IndexGeneration.java",
+        "file" : "Function/IndexGeneration.java",
+        "type" : "file",
+        "lineNumber" : 0
+      },
+      "dest" : {
+        "object" : "Model.KeywordIndex",
+        "file" : "Model/KeywordIndex.java",
+        "type" : "type",
+        "lineNumber" : 5
+      },
+      "type" : "Import"
+    }, {
+      "src" : {
+        "object" : "Function.IndexGeneration.runIndexGeneration.keywordIndices",
+        "file" : "Function/IndexGeneration.java",
+        "type" : "var",
+        "lineNumber" : 23
+      },
+      "dest" : {
+        "object" : "Model.KeywordIndex",
+        "file" : "Model/KeywordIndex.java",
+        "type" : "type",
+        "lineNumber" : 5
+      },
+      "type" : "Use"
+    }, {
+      "src" : {
+        "object" : "Function.IndexGeneration.generateKeywords",
+        "file" : "Function/IndexGeneration.java",
+        "type" : "function",
+        "lineNumber" : 45
+      },
+      "dest" : {
+        "object" : "Model.KeywordIndex",
+        "file" : "Model/KeywordIndex.java",
+        "type" : "type",
+        "lineNumber" : 5
+      },
+      "type" : "Create"
+    }, {
+      "src" : {
+        "object" : "Function.IndexGeneration.runIndexGeneration.keywordIndices",
+        "file" : "Function/IndexGeneration.java",
+        "type" : "var",
+        "lineNumber" : 5
+      },
+      "dest" : {
+        "object" : "Model.KeywordIndex",
+        "file" : "Model/KeywordIndex.java",
+        "type" : "type",
+        "lineNumber" : 5
+      },
+      "type" : "Parameter"
+    }, {
+      "src" : {
+        "object" : "Function.IndexGeneration.generateKeywords",
+        "file" : "Function/IndexGeneration.java",
+        "type" : "function",
+        "lineNumber" : 48
+      },
+      "dest" : {
+        "object" : "Model.KeywordIndex",
+        "file" : "Model/KeywordIndex.java",
+        "type" : "type",
+        "lineNumber" : 5
+      },
+      "type" : "Contain"
+    } ]
+  }, {
+    "src" : 9,
+    "dest" : 8,
+    "values" : {
+      "Implement" : 1.0
+    },
+    "details" : [ {
+      "src" : {
+        "object" : "Input.TextInputReader",
+        "file" : "Input/TextInputReader.java",
+        "type" : "type",
+        "lineNumber" : 9
+      },
+      "dest" : {
+        "object" : "Input.InputReader",
+        "file" : "Input/InputReader.java",
+        "type" : "type",
+        "lineNumber" : 6
+      },
+      "type" : "Implement"
+    } ]
+  }, {
+    "src" : 2,
+    "dest" : 14,
+    "values" : {
+      "Call" : 3.0,
+      "Import" : 1.0,
+      "Use" : 1.0,
+      "Parameter" : 1.0,
+      "Contain" : 1.0
+    },
+    "details" : [ {
+      "src" : {
+        "object" : "Controller.CommandProcessor.processCommands",
+        "file" : "Controller/CommandProcessor.java",
+        "type" : "function",
+        "lineNumber" : 55
+      },
+      "dest" : {
+        "object" : "Output.OutputWriter.writeKWICOutput",
+        "file" : "Output/OutputWriter.java",
+        "type" : "function",
+        "lineNumber" : 10
+      },
+      "type" : "Call"
+    }, {
+      "src" : {
+        "object" : "Controller.CommandProcessor.processCommands",
+        "file" : "Controller/CommandProcessor.java",
+        "type" : "function",
+        "lineNumber" : 66
+      },
+      "dest" : {
+        "object" : "Output.OutputWriter.writeKeywordSearchOutput",
+        "file" : "Output/OutputWriter.java",
+        "type" : "function",
+        "lineNumber" : 13
+      },
+      "type" : "Call"
+    }, {
+      "src" : {
+        "object" : "Controller.CommandProcessor.processCommands",
+        "file" : "Controller/CommandProcessor.java",
+        "type" : "function",
+        "lineNumber" : 70
+      },
+      "dest" : {
+        "object" : "Output.OutputWriter.writeIndexGenerationOutput",
+        "file" : "Output/OutputWriter.java",
+        "type" : "function",
+        "lineNumber" : 16
+      },
+      "type" : "Call"
+    }, {
+      "src" : {
+        "object" : "Controller\\CommandProcessor.java",
+        "file" : "Controller/CommandProcessor.java",
+        "type" : "file",
+        "lineNumber" : 0
+      },
+      "dest" : {
+        "object" : "Output.OutputWriter",
+        "file" : "Output/OutputWriter.java",
+        "type" : "type",
+        "lineNumber" : 8
+      },
+      "type" : "Import"
+    }, {
+      "src" : {
+        "object" : "Controller.CommandProcessor.CommandProcessor",
+        "file" : "Controller/CommandProcessor.java",
+        "type" : "function",
+        "lineNumber" : 22
+      },
+      "dest" : {
+        "object" : "Output.OutputWriter",
+        "file" : "Output/OutputWriter.java",
+        "type" : "type",
+        "lineNumber" : 8
+      },
+      "type" : "Use"
+    }, {
+      "src" : {
+        "object" : "Controller.CommandProcessor.CommandProcessor",
+        "file" : "Controller/CommandProcessor.java",
+        "type" : "function",
+        "lineNumber" : 20
+      },
+      "dest" : {
+        "object" : "Output.OutputWriter",
+        "file" : "Output/OutputWriter.java",
+        "type" : "type",
+        "lineNumber" : 8
+      },
+      "type" : "Parameter"
+    }, {
+      "src" : {
+        "object" : "Controller.CommandProcessor",
+        "file" : "Controller/CommandProcessor.java",
+        "type" : "type",
+        "lineNumber" : 13
+      },
+      "dest" : {
+        "object" : "Output.OutputWriter",
+        "file" : "Output/OutputWriter.java",
+        "type" : "type",
+        "lineNumber" : 8
+      },
+      "type" : "Contain"
+    } ]
+  }, {
+    "src" : 0,
+    "dest" : 11,
+    "values" : {
+      "Import" : 1.0
+    },
+    "details" : [ {
+      "src" : {
+        "object" : "Alphabetizer\\Alphabetizer.java",
+        "file" : "Alphabetizer/Alphabetizer.java",
+        "type" : "file",
+        "lineNumber" : 0
+      },
+      "dest" : {
+        "object" : "Model.KeywordIndex",
+        "file" : "Model/KeywordIndex.java",
+        "type" : "type",
+        "lineNumber" : 5
+      },
+      "type" : "Import"
+    } ]
+  }, {
+    "src" : 4,
+    "dest" : 1,
+    "values" : {
+      "Call" : 1.0,
+      "Create" : 1.0
+    },
+    "details" : [ {
+      "src" : {
+        "object" : "Controller.SystemFactory.createAlphabetizer",
+        "file" : "Controller/SystemFactory.java",
+        "type" : "function",
+        "lineNumber" : 47
+      },
+      "dest" : {
+        "object" : "Alphabetizer.AscendingAlphabetizer",
+        "file" : "Alphabetizer/AscendingAlphabetizer.java",
+        "type" : "type",
+        "lineNumber" : 9
+      },
+      "type" : "Call"
+    }, {
+      "src" : {
+        "object" : "Controller.SystemFactory.createAlphabetizer",
+        "file" : "Controller/SystemFactory.java",
+        "type" : "function",
+        "lineNumber" : 47
+      },
+      "dest" : {
+        "object" : "Alphabetizer.AscendingAlphabetizer",
+        "file" : "Alphabetizer/AscendingAlphabetizer.java",
+        "type" : "type",
+        "lineNumber" : 9
+      },
+      "type" : "Create"
+    } ]
+  }, {
+    "src" : 13,
+    "dest" : 14,
+    "values" : {
+      "Implement" : 1.0
+    },
+    "details" : [ {
+      "src" : {
+        "object" : "Output.ConsoleOutputWriter",
+        "file" : "Output/ConsoleOutputWriter.java",
+        "type" : "type",
+        "lineNumber" : 8
+      },
+      "dest" : {
+        "object" : "Output.OutputWriter",
+        "file" : "Output/OutputWriter.java",
+        "type" : "type",
+        "lineNumber" : 8
+      },
+      "type" : "Implement"
+    } ]
+  }, {
+    "src" : 0,
+    "dest" : 12,
+    "values" : {
+      "Import" : 1.0
+    },
+    "details" : [ {
+      "src" : {
+        "object" : "Alphabetizer\\Alphabetizer.java",
+        "file" : "Alphabetizer/Alphabetizer.java",
+        "type" : "file",
+        "lineNumber" : 0
+      },
+      "dest" : {
+        "object" : "Model.Line",
+        "file" : "Model/Line.java",
+        "type" : "type",
+        "lineNumber" : 3
+      },
+      "type" : "Import"
+    } ]
+  }, {
+    "src" : 4,
+    "dest" : 0,
+    "values" : {
+      "Return" : 1.0
+    },
+    "details" : [ {
+      "src" : {
+        "object" : "Controller.SystemFactory.createAlphabetizer",
+        "file" : "Controller/SystemFactory.java",
+        "type" : "function",
+        "lineNumber" : 42
+      },
+      "dest" : {
+        "object" : "Alphabetizer.Alphabetizer",
+        "file" : "Alphabetizer/Alphabetizer.java",
+        "type" : "type",
+        "lineNumber" : 9
+      },
+      "type" : "Return"
+    } ]
+  }, {
+    "src" : 4,
+    "dest" : 3,
+    "values" : {
+      "Call" : 7.0,
+      "Use" : 1.0,
+      "Create" : 1.0,
+      "Contain" : 1.0
+    },
+    "details" : [ {
+      "src" : {
+        "object" : "Controller.SystemFactory.SystemFactory",
+        "file" : "Controller/SystemFactory.java",
+        "type" : "function",
+        "lineNumber" : 16
+      },
+      "dest" : {
+        "object" : "Controller.SystemConfig",
+        "file" : "Controller/SystemConfig.java",
+        "type" : "type",
+        "lineNumber" : 7
+      },
+      "type" : "Call"
+    }, {
+      "src" : {
+        "object" : "Controller.SystemFactory.createInputReader",
+        "file" : "Controller/SystemFactory.java",
+        "type" : "function",
+        "lineNumber" : 23
+      },
+      "dest" : {
+        "object" : "Controller.SystemConfig.getInputType",
+        "file" : "Controller/SystemConfig.java",
+        "type" : "function",
+        "lineNumber" : 25
+      },
+      "type" : "Call"
+    }, {
+      "src" : {
+        "object" : "Controller.SystemFactory.createOutputWriter",
+        "file" : "Controller/SystemFactory.java",
+        "type" : "function",
+        "lineNumber" : 33
+      },
+      "dest" : {
+        "object" : "Controller.SystemConfig.getOutputType",
+        "file" : "Controller/SystemConfig.java",
+        "type" : "function",
+        "lineNumber" : 30
+      },
+      "type" : "Call"
+    }, {
+      "src" : {
+        "object" : "Controller.SystemFactory.createAlphabetizer",
+        "file" : "Controller/SystemFactory.java",
+        "type" : "function",
+        "lineNumber" : 43
+      },
+      "dest" : {
+        "object" : "Controller.SystemConfig.getAlphabetizerOrder",
+        "file" : "Controller/SystemConfig.java",
+        "type" : "function",
+        "lineNumber" : 35
+      },
+      "type" : "Call"
+    }, {
+      "src" : {
+        "object" : "Controller.SystemFactory.createAlphabetizer",
+        "file" : "Controller/SystemFactory.java",
+        "type" : "function",
+        "lineNumber" : 47
+      },
+      "dest" : {
+        "object" : "Controller.SystemConfig.isAlphabetizerIgnoreCase",
+        "file" : "Controller/SystemConfig.java",
+        "type" : "function",
+        "lineNumber" : 40
+      },
+      "type" : "Call"
+    }, {
+      "src" : {
+        "object" : "Controller.SystemFactory.getStopWords",
+        "file" : "Controller/SystemFactory.java",
+        "type" : "function",
+        "lineNumber" : 56
+      },
+      "dest" : {
+        "object" : "Controller.SystemConfig.isIndexFilterEnabled",
+        "file" : "Controller/SystemConfig.java",
+        "type" : "function",
+        "lineNumber" : 45
+      },
+      "type" : "Call"
+    }, {
+      "src" : {
+        "object" : "Controller.SystemFactory.getStopWords",
+        "file" : "Controller/SystemFactory.java",
+        "type" : "function",
+        "lineNumber" : 58
+      },
+      "dest" : {
+        "object" : "Controller.SystemConfig.getStopWords",
+        "file" : "Controller/SystemConfig.java",
+        "type" : "function",
+        "lineNumber" : 50
+      },
+      "type" : "Call"
+    }, {
+      "src" : {
+        "object" : "Controller.SystemFactory.SystemFactory",
+        "file" : "Controller/SystemFactory.java",
+        "type" : "function",
+        "lineNumber" : 16
+      },
+      "dest" : {
+        "object" : "Controller.SystemConfig",
+        "file" : "Controller/SystemConfig.java",
+        "type" : "type",
+        "lineNumber" : 7
+      },
+      "type" : "Use"
+    }, {
+      "src" : {
+        "object" : "Controller.SystemFactory.SystemFactory",
+        "file" : "Controller/SystemFactory.java",
+        "type" : "function",
+        "lineNumber" : 16
+      },
+      "dest" : {
+        "object" : "Controller.SystemConfig",
+        "file" : "Controller/SystemConfig.java",
+        "type" : "type",
+        "lineNumber" : 7
+      },
+      "type" : "Create"
+    }, {
+      "src" : {
+        "object" : "Controller.SystemFactory",
+        "file" : "Controller/SystemFactory.java",
+        "type" : "type",
+        "lineNumber" : 12
+      },
+      "dest" : {
+        "object" : "Controller.SystemConfig",
+        "file" : "Controller/SystemConfig.java",
+        "type" : "type",
+        "lineNumber" : 7
+      },
+      "type" : "Contain"
+    } ]
+  }, {
+    "src" : 6,
+    "dest" : 12,
+    "values" : {
+      "Call" : 1.0,
+      "Import" : 1.0,
+      "Use" : 1.0,
+      "Create" : 1.0,
+      "Parameter" : 1.0
+    },
+    "details" : [ {
+      "src" : {
+        "object" : "Function.KWIC.generateShifts",
+        "file" : "Function/KWIC.java",
+        "type" : "function",
+        "lineNumber" : 46
+      },
+      "dest" : {
+        "object" : "Model.Line",
+        "file" : "Model/Line.java",
+        "type" : "type",
+        "lineNumber" : 3
+      },
+      "type" : "Call"
+    }, {
+      "src" : {
+        "object" : "Function\\KWIC.java",
+        "file" : "Function/KWIC.java",
+        "type" : "file",
+        "lineNumber" : 0
+      },
+      "dest" : {
+        "object" : "Model.Line",
+        "file" : "Model/Line.java",
+        "type" : "type",
+        "lineNumber" : 3
+      },
+      "type" : "Import"
+    }, {
+      "src" : {
+        "object" : "Function.KWIC.runKWIC.shiftedLines",
+        "file" : "Function/KWIC.java",
+        "type" : "var",
+        "lineNumber" : 23
+      },
+      "dest" : {
+        "object" : "Model.Line",
+        "file" : "Model/Line.java",
+        "type" : "type",
+        "lineNumber" : 3
+      },
+      "type" : "Use"
+    }, {
+      "src" : {
+        "object" : "Function.KWIC.generateShifts",
+        "file" : "Function/KWIC.java",
+        "type" : "function",
+        "lineNumber" : 46
+      },
+      "dest" : {
+        "object" : "Model.Line",
+        "file" : "Model/Line.java",
+        "type" : "type",
+        "lineNumber" : 3
+      },
+      "type" : "Create"
+    }, {
+      "src" : {
+        "object" : "Function.KWIC.runKWIC.shiftedLines",
+        "file" : "Function/KWIC.java",
+        "type" : "var",
+        "lineNumber" : 3
+      },
+      "dest" : {
+        "object" : "Model.Line",
+        "file" : "Model/Line.java",
+        "type" : "type",
+        "lineNumber" : 3
+      },
+      "type" : "Parameter"
+    } ]
+  }, {
+    "src" : 4,
+    "dest" : 9,
+    "values" : {
+      "Call" : 1.0,
+      "Create" : 1.0
+    },
+    "details" : [ {
+      "src" : {
+        "object" : "Controller.SystemFactory.createInputReader",
+        "file" : "Controller/SystemFactory.java",
+        "type" : "function",
+        "lineNumber" : 27
+      },
+      "dest" : {
+        "object" : "Input.TextInputReader",
+        "file" : "Input/TextInputReader.java",
+        "type" : "type",
+        "lineNumber" : 9
+      },
+      "type" : "Call"
+    }, {
+      "src" : {
+        "object" : "Controller.SystemFactory.createInputReader",
+        "file" : "Controller/SystemFactory.java",
+        "type" : "function",
+        "lineNumber" : 27
+      },
+      "dest" : {
+        "object" : "Input.TextInputReader",
+        "file" : "Input/TextInputReader.java",
+        "type" : "type",
+        "lineNumber" : 9
+      },
+      "type" : "Create"
+    } ]
+  }, {
+    "src" : 4,
+    "dest" : 8,
+    "values" : {
+      "Return" : 1.0
+    },
+    "details" : [ {
+      "src" : {
+        "object" : "Controller.SystemFactory.createInputReader",
+        "file" : "Controller/SystemFactory.java",
+        "type" : "function",
+        "lineNumber" : 22
+      },
+      "dest" : {
+        "object" : "Input.InputReader",
+        "file" : "Input/InputReader.java",
+        "type" : "type",
+        "lineNumber" : 6
+      },
+      "type" : "Return"
+    } ]
+  } ]
+}

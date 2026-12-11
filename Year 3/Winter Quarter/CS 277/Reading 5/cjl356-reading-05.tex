@@ -1,0 +1,136 @@
+\documentclass[12pt]{article}
+
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{fancyhdr}
+\usepackage{csquotes}
+
+\setlength{\headheight}{15pt}
+\addtolength{\topmargin}{-3pt}
+\pagestyle{fancy}
+\setlist[enumerate,1]{itemsep=1em, leftmargin=1em}
+\setlist[enumerate,2]{parsep=1em}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\lhead{Caleb Liang}
+\chead{Reading 04}
+\rhead{\today}
+
+\lfoot{CS 277}
+\cfoot{\thepage}
+\rfoot{Week 4}
+
+\begin{document}
+\begin{enumerate}
+
+\item Give expression trees for the following expressions. Use the Order of Operations for 
+precedence and associativity of operators. Each expression has !1 expression tree. E.g., even 
+though addition is associative, the Order of Operations indicates that we evaluate left-to-right.\\
+Please remember, multiplication and division have the same precedence, as do addition and
+subtraction (which is lower than multiplication).\\
+Also, please remember, Exponentiation associates right-to-left.
+
+\begin{enumerate}
+\item $(x + 1) \times (x - y + 4)$
+\begin{verbatim}
+       (*)
+     /     \
+  (+)       (+)
+ /   \     /   \
+x     1  (-)    4
+        /   \
+       x     y
+\end{verbatim}
+
+\item $1 + 2 + 3 + 4 + 5 + 6$
+\begin{verbatim}
+              (+)
+             /   \
+           (+)    6
+          /   \
+        (+)    5
+       /   \
+     (+)    4
+    /   \
+  (+)    3
+ /   \
+1     2
+\end{verbatim}
+
+\item $9 \times 8 + 7 \times 6 + 5$
+\begin{verbatim}
+           (+)
+          /   \
+        (+)    5
+      /     \
+    (*)     (*)
+   /   \   /   \
+  9     8 7     6
+ \end{verbatim}
+
+ \newpage
+\item $2^{3^2} \times 5 - 8$
+\begin{verbatim}
+         (-)
+       /     \
+     (*)      8
+    /   \
+  (^)    5
+ /   \
+2    (^)
+    /   \
+   3     2
+\end{verbatim}
+\end{enumerate}
+
+\item For each of the expressions in question 1, above, provide the equivalent preorder expression.
+\begin{enumerate}
+    \item $\times + x \, 1 + - \, x \, y \, 4$
+    \item $+ + + + + \, 1 \, 2 \, 3 \, 4 \, 5 \, 6$
+    \item $+ + \times \, 9 \, 8 \times 7 \, 6 \, 5$
+    \item $- \times \wedge \, 2 \wedge 3 \, 2 \, 5 \, 8$
+\end{enumerate}
+
+\item For each of the expressions in question 1, above, provide the equivalent postorder expression.
+\begin{enumerate}
+    \item $x \, 1 + x \, y - 4 + \times$
+    \item $1 \; 2 + 3 + 4 + 5 + 6 \, +$
+    \item $9 \; 8 \times 7 \; 6 \times + \, 5 \, +$
+    \item $2 \; 3 \; 2 \wedge \wedge \; 5 \times 8 \, -$
+\end{enumerate}
+
+\item Give a grammar to define the syntactic category $<$\textit{Identifier}$>$, for all those 
+strings that are C identifiers. You may find it useful to define some auxiliary syntactic 
+categories like $<$\textit{Digit}$>$. (Note, valid C identifiers are exactly the same symbols in 
+Python, Bash, Java, C\#, and many others.)
+\begin{align}
+    <\!\textit{Letter}\!> \; &\to  A \mid B \mid C \mid \dots \mid Z \mid a \mid b \mid c \mid 
+    \dots \mid z \\
+    <\!\textit{Digit}\!> \; &\to 0 \mid 1 \mid 2 \mid \dots \mid 9 \\
+    <\!\textit{Underscore}\!> \; &\to \_ \\
+    <\!\textit{Identifier}\!> \; &\to \; <\!\textit{Letter}\!> \; \mid \; <\!\textit{Underscore}\!> \\
+    <\!\textit{Identifier}\!> \; &\to \; <\!\textit{Identifier}\!> \; <\!\textit{Letter}\!> \\
+    <\!\textit{Identifier}\!> \; &\to \; <\!\textit{Identifier}\!> \; <\!\textit{Digit}\!> \\
+    <\!\textit{Identifier}\!> \; &\to \; <\!\textit{Identifier}\!> \; <\!\textit{Underscore}\!>
+\end{align}
+
+\item  Arithmetic expressions in C can take identifiers, as well as numbers, as operands. Modify 
+the grammar of Fig. 11.2 so that operands can also be identifiers. Use the syntactic category 
+$<$\textit{Identifier}$>$ from question 4, above. No need to define it again.
+\begin{align}
+    <\!\textit{Expression}\!> \; &\to \; <\!\textit{Term}\!> \\
+    <\!\textit{Expression}\!> \; &\to \; <\!\textit{Expression}\!> + <\!\textit{Term}\!> \; 
+    \mid \; <\!\textit{Expression}\!> - <\!\textit{Term}\!> \\
+    <\!\textit{Term}\!> \; &\to \; <\!\textit{Factor}\!> \\
+    <\!\textit{Term}\!> \; &\to \; <\!\textit{Term}\!> \times <\!\textit{Factor}\!> \; \mid 
+    \; <\!\textit{Term}\!> / <\!\textit{Factor}\!> \\
+    <\!\textit{Factor}\!> \; &\to \; <\!\textit{Identifier}\!> \mid ( <\!\textit{Expression}\!> ) 
+    \; \mid \; <\!\textit{Number}\!> \\
+    <\!\textit{Number}\!> \; &\to \; <\!\textit{Digit}\!> \; \mid \; <\!\textit{Number}\!> \;
+    <\!\textit{Digit}\!>
+\end{align}
+
+\end{enumerate}
+\end{document}

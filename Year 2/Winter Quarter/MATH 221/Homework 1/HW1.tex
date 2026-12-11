@@ -1,0 +1,440 @@
+\documentclass[numbers=enddot,12pt,final,onecolumn,notitlepage]{scrartcl}%
+\usepackage{amsfonts}
+\usepackage[headsepline,footsepline,manualmark]{scrlayer-scrpage}
+\usepackage[all,cmtip]{xy}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{framed}
+\usepackage{comment}
+\usepackage{color}
+\usepackage{hyperref}
+\usepackage[sc]{mathpazo}
+\usepackage[T1]{fontenc}
+\usepackage{needspace}
+\usepackage{tabls}
+\usepackage{tikz}
+\usepackage{ytableau}
+\usepackage{skak}
+\usepackage{rotating}
+\usepackage{parskip}
+\usepackage[framemethod=tikz]{mdframed}
+%TCIDATA{OutputFilter=latex2.dll}
+%TCIDATA{Version=5.50.0.2960}
+%TCIDATA{LastRevised=Tuesday, January 09, 2024 13:05:36}
+%TCIDATA{SuppressPackageManagement}
+%TCIDATA{<META NAME="GraphicsSave" CONTENT="32">}
+%TCIDATA{<META NAME="SaveForMode" CONTENT="1">}
+%TCIDATA{BibliographyScheme=Manual}
+%BeginMSIPreambleData
+\providecommand{\U}[1]{\protect\rule{.1in}{.1in}}
+%EndMSIPreambleData
+%CalebLiang{META NAME='SOLVER'}
+\newcounter{exer}
+\theoremstyle{definition}
+\newtheorem{theo}{Theorem}[section]
+\newenvironment{theorem}[1][]
+{\begin{theo}[#1]\begin{leftbar}}
+{\end{leftbar}\end{theo}}
+\newtheorem{lem}[theo]{Lemma}
+\newenvironment{lemma}[1][]
+{\begin{lem}[#1]\begin{leftbar}}
+{\end{leftbar}\end{lem}}
+\newtheorem{prop}[theo]{Proposition}
+\newenvironment{proposition}[1][]
+{\begin{prop}[#1]\begin{leftbar}}
+{\end{leftbar}\end{prop}}
+\newtheorem{defi}[theo]{Definition}
+\newenvironment{definition}[1][]
+{\begin{defi}[#1]\begin{leftbar}}
+{\end{leftbar}\end{defi}}
+\newtheorem{remk}[theo]{Remark}
+\newenvironment{remark}[1][]
+{\begin{remk}[#1]\begin{leftbar}}
+{\end{leftbar}\end{remk}}
+\newtheorem{coro}[theo]{Corollary}
+\newenvironment{corollary}[1][]
+{\begin{coro}[#1]\begin{leftbar}}
+{\end{leftbar}\end{coro}}
+\newtheorem{conv}[theo]{Convention}
+\newenvironment{condition}[1][]
+{\begin{conv}[#1]\begin{leftbar}}
+{\end{leftbar}\end{conv}}
+\newtheorem{quest}[theo]{Question}
+\newenvironment{algorithm}[1][]
+{\begin{quest}[#1]\begin{leftbar}}
+{\end{leftbar}\end{quest}}
+\newtheorem{warn}[theo]{Warning}
+\newenvironment{conclusion}[1][]
+{\begin{warn}[#1]\begin{leftbar}}
+{\end{leftbar}\end{warn}}
+\newtheorem{conj}[theo]{Conjecture}
+\newenvironment{conjecture}[1][]
+{\begin{conj}[#1]\begin{leftbar}}
+{\end{leftbar}\end{conj}}
+\newtheorem{exam}[theo]{Example}
+\newenvironment{example}[1][]
+{\begin{exam}[#1]\begin{leftbar}}
+{\end{leftbar}\end{exam}}
+\newtheorem{exmp}[exer]{Exercise}
+\newenvironment{exercise}[1][]
+{\begin{exmp}[#1]\begin{leftbar}}
+{\end{leftbar}\end{exmp}}
+\newenvironment{statement}{\begin{quote}}{\end{quote}}
+\newenvironment{fns}{\begin{footnotesize}}{\end{footnotesize}}
+\iffalse
+\newenvironment{proof}[1][Proof]{\noindent\textbf{#1.} }{\ \rule{0.5em}{0.5em}}
+\fi
+\let\sumnonlimits\sum
+\let\prodnonlimits\prod
+\let\cupnonlimits\bigcup
+\let\capnonlimits\bigcap
+\renewcommand{\sum}{\sumnonlimits\limits}
+\renewcommand{\prod}{\prodnonlimits\limits}
+\renewcommand{\bigcup}{\cupnonlimits\limits}
+\renewcommand{\bigcap}{\capnonlimits\limits}
+\setlength\tablinesep{3pt}
+\setlength\arraylinesep{3pt}
+\setlength\extrarulesep{3pt}
+\voffset=0cm
+\hoffset=-0.7cm
+\setlength\textheight{22.5cm}
+\setlength\textwidth{15.5cm}
+\newenvironment{verlong}{}{}
+\newenvironment{vershort}{}{}
+\newenvironment{noncompile}{}{}
+\excludecomment{verlong}
+\includecomment{vershort}
+\excludecomment{noncompile}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\set}[1]{\left\{ #1 \right\}}
+\newcommand{\abs}[1]{\left| #1 \right|}
+\newcommand{\tup}[1]{\left( #1 \right)}
+\newcommand{\ive}[1]{\left[ #1 \right]}
+\newcommand{\underbrack}[2]{\underbrace{#1}_{\substack{#2}}}
+\newcommand{\are}{\ar@{-}}
+\newcommand{\arebi}[1][]{\ar@{<-}@/_/[#1] \ar@/^/[#1]}
+\ihead{Math 221 Winter 2024 (Darij Grinberg): homework set 1}
+\ohead{page \thepage}
+\cfoot{}
+\begin{document}
+
+\begin{center}
+\textbf{Math 221 Winter 2024 (Darij Grinberg): homework set 1}
+
+due date: Sunday 2024-01-21 at 11:59PM on gradescope (
+\url{https://www.gradescope.com/courses/684379} ).
+
+Please solve only \textbf{3 of the 6 exercises}.
+\end{center}
+
+We write $\mathbb{N}$ for the set of all nonnegative integers, i.e., for the
+set $\left\{  0,1,2,\ldots\right\}  $.
+
+For each $n\in\mathbb{N}$, we define $n!$ (this is called the \emph{factorial}
+of $n$, and is pronounced \textquotedblleft$n$ factorial\textquotedblright) to
+be the \textbf{product} of the first $n$ positive integers. That is, we set%
+\[
+n!=1\cdot2\cdot\cdots\cdot n.
+\]
+Here (and everywhere else), we follow the convention that an empty product
+(i.e., a product with no factors) is $1$ by definition. Thus, $0!=1$ (being
+such an empty product). Here is a little table of factorials:%
+\[%
+\begin{tabular}
+[c]{|c||c|c|c|c|c|c|c|c|c|} \hline
+$n$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$\\ \hline
+$n!$ & $1$ & $1$ & $2$ & $6$ & $24$ & $120$ & $720$ & $5\ 040$ &
+$40\ 320$\\ \hline
+\end{tabular}
+\ \ \ .
+\]
+It is clear that $n!=\left(  n-1\right)  !\cdot n$ for each positive integer
+$n$ (because $n!$ is the product $1\cdot2\cdot\cdots\cdot n$, whereas $\left(
+n-1\right)  !$ is the product $1\cdot2\cdot\cdots\cdot\left(  n-1\right)  $,
+which is the previous product without its last factor).
+
+\begin{exercise}
+\textbf{(a)} Prove that
+\[
+1^{3}+2^{3}+\cdots+n^{3}=\left(  \dfrac{n\left(  n+1\right)  }{2}\right)  ^{2}%
+\]
+for each $n\in\mathbb{N}$. (The left hand side here is the sum of the
+\textbf{cubes} of the first $n$ positive integers.) \medskip
+
+\textbf{(b)} Prove that%
+\[
+1\cdot1!+2\cdot2!+3\cdot3!+\cdots+n\cdot n!=\left(  n+1\right)  !-1
+\]
+for each $n\in\mathbb{N}$.
+\end{exercise}
+
+\begin{proof}
+    \textbf{Exercise 1. (a)}
+
+    We will first focus on the 0 case:
+    \[
+    0^{3} = (\frac{0(0+1)}{2})^{2} \\
+    \]
+
+    We get that $0=0$ which means the case for 0 is true.
+
+    We will then focus on the left hand side of the sum of cubes, and show that 
+    the set of ${n}$ is inductive. 
+    \[
+    \sum_{k = 1}^{n+1} k^{3} = \sum_{k=1}^{n} k^{3} + (n+1)^{3} = (\frac{(n(n+1))}{2})^{2} + (n+1)^{3}
+    \]
+    By subbing in $n+1$ for the right hand side, we get:
+    \[
+    (\frac{(n+1)((n+1)+1)}{2})^{2}
+    \]
+
+    Then we will then set them equal to each other to show that it is true for all 
+    nonnegative integers $n$.
+    \[
+    (\frac{(n(n+1))}{2})^{2} + (n+1)^{3} = (\frac{(n+1)((n+1)+1)}{2})^{2}
+    \]
+    \[
+    (\frac{n^{2}+n}{2})^{2} + n^{3}+3n^{2}+3n+1 = (\frac{(n+1)(n+2)}{2})^{2}
+    \]
+    \[
+    \frac{n^{4}+2n^{3}+n^{2}}{4} + \frac{4n^{3}+12n^{2}+12n+4}{4} = (\frac{n^2+3n+2}{2})^{2}
+    \]
+    \[
+    \frac{n^{4}+6n^{3}+13n^2+12n+4}{4} = \frac{n^{4}+6n^{3}+13n^{2}+12n+4}{4}
+    \]
+    
+    As we can see the left and right hand sides are equal, thus by induction this 
+    statement is true.
+\end{proof}
+
+\begin{proof}
+    \textbf{Exercise 1. (b)}
+
+    We will first focus on the 0 case:
+    \[
+    0\cdot 0! = (0+1)! - 1    
+    \]
+
+    We get that $0=0$ which means the case for 0 is true.
+
+    We will then focus on the left hand side of the equation, and show that the 
+    set of $n$ is inductive.
+    \[
+    \sum_{k=1}^{n+1} k \cdot k! = \sum_{k=1}^{n} k \cdot k! + (n+1)\cdot(n+1)! = (n+1)! - 1 + (n+1)\cdot (n+1)!    
+    \]
+    By subbing in $n+1$ for the right hand side we get:
+    \[
+    ((n+1)+1)! - 1    
+    \]
+
+    Then we will then set them equal to each other to show that it is true for all 
+    nonnegative integers $n$.
+    \[
+    (n+1)! - 1 + (n+1)\cdot(n+1)! = ((n+1)+1)! - 1   
+    \]
+    \[
+    (n+2)\cdot(n+1)! - 1 = (n+2)! - 1   
+    \]
+    \[
+    (n+2)! - 1 = (n+2)! - 1   
+    \]
+    
+    As we can see, since the left and right hand side are equal when we plugged in 
+    $n+1$, by induction the statement is true.
+\end{proof}
+
+(Meanwhile, there is no such simple formula for $1!+2!+3!+\cdots+n!$. Not
+every sum can be simplified!)
+
+\bigskip
+
+\begin{exercise}
+Let $q$ and $d$ be two real numbers such that $q\neq1$. Let $\left(
+a_{0},a_{1},a_{2},\ldots\right)  $ be a sequence of real numbers. Assume that%
+\begin{equation}
+a_{n+1}=qa_{n}+d\ \ \ \ \ \ \ \ \ \ \text{for each }n\in\mathbb{N}.
+\label{eq.prop.ind.ari-geo.ass}%
+\end{equation}
+Prove that%
+\begin{equation}
+a_{n}=q^{n}a_{0}+\dfrac{q^{n}-1}{q-1}d\ \ \ \ \ \ \ \ \ \ \text{for each }%
+n\in\mathbb{N}. \label{eq.prop.ind.ari-geo.claim}%
+\end{equation}
+
+\end{exercise}
+
+
+\begin{proof}
+    \textbf{Exercise 2.}
+
+    For the 0 case we will plug in $n=0$ into the bottom equation:
+    \[
+    a_{0} = q^{0} a_{0} + \frac{q^{0} - 1}{q-1} d    
+    \]
+    \[
+    a_{0} = a_{0}    
+    \]
+
+    This shows the equation is valid for the 0 case. We will now work on the $n+1$ case.
+
+    We will first plug in $n = n+1$ into the equation to get:
+    \[
+    a_{n+1}= q^{n+1} a_{0}+\frac {q^{ n + 1 } -1 } { q - 1 } d \\ 
+    \]
+
+    From the given, we know that $a_{n+1} =  q a_{n} + d $, so we plug the $a_{n}$ into that equation:
+    \[
+    a_{n+1} =  q ( q ^ { n } a _ { 0 } + \frac { q ^ { n } - 1 } { q - 1 } d ) + d  
+    \]
+
+    Therefore, we can set both $a_{n+1}$ equal to each other:
+
+    \[
+    q^{n+1} a_{0}+\frac {q^{ n + 1 } -1 } { q - 1 } d = q ( q ^ { n } a_{0} + \frac { q ^ { n } - 1 } { q - 1 } d ) + d     
+    \]
+    \[
+    q ( q ^ { n } a _ { 0 } + \frac { q ^ { n } } { q - 1 } d ) - \frac { d } { q - 1 } = q ( q ^ { n } a _ { 0 } + \frac { q ^ { n } } { q - 1 } d ) - \frac { q d } { q - 1 } + d \\ 
+    \]
+    \[
+    -\frac { d } { q - 1 } = - \frac { q d } { q - 1 } + d \\ 
+    \]
+    \[
+    \frac { q d } { q - 1 } = d + \frac { d } { q - 1 } \\ 
+    \]
+    \[
+    q d = q d - d + d \\
+    \]
+    \[
+    q d = q d
+    \]
+
+    As we can see, both sides are equal. Therefore, by POMI, the equation is true.
+\end{proof}
+
+\bigskip
+
+Now, we recall again the Fibonacci sequence $\left(  f_{0},f_{1},f_{2}%
+,\ldots\right)  $ that we got to know in \S 1.5. It is defined recursively by
+$f_{0}=0$ and $f_{1}=1$ and $f_{n}=f_{n-1}+f_{n-2}$ for each $n\geq2$.
+
+\begin{exercise}
+\textbf{(a)} Show that
+\[
+f_{n+1}f_{n-1}-f_{n}^{2}=\left(  -1\right)  ^{n}\ \ \ \ \ \ \ \ \ \ \text{for
+every positive integer }n.
+\]
+(The word \textquotedblleft Show\textquotedblright\ is a synonym for
+\textquotedblleft Prove\textquotedblright.) \medskip
+
+\textbf{(b)} Show that
+\[
+f_{1}^{2}+f_{2}^{2}+\cdots+f_{n}^{2}=f_{n}f_{n+1}\ \ \ \ \ \ \ \ \ \ \text{for
+each }n\in\mathbb{N}.
+\]
+(The left hand side here is the sum of the squares of the first $n$ positive
+Fibonacci numbers.)
+\end{exercise}
+
+
+\begin{proof}
+    \textbf{Exercise 3. (a)}
+    
+    From the givens that were provided, we have:
+    \[
+    f_{0} = 0;
+    f_{1} = 1;
+    f_{2} = f_{0} + f_{1} = 1;
+    f_{n} = f_{n-1} + f_{n-2}
+    \]
+
+    We will prove that for the base case $n=1$ that the equation holds true:
+    \[
+    f_{2}f_{0} - f_{1}^{2} = (-1)^{1}
+    \]
+
+    When we plug in our initial conditions, we get $-1 = -1$.
+    Therefore, we can conclude that the base case holds true.
+
+    Next we will prove the inductive case by plugging in $n=n+1$.
+    
+    On the Left-Hand Side we get:
+    \[
+    f_{n+2}f_{n} - f_{n+1}^{2}
+    \]
+    
+    Since we are given the fact that $f_{n+2} = f_{n} + f_{n+1}$, we can rewrite the Left-Hand Side as: 
+    \[
+    f_{n}(f_{n+1} + f_{n}) - f_{n+1}^{2} = f_{n}^{2} + f_{n}f_{n+1} - f_{n+1}^{2}
+    \]
+
+    On the Right-Hand we also plug in $n=n+1$ to get:
+    \[
+    (-1)^{n+1} = (-1)(-1)^{n}
+    \]
+
+    We know that $(-1)^{n} = f_{n+1}f_{n-1} - f_{n}^{2}$, so we will rewrite the Right-Hand Side as:
+    \[
+    (-1)(f_{n+1}f_{n-1} - f_{n}^{2})
+    \]
+    
+    Then we will set the Left and Right-Hand sides equal to each other:
+    \[
+    f_{n}^{2} + f_{n}f_{n+1} - f_{n+1}^{2} = (-1)(f_{n+1}f_{n-1} - f_{n}^{2})
+    \]
+    \[
+    f_{n}^{2} + f_{n}f_{n+1} - f_{n+1}^{2} = f_{n}^{2} - f_{n+1}f_{n-1}
+    \]
+    \[
+    f_{n}f_{n+1} - f_{n+1}^{2} = - f_{n+1}f_{n-1}
+    \]
+    \[
+    f_{n} - f_{n+1} = - f_{n-1}
+    \]
+    \[
+    f_{n-1} + f_{n} = f_{n+1}
+    \]
+    
+    Our final equation is true by definition of Fibonacci.
+
+\end{proof}
+
+\begin{proof}
+    \textbf{Exercise 3. (b)}
+
+    First we will do the base case of $n=1$:
+    \[
+    f_{1}^{2} = f_{1}f_{2}    
+    \]
+    We get $1=1$, proving that the base case holds true.
+
+    We will now prove the inductive case by plugging in $n=n+1$.
+    
+    On the Left-Hand Side we get:
+    \[
+    \sum_{k=1}^{n+1} f_{k}^{2} = \sum_{k=1}^{n} f_{k}^{2} + f_{n+1}^{2} = f_{n}f_{n+1} + f_{n+1}^{2}
+    \]
+
+    On the Right-Hand Side we get:
+    \[
+    f_{n+1}f_{n+2}    
+    \]
+
+    Setting them equal to each other, we get:
+    \[
+        f_{n}f_{n+1} + f_{n+1}^{2} = f_{n+1}f_{n+2}  
+    \]
+
+    By dividing both sides by $f_{n+1}$, we get:
+    \[
+    f_{n} + f_{n+1} = f_{n+2}    
+    \]
+
+    Which by definition of Fibonacci is true.
+\end{proof}
+
+\end{document}

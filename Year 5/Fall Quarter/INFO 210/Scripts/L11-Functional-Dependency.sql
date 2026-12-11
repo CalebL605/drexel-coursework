@@ -1,0 +1,229 @@
+--
+-- FUNCTIONAL DEPENDENCY
+--
+
+-- column A is functionally dependent on column B ... IF:
+--> EACH value of B is always associated with a single value of A
+
+-- Example: 
+
+SELECT * FROM hc848.MITRE_PATIENT;
+
+-- are all columns functionally dependent on PATIENT_ID?
+-- BIRTHDATE: yes
+-- DEATHDATE: yes
+
+-- PASSPORT: we are NOT testing if PASSPORT is UNIQUE
+--           we are testing if each PATIENT has only one PASSPORT
+-- PASSPORT has expiration date
+-- PASSPORT meaning?
+-- a) the current one? YES, functionally dependent on PATIENT_ID
+-- b) all expired passports included? NOT functionally dependent on PATIENT_ID
+
+ 
+
+ 
+
+-- IF A is functionally dependent on attribute B...
+SELECT count(*) FROM (
+    SELECT B, count(distinct A) 
+      FROM <table>
+     GROUP BY B
+     HAVING count(distinct A) > 1 
+);
+-- ... must return = ZERO (it means POSSIBLY FD!)
+
+-- return > 0 ( NOT Functionally Dependent)
+
+-- Example 1: is GENDER functionally dependent on PATIENT_ID?
+-- A = GENDER
+-- B = PATIENT_ID
+
+SELECT count(*) FROM (
+    SELECT PATIENT_ID, count(distinct GENDER) 
+      FROM hc848.MITRE_PATIENT
+     GROUP BY PATIENT_ID
+     HAVING count(distinct GENDER) > 1 
+);
+-- Yes
+
+-- Example 2: is PATIENT_ID functionally dependent on GENDER?
+-- A = PATIENT_ID
+-- B = GENDER
+
+SELECT count(*) FROM (
+    SELECT GENDER, count(distinct PATIENT_ID) 
+      FROM hc848.MITRE_PATIENT
+     GROUP BY GENDER
+     HAVING count(distinct PATIENT_ID) > 1 
+);
+-- return > 0 ( NOT Functionally Dependent )
+
+-- ALLERGY_CODE and ALLERGY_DESCRIPTION (table hc848.MITRE_PATIENT_ALLERGY)
+
+SELECT * FROM hc848.MITRE_PATIENT_ALLERGY;
+
+SELECT count(*) FROM (
+    SELECT ALLERGY_CODE, count(distinct ALLERGY_DESCRIPTION) 
+      FROM hc848.MITRE_PATIENT_ALLERGY
+     GROUP BY ALLERGY_CODE
+     HAVING count(distinct ALLERGY_DESCRIPTION) > 1 
+);
+-- 0 (FD possibly)
+
+SELECT count(*) FROM (
+    SELECT ALLERGY_DESCRIPTION, count(distinct ALLERGY_CODE) 
+      FROM hc848.MITRE_PATIENT_ALLERGY
+     GROUP BY ALLERGY_DESCRIPTION
+     HAVING count(distinct ALLERGY_CODE) > 1 
+);
+-- 0 (FD possibly)
+
+-- can we set ALLERGY_CODE as PK in MITRE_PATIENT_ALLERGY?
+-- all other columns MUST be FD on aLLERGY_CODE
+
+SELECT count(*) FROM (
+    SELECT ALLERGY_CODE, count(distinct PATIENT_ID) 
+      FROM hc848.MITRE_PATIENT_ALLERGY
+     GROUP BY ALLERGY_CODE
+     HAVING count(distinct PATIENT_ID) > 1 
+);
+
+-- return > 0 ( NOT Functionally Dependent )
+
+-- MEDICATION_CODE and MEDICATION_DESCRIPTION (table hc848.MITRE_PATIENT_MEDICATION)
+
+SELECT count(*) FROM (
+    SELECT B, count(distinct A) 
+      FROM <table>
+     GROUP BY B
+     HAVING count(distinct A) > 1 
+);
+
+SELECT count(*) FROM (
+    SELECT MEDICATION_DESCRIPTION, count(distinct MEDICATION_CODE) 
+      FROM hc848.MITRE_PATIENT_MEDICATION
+     GROUP BY MEDICATION_DESCRIPTION
+     HAVING count(distinct MEDICATION_CODE) > 1 
+);
+-- 0 (FD possibly)
+
+SELECT count(*) FROM (
+    SELECT MEDICATION_CODE, count(distinct MEDICATION_DESCRIPTION) 
+      FROM hc848.MITRE_PATIENT_MEDICATION
+     GROUP BY MEDICATION_CODE
+     HAVING count(distinct MEDICATION_DESCRIPTION) > 1 
+);
+-- 3 (NOT FD)
+
+SELECT distinct MEDICATION_CODE, MEDICATION_DESCRIPTION
+ FROM hc848.MITRE_PATIENT_MEDICATION
+ WHERE MEDICATION_CODE in ('583214','1049221','1000126')
+ ORDER BY 1;
+
+-- BODYSITE_CODE and BODYSITE_DESCRIPTION (table hc848.MITRE_PATIENT_IMAGING_STUDY)
+
+SELECT count(*) FROM (
+    SELECT BODYSITE_DESCRIPTION, count(distinct BODYSITE_CODE) 
+      FROM hc848.MITRE_PATIENT_IMAGING_STUDY
+     GROUP BY BODYSITE_DESCRIPTION
+     HAVING count(distinct BODYSITE_CODE) > 1 
+);
+-- 0 (FD possibly)
+
+SELECT count(*) FROM (
+    SELECT BODYSITE_CODE, count(distinct BODYSITE_DESCRIPTION) 
+      FROM hc848.MITRE_PATIENT_IMAGING_STUDY
+     GROUP BY BODYSITE_CODE
+     HAVING count(distinct BODYSITE_DESCRIPTION) > 1 
+);
+-- 2 (NO FD)
+
+SELECT distinct BODYSITE_CODE, BODYSITE_DESCRIPTION
+ FROM hc848.MITRE_PATIENT_IMAGING_STUDY
+ WHERE BODYSITE_CODE in ('261179002','51185008')
+ ORDER BY 1;
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+--
+-- L11 Assignment
+--
+select * from hc848.MITRE_PATIENT_PROCEDURE;
+
+-- Q1
+SELECT count(*) FROM (
+    SELECT PROCEDURE_DESCRIPTION, count(distinct PROCEDURE_CODE) 
+      FROM hc848.MITRE_PATIENT_PROCEDURE
+     GROUP BY PROCEDURE_DESCRIPTION
+     HAVING count(distinct PROCEDURE_CODE) > 1 
+);
+
+--Q2
+SELECT count(*) FROM (
+    SELECT PROCEDURE_CODE, count(distinct PROCEDURE_DESCRIPTION) 
+      FROM hc848.MITRE_PATIENT_PROCEDURE
+     GROUP BY PROCEDURE_CODE
+     HAVING count(distinct PROCEDURE_DESCRIPTION) > 1 
+);
+
+SELECT distinct PROCEDURE_CODE, PROCEDURE_DESCRIPTION
+FROM hc848.MITRE_PATIENT_PROCEDURE
+WHERE PROCEDURE_CODE IN (
+    SELECT PROCEDURE_CODE
+      FROM hc848.MITRE_PATIENT_PROCEDURE
+     GROUP BY PROCEDURE_CODE
+     HAVING count(distinct PROCEDURE_DESCRIPTION) > 1)
+ORDER BY 1;
+
+-- Q3
+SELECT count(*) FROM (
+    SELECT REASON_DESCRIPTION, count(distinct REASON_CODE) 
+      FROM hc848.MITRE_PATIENT_PROCEDURE
+     GROUP BY REASON_DESCRIPTION
+     HAVING count(distinct REASON_CODE) > 1 
+);
+
+-- Q4
+SELECT count(*) FROM (
+    SELECT REASON_CODE, count(distinct REASON_DESCRIPTION) 
+      FROM hc848.MITRE_PATIENT_PROCEDURE
+     GROUP BY REASON_CODE
+     HAVING count(distinct REASON_DESCRIPTION) > 1 
+);
+
+-- Q5
+SELECT count(*) FROM (
+    SELECT PROCEDURE_CODE, count(distinct REASON_CODE) 
+      FROM hc848.MITRE_PATIENT_PROCEDURE
+     GROUP BY PROCEDURE_CODE
+     HAVING count(distinct REASON_CODE) > 1 
+);
+
+SELECT distinct PROCEDURE_CODE, REASON_CODE
+FROM hc848.MITRE_PATIENT_PROCEDURE
+WHERE PROCEDURE_CODE IN (
+    SELECT PROCEDURE_CODE
+      FROM hc848.MITRE_PATIENT_PROCEDURE
+     GROUP BY PROCEDURE_CODE
+     HAVING count(distinct REASON_CODE) > 1)
+ORDER BY 1
+FETCH FIRST 10 ROWS ONLY;
+
+-- Q6
+SELECT count(*) FROM (
+    SELECT PROCEDURE_CODE, PROCEDURE_DATE, count(distinct REASON_CODE) 
+      FROM hc848.MITRE_PATIENT_PROCEDURE
+     GROUP BY PROCEDURE_CODE, PROCEDURE_DATE
+     HAVING count(distinct REASON_CODE) > 1 
+);
+
+SELECT count(*) FROM (
+    SELECT PROCEDURE_CODE, PROCEDURE_DATE
+      FROM hc848.MITRE_PATIENT_PROCEDURE
+     GROUP BY PROCEDURE_CODE, PROCEDURE_DATE
+);

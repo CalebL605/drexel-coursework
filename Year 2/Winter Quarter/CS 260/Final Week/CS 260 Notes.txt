@@ -1,0 +1,341 @@
+Notations:
+	Big-Oh (O) => upper bound
+	Little-Oh (o) => loose upper bound
+	Theta (Θ) => approx
+	Big-Omega (Ω) => lower bound
+	Little-Omega (ω) => loose lower bound
+
+	x = func(y) => y is the bound of x
+
+	lim(x/y) -> inf => x is upper bound of y
+	lim(x/y) -> zero => x is lower bound of y
+	lim(x/y) -> cons => x is approximately y
+
+----------------------------------------------------------------------------------------
+Search:
+	Linear Search - basic, inefficient with large size
+	Binary Search - complex but fast no matter the size
+
+----------------------------------------------------------------------------------------
+Sort:
+	Bubble Sort - compares one value at a time to the right and swap as needed
+		    - worst case runtime: T(n) = O(n^2)
+		    - memory usage: O(1)
+
+	Insertion Sort - compares one value to at a time to the left and swap as needed
+		       - worst case runtime: T(n) = O(n^2)
+		       - memory usage: O(1)
+
+	Merge Sort - recursively divide array in half, sort as it comes back together
+		   - runtime: T(n) = O(nlog2(n))
+		   - memory usage: O(n)
+
+	Quick Sort - recursively sort values by less or more of a chosen partition
+		   - best case runtime: T(n) = O(nlog2(n))
+		   - worst case runtime: T(n) = O(n^2)
+		   - average case runtime: T(n) = O(nlog2(n)) with randomization
+		   - best case memory usage: O(log2(n))
+		   - worst case memory usage: O(n)
+		   - overall memory usage: O(n)
+
+----------------------------------------------------------------------------------------
+Data Structure:
+	Node - abstract data type that holds current value and points to next value
+
+	Stack - abstact data type that holds the head node
+	      - last in, first out 
+	      - methods: newStack(), isEmpty(S), push(v, S), top(S), pop(S)
+	      - methods runtime: O(1)
+
+	Queue - abstract data type that holds head node and tail node
+	      - first in, first out
+	      - methods: newQueue(), isEmpty(Q), enqueue(v, Q), front(Q), dequeue(Q)
+	      - methods runtime: O(1)
+
+	Deque - abstract data type that holds head node and tail node
+	      - the nodes have two directional pointers instead of the usual one
+	      - acts like a double ended queue
+	      - can access the end of a queue just as easily as the front
+	      - methods: newDeque(), isEmpty(D), front(D), back(D), pushFront(v, D), 
+			 pushBack(v, D), popFront(D), popBack(D)
+	      - methods runtime: O(1)
+
+----------------------------------------------------------------------------------------
+Hash Table:
+	Values are inserted into an array based on a hash function
+	Hash function converts a value into an array position
+	Collision happens when hash function returns the same index for two values
+	Two ways to happen collision -> Open(Seperate Chaining), Closed(Open Addressing)
+
+	Open Hash Table - uses linked list in each index of the array
+			- no restriction to size
+			- methods: insert(x) O(1), member(x), delete(x) O(N/S) 
+
+	Closed Hash Table - finds new open space in array to store value (overwrite)
+			  - resize array when out of space and then rehash (resize)
+			  - methods: insert(x), member(x), delete(x) O(S)
+			  - worst off then open hash table, why we use it?
+			  - Case 1: store most recent value, collision replaces 
+			  - Case 2: system has limited space
+			  - Case 3: good load factor, (fewer items than spaces)
+
+----------------------------------------------------------------------------------------
+Binary Search Trees:
+	An ordered binary tree with smallest to the left and biggest to the right
+	First value inputted will be the root node
+	
+	Preorder: Node, Left Children, Right Children
+	Inorder: Left Children, Node, Right Children
+	Postorder: Left Children, Right Children, Node
+
+	A tree with n nodes has height h
+	Best Case Tree Height: O(log2(n))
+	Worst Case Tree Height: O(n)
+
+	Runtime: new tree, get root node: O(1)
+		 inorder, preorder, postorder: O(n)
+		 insert item, find item, delete item: O(h)
+
+	Perfect Tree: At height h, there are 2^h nodes
+		      Total Node = 2^(h+1) - 1
+		      Height = log2(n+1) - 1
+
+	Worst tree is a linked list
+
+----------------------------------------------------------------------------------------
+Finding Notation in Code:
+	print statements are O(1)
+	loops are O(n)
+	nested loops are O(n^2) (depends on the amount)
+	loops that dont go through the whole array are O(log(n))
+
+----------------------------------------------------------------------------------------
+MIDTERM MATERIAL ENDS HERE && FINAL MATERIAL STARTS HERE 
+----------------------------------------------------------------------------------------
+AVL Trees:
+	First self-balancing BST
+	Left rotation and right rotation
+	Balances by rotating till everything lines up in one side
+
+	Runtimes:
+		height, getHeight, balance, getBalance, updateHeight O(1)
+		leftRotate, rightRotate, rebalance, getRoot O(1)
+		inorder, preorder, postorder O(n)
+		insert, find, delete, find_min O(log2(n))
+
+
+	Costs:
+		Insert/Delete are slower, but by constant factor
+		More memory to store heights
+		More functions to execute
+
+	Worth It?:
+		How much do you need perfect balance
+		The bigger the data set, the more it will matter
+		Important in Databases and Search Engines
+
+----------------------------------------------------------------------------------------
+Heaps:
+	Implementation of Priority Queue
+	Array-based heap, array acts like a binary tree
+	Min heap is ordered be smallest before largest, max heap is opposite
+	Compared by parent and child relationship, not left and right in array
+	New numbers go in end of heap array, gets compared to parent
+
+	To Delete:
+		first index and last index gets swapped
+		smallest number in last index gets deleted
+		new first index gets compared to child to get swapped with smallest
+
+	Runtime:
+		Insert(x,P), Deletemin(P): Θ(log2 n)
+		Min(P), MakeHeap(max size): Θ(1)
+		Sort: Θ(n log2 n)
+
+----------------------------------------------------------------------------------------
+Huffman Encoding:
+	Uses trees to compress data, foundation of modern compression
+	Creates a binary tree using letter and its frequency in the file
+	Binary tree is created by adding two smallest frequency together
+	Root node of binary tree has the combined frequeny
+	Recursively do that untill the frequency adds up to 1
+	Therefore, only the leaf of the trees have letters
+	The connected nodes are only frequency
+	Left edge is 0 and right edge is 1
+	Generate the binary code by combining the edges till the leaf
+	This way each letter gets assigned a binary code
+	A combination of binary code will equate to a encoded sequence of letters
+	 
+
+----------------------------------------------------------------------------------------
+Depth First Search:
+	Find path through a graph or maze
+	Find (and remove) cycles in a graph
+	DFS looks at every edge and every node by utilizing stack
+	Keeps iterating and then when dead end, backtracks and keeps going
+
+	Runtime:
+		Θ(V + E) or Θ(n + m), is a Linear Graph Algorith
+		V or n for Nodes, and E of m for Edges
+		If there are 0 edges then Θ(V)
+		If every possible edge then Θ(E) which is Θ(V^2)
+
+	Topological sort: determine order in which tasks must be completed
+	
+	Finds Strongly Connected Components (SCC):
+		set of vertexes such that every vertex has a path to every other vertex
+		This means the set must contain a cycle
+
+
+----------------------------------------------------------------------------------------
+Breath First Search:
+	Searches for the closest first
+	Utilizes a queue to search
+	
+	Steps:
+		1) Look at everything 1 edge from starting point
+		2) Look at everything 2 edges from starting point
+		3) Look at everything 3 edges from starting point
+		4) etc
+
+	Runtime:
+		O(V + E)
+		Find Shortest Number of Edges from A to B
+		Find Neighbors in a Peer to Peer Network
+		Crawl a Website or Hard Drive
+		Find a subgraph with no cycles
+
+----------------------------------------------------------------------------------------
+Graphs:
+	Components:
+		Vertex: 
+			object like node or points
+			values can be people, places, items
+
+		Edge: 	
+			relationship between two vertexes
+			directed: one way relationship
+			undirected: two way relationship
+			values can be directions, time, cost (called weights)
+
+	Adjacency Matrix:
+		Shows what relationship each node has with each other in a two way table
+		A node always has a path to itself
+		
+		Advantages:
+			Fixed Memory Usage (No Pointer Management)
+			Constant Time Edge Lookups
+		Disadvantages:
+			Wasted Memory. (Always uses Θ(n^2) memory.)
+
+
+	Adjacency List:
+		Shows what each node is connected to in an one way table
+		Doesn't note self-loops unlike the matrix
+
+		Advantages:
+			Memory Optimized (Best Case Θ(n), Worst Case Θ(n^2)
+		Disadvantages:
+			Θ(n) edge lookups
+			Worst case memory is still Θ(n^2)
+
+	Trade-off: Space (Lists) vs Speed (Matrix)
+
+----------------------------------------------------------------------------------------
+Dijkstra's Algorithm:
+	Finds the shortest path in a graph utilizing weights
+	Only works when all edge weights is greater than 0
+	Doesn't work with negative weight cycles 
+
+	Runtime:
+		Create Priority Queue Θ(V log V)
+		Call Extract Min is called V times Θ(V log V)
+		Update Node in Queue at most E times Θ(E log V)
+		Total Running Time: Θ(V log V + E log V)
+
+	How it works:
+		Finds distance from the beginning node to each connected nodes
+		keep track of each shortest connection for each data
+		Choose a connected node and find distance of each of its connected nodes
+		Iterates the first three step until reached destination
+		Because u kept track of the shortest distance between each node
+		u can form the shortest path using each shortest connection
+
+----------------------------------------------------------------------------------------
+Bellman-Ford:
+	Finds all existing shortest paths
+	Works with negative weight cycles
+	(Not needed to study for, just good to know)
+
+	Runtime:
+		Θ(V^3) where V is the number of nodes
+		Space needed: Θ(V^2)
+		In practice, you need to account for other related costs.
+
+----------------------------------------------------------------------------------------
+Prim's Algorithm:
+	Finds the MST of a graph using BST
+	Is a greedy algorithm that forms path through the shortest connected edge
+	After forming a path to all nodes in graph, it will delete the rest of the edge
+
+	Runtime:
+		O(E log V)
+		Looks at every edge E
+		Updating heap of nodes takes log2 n
+		BST Searchs to log2 n
+
+----------------------------------------------------------------------------------------
+Kruskal's Algorithm:
+	Finds the MST of a graph using array of trees
+	Adds all the smallest edge to form a path
+	If path becomes a cycle, the last edge added will be deleted
+
+	Runtime:
+		There are at most V^2 edges.
+		Sorting the edges is the hardest part of Kruskal’s algorithm.
+		Sorting V^2 items takes O(V^2 log V^2)
+		Remember log V^2 = 2 log V
+		Total Run Time: O(V^2 log V) = O(E log V)
+
+
+----------------------------------------------------------------------------------------
+Master Theorem:
+	T(n) = 1 		n = 1
+	     = aT(n/b) + f(n) 	otherwise
+
+	"a" must be a constant and a >= 1
+	"b" must be a constant and b > 1
+	if "b = 1" then there is an infinite loop
+	f(n) must be an asymptotically positve function (n > n0)
+
+	To Find Notation:
+		1) Compute c = log_b(a)
+
+		2) Determine which of the following is true:
+
+		CASE 1: f(n) = O(n^(c−e)) for some constant e > 0, 
+			then T(n) = O(n^c) and T(n) = Ω(n^c)
+		
+		CASE 2: f(n) = O(n^c log^k n) and f(n) = Ω(n^c log^k n) with k ≥ 0,
+			then T(n) = O(n^c log^(k+1) n) and T(n) = Ω(n^c log^(k+1) n)
+
+		CASE 3: f(n) = Ω(n^(c+e)) with e > 0 and af (n/b) ≤ xf (n) for x < 1
+			and large n, then T(n) = O(f(n)) and T(n) = Ω(f(n))
+
+----------------------------------------------------------------------------------------
+
+215 285 8638
+
+
+
+
+
+
+
+
+
+
+
+
+
+

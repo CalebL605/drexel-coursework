@@ -1,0 +1,290 @@
+\documentclass[12pt]{article}
+
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{fancyhdr}
+\usepackage{csquotes}
+\usepackage{listings}
+
+\setlength{\headheight}{15pt}
+\addtolength{\topmargin}{-3pt}
+\pagestyle{fancy}
+\setlist[enumerate,1]{itemsep=1em, leftmargin=1em}
+\setlist[enumerate,2]{parsep=1em}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\lhead{Caleb Liang}
+\chead{CS 277 Reading 6}
+\rhead{February 18, 2025}
+
+\cfoot{\thepage}
+
+\begin{document}
+\begin{enumerate}
+
+\item Given the grammar from Aho \& Ullman, Eg. 11.4:
+\begin{align}
+<\!S\!> \; &\to \; \text{w} \, \text{c} \, <\!S\!> \\
+<\!S\!> \; &\to \; \{  <\!L\!> \} \\
+<\!S\!> \; &\to \; \text{s} \, ; \\
+<\!L\!> \; &\to \; <\!L\!> \, <\!S\!> \\
+<\!L\!> \; &\to \; \epsilon
+\end{align}
+And the list of strings after each round of productions:
+\begin{table}[h]
+\centering
+\begin{tabular}{c|l|l}
+    & $L(<\!S\!>)$ & $L(<\!L\!>)$ \\
+    \hline
+    \hline
+    Round 1: & s\,; & $\epsilon$ \\
+    \hline
+    Round 2: & w\,c\,s\,; & s\,; \\
+    & \{\,\} & \\
+    \hline
+    Round 3: & w\,c\,w\,c\,s\,; & w\,c\,s\,; \\
+    & w\,c\,\{\,\} & \{\,\} \\
+    & \{s\,;\} & s\,;\,s\,; \\
+    & & s\,;\,w\,c\,s\,; \\
+    & & s\,;\,\{\,\} \\
+\end{tabular}
+\end{table}
+
+Show the (new) strings which are produced in Round 4.
+\begin{table}[h]
+\centering
+\begin{tabular}{l|l|l}
+    & $L(<\!S\!>)$ & $L(<\!L\!>)$ \\
+    \hline
+    \hline
+    Round 4: & w\,c\,w\,c\,w\,c\,s\,; & w\,c\,w\,c\,s\,; \\
+    & w\,c\,w\,c\,\{\,\} & w\,c\,\{\,\} \\
+    & w\,c\,\{s\,;\} & \{s\,;\} \\
+    & \{w\,c\,s\,;\,\} & s\,;\,w\,c\,w\,c\,s\,; \\
+    & \{\{\,\}\,\} & s\,;\,w\,c\,\{\,\} \\
+    & \{s\,;\,s\,;\,\} & s\,;\,\{s\,;\} \\
+    & \{s\,;\,w\,c\,s\,;\,\} & w\,c\,s\,;\,s\,; \\
+    & \{s\,;\,\{\,\}\,\} & w\,c\,s\,;\,w\,c\,s\,; \\
+    & & w\,c\,s\,;\,\{\,\} \\
+    & & w\,c\,s\,;\,w\,c\,w\,c\,s\,; \\
+    & & w\,c\,s\,;\,w\,c\,\{\,\} \\
+    & & w\,c\,s\,;\,\{\,s\,;\,\} \\
+    & & \{\,\}\,s\,; \\
+    & & \{\,\}\,w\,c\,s\,; \\
+    & & \{\,\}\,\{\,\} \\
+    & & \{\,\}\,w\,c\,w\,c\,s\,; \\
+    & & \{\,\}\,w\,c\,\{\,\} \\
+    & & \{\,\}\,\{s\,;\} \\
+    & & s\,;\,s\,;\,s\,; \\
+    & & s\,;\,s\,;\,w\,c\,s\,; \\
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{p{2cm}|p{2cm}|l}
+    & & s\,;\,s\,;\,\{\,\} \\
+    & & s\,;\,s\,;\,w\,c\,w\,c\,s\,; \\
+    & & s\,;\,s\,;\,w\,c\,\{\,\} \\
+    & & s\,;\,s\,;\,\{s\,;\} \\
+    & & s\,;\,w\,c\,s\,;\,s\,; \\
+    & & s\,;\,w\,c\,s\,;\,w\,c\,s\,; \\
+    & & s\,;\,w\,c\,s\,;\,\{\,\} \\
+    & & s\,;\,w\,c\,s\,;\,w\,c\,w\,c\,s\,; \\
+    & & s\,;\,w\,c\,s\,;\,w\,c\,\{\,\} \\
+    & & s\,;\,w\,c\,s\,;\,\{s\,;\} \\
+    & & s\,;\,\{\,\}\,s\,; \\
+    & & s\,;\,\{\,\}\,w\,c\,s\,; \\
+    & & s\,;\,\{\,\}\,\{\,\} \\
+    & & s\,;\,\{\,\}\,w\,c\,w\,c\,s\,; \\
+    & & s\,;\,\{\,\}\,w\,c\,\{\,\} \\
+    & & s\,;\,\{\,\}\,\{s\,;\} \\
+\end{tabular}
+\end{table}
+
+\setcounter{equation}{0}
+
+\item Using the statement grammar of Fig. 11 (question 1), find parse trees for the 
+following strings:
+\begin{enumerate}
+\item w\,c\,w\,c\,s\,;
+\begin{lstlisting}
+    <S>
+ /   |   \
+w    c   <S>
+       /  |  \
+      w   c  <S>
+              |
+              s;
+\end{lstlisting}
+
+\item \{s\,;\,\}
+\begin{lstlisting}[mathescape=true]
+    <S>
+ /   |   \
+{   <L>   }
+   /   \
+ <L>   <S>
+  |     |
+  $\epsilon$      s;
+\end{lstlisting}
+
+\pagebreak
+
+\item \{s\,;\,w\,c\,s\,;\,\}
+\begin{lstlisting}[mathescape=true]
+          <S>
+       /   |   \
+      {   <L>   }
+        /     \
+     <L>       <S>
+    /   \    /  |  \
+  <L>   <S> w   c  <S>
+   |     |          |
+   $\epsilon$      s;         s;
+\end{lstlisting}
+
+\end{enumerate}
+
+\item In the grammar of Aho \& Ullman, Fig. 11.22:
+\begin{align}
+<\!E\!> \; &\to \; <\!E\!> + <\!T\!> \; \mid \; <\!E\!> - <\!T\!> \; \mid \; <\!T\!> \\
+<\!T\!> \; &\to \; <\!T\!> * <\!F\!> \; \mid \; <\!T\!> / <\!F\!> \; \mid \; <\!F\!> \\
+<\!F\!> \; &\to \; ( <\!E\!> ) \; \mid \; <\!N\!> \\
+<\!N\!> \; &\to \; <\!N\!> \; <\!D\!> \; \mid \; <\!D\!>\\
+<\!D\!> \; &\to \; 0 \, \mid \, 1 \, \mid \cdots \mid \, 9
+\end{align}
+, give the unique parse tree for each of the following expressions:
+\begin{enumerate}
+\item $(1+2)/3$
+\begin{lstlisting}[mathescape=true]
+        <E>
+         |
+        <T>
+      /  |  \
+    <T>  /  <F>
+     |       |  
+    <F>     <N>
+  /  |  \    |
+ (  <E>  )  <D>
+  /  |  \    | 
+<E>  +  <T>  3
+ |       | 
+<T>     <F>
+ |       |
+<F>     <N>
+ |       |
+<N>     <D>
+ |       |
+<D>      2
+ |
+ 1
+\end{lstlisting}
+
+\item $1*2-3$
+\begin{lstlisting}[mathescape=true]
+       <E>
+     /  |  \
+   <E>  _  <T>
+    |       |
+   <T>     <F>
+  / | \     |  
+<T> * <F>  <N>
+ |     |    |
+<F>   <N>  <D>
+ |     |    |
+<N>   <D>   3
+ |     |
+<D>    2
+ |
+ 1
+\end{lstlisting}
+
+
+\item $(1+2)*(3+4)$
+\begin{lstlisting}[mathescape=true]
+         <E>
+          |
+         <T>
+     /    |    \
+   <T>    *    <F>
+    |        /  |  \  
+   <F>      (  <E>  )
+ /  |  \      / | \
+(  <E>  )   <E> + <T>
+  / | \      |     | 
+<E> + <T>   <T>   <F>
+ |     |     |     | 
+<T>   <F>   <F>   <N>
+ |     |     |     |
+<F>   <N>   <N>   <D>
+ |     |     |     |
+<N>   <D>   <D>    4
+ |     |     |
+<D>    2     3
+ |
+ 1
+\end{lstlisting}
+
+\end{enumerate}
+
+\setcounter{equation}{0}
+
+\item The expressions of the grammar in Fig. 11.22 have two levels of precedence; +
+and - at one level, and * and / at a second, higher level. In general, we can handle 
+expressions with k levels of precedence by using k + 1 syntactic categories. Modify the 
+grammar of Fig. 11.22 to include the exponentiation operator \^{}, which is at a level of 
+precedence higher than * and /. As a hint, define a primary to be an operand or a 
+parenthesized expression, and redefine a factor to be one or more primaries connected 
+by the exponentiation operator. Note that exponentiation groups from the right, not the 
+left, and 2\^{}3\^{}4 means 2\^{}(3\^{}4), rather than (2\^{}3)\^{}4. How do we force 
+grouping from the right among primaries?
+\begin{align}
+    <\!E\!> \; &\to \; <\!E\!> + <\!T\!> \; \mid \; <\!E\!> - <\!T\!> \; \mid \; <\!T\!> \\
+    <\!T\!> \; &\to \; <\!T\!> * <\!F\!> \; \mid \; <\!T\!> / <\!F\!> \; \mid \; <\!F\!> \\
+    <\!F\!> \; &\to \; <\!P\!> \, \hat{} \, <\!F\!> \; \mid \; <\!P\!> \\
+    <\!P\!> \; &\to \; ( <\!E\!> ) \; \mid \; <\!N\!> \\
+    <\!N\!> \; &\to \; <\!N\!> \; <\!D\!> \; \mid \; <\!D\!>\\
+    <\!D\!> \; &\to \; 0 \, \mid \, 1 \, \mid \cdots \mid \, 9
+\end{align}
+
+\setcounter{equation}{0}
+
+\item Consider the following grammar:
+\begin{align}
+<\!S\!> \; &\to \; \textbf{x} <\!S\!> \textbf{x} \\
+<\!S\!> \; &\to \; \textbf{y} \; \textbf{y} <\!S\!> \\
+<\!S\!> \; &\to \; \textbf{cat}
+\end{align}
+Prove, using induction, that every string $s \in L(<\!S\!>)$ has an even number of $x$ 
+characters.
+
+\setcounter{equation}{0}
+
+\textbf{Base Case:} \\ 
+The simplest string derivable from $<\!\!S\!\!>$ is the third production: $<\!\!S\!\!> \; \to 
+\textbf{cat}$. And since the string "cat" contains zero occurences of $x$, the string has an
+even number of $x$ characters. Therefore the base case holds.
+
+\textbf{Inductive Hypothesis:} \\
+Assume that for some string derived from $s \in L(<\!S\!>)$ there is an even number of $x$ 
+characters.
+
+\textbf{Inductive Case:} \\
+There are two more productions so there are two cases we need to consider:
+\begin{itemize}
+    \item \textbf{Case 1:} If $<\!\!S\!\!> \; \to \; \textbf{x} <\!\!S\!\!> \textbf{x}$ is applied,
+    and the inner $<\!\!S\!\!>$ derives a string with an even number of $x$'s (by IH), then the 
+    entire string will have an even number of $x$'s because the two additional $x$'s (one at the 
+    beginning and one at the end) maintain the even count since $\text{even} + 2 = \text{even}$.
+    \item \textbf{Case 2:} If $<\!\!S\!\!> \; \to \; \textbf{y} \; \textbf{y} <\!\!S\!\!>$ is
+    applied, the number of $x$'s remains unchanged by this production, and thus remains even by 
+    the IH.
+\end{itemize}
+Since all possible string derivations maintain the even count of $x$ characters, by induction, 
+every string $s \in L(<\!S\!>)$ has an even number of $x$ characters.
+
+\end{enumerate}
+\end{document}

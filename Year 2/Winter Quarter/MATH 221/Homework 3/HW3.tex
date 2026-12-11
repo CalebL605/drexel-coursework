@@ -1,0 +1,306 @@
+\documentclass[numbers=enddot,12pt,final,onecolumn,notitlepage]{scrartcl}%
+\usepackage{amsfonts}
+\usepackage[headsepline,footsepline,manualmark]{scrlayer-scrpage}
+\usepackage[all,cmtip]{xy}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{framed}
+\usepackage{comment}
+\usepackage{color}
+\usepackage{hyperref}
+\usepackage[sc]{mathpazo}
+\usepackage[T1]{fontenc}
+\usepackage{needspace}
+\usepackage{tabls}
+\usepackage{tikz}
+\usepackage{ytableau}
+\usepackage{skak}
+\usepackage{rotating}
+\usepackage{parskip}
+\usepackage[framemethod=tikz]{mdframed}
+%TCIDATA{OutputFilter=latex2.dll}
+%TCIDATA{Version=5.50.0.2960}
+%TCIDATA{LastRevised=Tuesday, January 09, 2024 07:35:03}
+%TCIDATA{SuppressPackageManagement}
+%TCIDATA{<META NAME="GraphicsSave" CONTENT="32">}
+%TCIDATA{<META NAME="SaveForMode" CONTENT="1">}
+%TCIDATA{BibliographyScheme=Manual}
+%BeginMSIPreambleData
+\providecommand{\U}[1]{\protect\rule{.1in}{.1in}}
+%EndMSIPreambleData
+\newcounter{exer}
+\theoremstyle{definition}
+\newtheorem{theo}{Theorem}[section]
+\newenvironment{theorem}[1][]
+{\begin{theo}[#1]\begin{leftbar}}
+{\end{leftbar}\end{theo}}
+\newtheorem{lem}[theo]{Lemma}
+\newenvironment{lemma}[1][]
+{\begin{lem}[#1]\begin{leftbar}}
+{\end{leftbar}\end{lem}}
+\newtheorem{prop}[theo]{Proposition}
+\newenvironment{proposition}[1][]
+{\begin{prop}[#1]\begin{leftbar}}
+{\end{leftbar}\end{prop}}
+\newtheorem{defi}[theo]{Definition}
+\newenvironment{definition}[1][]
+{\begin{defi}[#1]\begin{leftbar}}
+{\end{leftbar}\end{defi}}
+\newtheorem{remk}[theo]{Remark}
+\newenvironment{remark}[1][]
+{\begin{remk}[#1]\begin{leftbar}}
+{\end{leftbar}\end{remk}}
+\newtheorem{coro}[theo]{Corollary}
+\newenvironment{corollary}[1][]
+{\begin{coro}[#1]\begin{leftbar}}
+{\end{leftbar}\end{coro}}
+\newtheorem{conv}[theo]{Convention}
+\newenvironment{condition}[1][]
+{\begin{conv}[#1]\begin{leftbar}}
+{\end{leftbar}\end{conv}}
+\newtheorem{quest}[theo]{Question}
+\newenvironment{algorithm}[1][]
+{\begin{quest}[#1]\begin{leftbar}}
+{\end{leftbar}\end{quest}}
+\newtheorem{warn}[theo]{Warning}
+\newenvironment{conclusion}[1][]
+{\begin{warn}[#1]\begin{leftbar}}
+{\end{leftbar}\end{warn}}
+\newtheorem{conj}[theo]{Conjecture}
+\newenvironment{conjecture}[1][]
+{\begin{conj}[#1]\begin{leftbar}}
+{\end{leftbar}\end{conj}}
+\newtheorem{exam}[theo]{Example}
+\newenvironment{example}[1][]
+{\begin{exam}[#1]\begin{leftbar}}
+{\end{leftbar}\end{exam}}
+\newtheorem{exmp}[exer]{Exercise}
+\newenvironment{exercise}[1][]
+{\begin{exmp}[#1]\begin{leftbar}}
+{\end{leftbar}\end{exmp}}
+\newenvironment{statement}{\begin{quote}}{\end{quote}}
+\newenvironment{fns}{\begin{footnotesize}}{\end{footnotesize}}
+\iffalse
+\newenvironment{proof}[1][Proof]{\noindent\textbf{#1.} }{\ \rule{0.5em}{0.5em}}
+\fi
+\let\sumnonlimits\sum
+\let\prodnonlimits\prod
+\let\cupnonlimits\bigcup
+\let\capnonlimits\bigcap
+\renewcommand{\sum}{\sumnonlimits\limits}
+\renewcommand{\prod}{\prodnonlimits\limits}
+\renewcommand{\bigcup}{\cupnonlimits\limits}
+\renewcommand{\bigcap}{\capnonlimits\limits}
+\setlength\tablinesep{3pt}
+\setlength\arraylinesep{3pt}
+\setlength\extrarulesep{3pt}
+\voffset=0cm
+\hoffset=-0.7cm
+\setlength\textheight{22.5cm}
+\setlength\textwidth{15.5cm}
+\newenvironment{verlong}{}{}
+\newenvironment{vershort}{}{}
+\newenvironment{noncompile}{}{}
+\excludecomment{verlong}
+\includecomment{vershort}
+\excludecomment{noncompile}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\set}[1]{\left\{ #1 \right\}}
+\newcommand{\abs}[1]{\left| #1 \right|}
+\newcommand{\tup}[1]{\left( #1 \right)}
+\newcommand{\ive}[1]{\left[ #1 \right]}
+\newcommand{\underbrack}[2]{\underbrace{#1}_{\substack{#2}}}
+\newcommand{\are}{\ar@{-}}
+\newcommand{\arebi}[1][]{\ar@{<-}@/_/[#1] \ar@/^/[#1]}
+\ihead{Math 221 Winter 2024 (Darij Grinberg): homework set 3}
+\ohead{page \thepage}
+\cfoot{}
+\begin{document}
+
+\begin{center}
+\textbf{Math 221 Winter 2024 (Darij Grinberg): homework set 3}
+
+due date: Sunday 2024-02-04 at 11:59PM on gradescope (
+\url{https://www.gradescope.com/courses/684379} ).
+
+Please solve only \textbf{3 of the 6 exercises}.
+\end{center}
+
+Recall that $\mathbb{N}=\left\{  0,1,2,\ldots\right\}  $.
+
+\begin{exercise}
+Let $a,b\in\mathbb{Z}$. Prove the following:
+
+\textbf{(a)} If $a\mid b$, then $a^{k}\mid b^{k}$ for each $k\in\mathbb{N}$.
+
+\textbf{(b)} Let $n\in\mathbb{Z}$. If $a\equiv b\operatorname{mod}n$, then
+$a^{k}\equiv b^{k}\operatorname{mod}n$ for each $k\in\mathbb{N}$.
+\end{exercise}
+
+\begin{proof}
+    \textbf{Exercise 1. (a)}
+
+    Assume $a\mid b$, which means that there exists an integer $c$ such that $b=a\cdot c$.
+
+    Now lets consider $b^{k}$:
+    \[
+        b^{k} = (a\cdot c)^{k} = a^{k}\cdot c^{k}
+    \]
+
+    Since $m$ is an integer, $m^{k}$ is also an integer, and therefore, $a^{k}\mid b^{k}$.  
+\end{proof}
+
+\begin{proof}
+    \textbf{Exercise 1. (b)}
+
+    By definition, $a\equiv b\operatorname{mod}n$ is $n\mid a - b$. This implies that there 
+    exists an integer $c$ such that $a-b = n\cdot c$.
+
+    Now lets consider $a^{k} - b^{k}$:
+    \[
+        a^{k}-b^{k} = (a-b)(a^{k-1}+a^{k-2}b+...+b^{k-1})
+    \]
+
+    Then substitute $a-b$ with $n\cdot c$:
+    \[
+        a^{k}-b^{k} = (n\cdot c)(a^{k-1}+a^{k-2}b+...+b^{k-1})
+    \]
+
+    As we can see, $a^{k}-b^{k}$ is divisible by $n$. 
+    Therefore, $a^{k}\equiv b^{k}\operatorname{mod}n$ is true.
+\end{proof}
+
+\bigskip
+
+\begin{exercise}
+Let $n,d,a,b\in\mathbb{Z}$, and assume that $d\neq0$ and $da\equiv
+db\operatorname{mod}dn$.
+
+\textbf{(a)} Prove that $a\equiv b\operatorname{mod}n$.
+
+\textbf{(b)} Show by an example that $a\equiv b\operatorname{mod}dn$ is not
+necessarily true (i.e., we cannot simply cancel the $d$ from $da$ and $db$
+while leaving the $dn$ unchanged).
+\end{exercise}
+
+\begin{proof}
+    \textbf{Exercise 2. (a)}
+
+    By definition, $da\equiv db\operatorname{mod}dn$ is $dn\mid da - db$. This implies that there 
+    exists an integer $c$ such that $da-db = dn\cdot c$.
+
+    Since $d\neq0$, we can divide by $d$:
+    \[
+        a-b = n\cdot c
+    \]
+
+    As we can see, $a-b$ is divisible by $n$. Therefore, $a\equiv b\operatorname{mod}n$ is true.
+\end{proof}
+
+\begin{proof}
+    \textbf{Exercise 2. (b)}
+
+    Consider $a=5$, $b=3$, $n=2$, and $d=10$.
+
+    After plugging them in $da\equiv db\operatorname{mod}dn$, we get:
+    \[
+        5\cdot10\equiv3\cdot10\operatorname{mod}2\cdot10
+    \]
+    \[
+        50\equiv30\operatorname{mod}20
+    \]
+    \[
+        20\mid 50 - 30
+    \]
+
+    As we can see, that statement is true.
+
+    But if we plug them in $a\equiv b\operatorname{mod}dn$, we get:
+    \[
+        5\equiv3\operatorname{mod}2\cdot10
+    \]
+    \[
+        5\equiv3\operatorname{mod}20
+    \]
+    \[
+        20\mid 5 - 3
+    \]
+
+    As we can see, the statement cannot hold true. 
+    Therefore, $a\equiv b\operatorname{mod}dn$ is not necessarily true.
+\end{proof}
+
+\bigskip
+
+\begin{exercise}
+Let $n$ be any integer. Prove the following:
+
+\textbf{(a)} If $n$ is odd, then $8\mid n^{2}-1$.
+
+\textbf{(b)} If $3\nmid n$, then $3\mid n^{2}-1$.
+
+[\textbf{Hint:} In part \textbf{(a)}, write $n$ as $2k+1$. In part
+\textbf{(b)}, write $n$ as $q\cdot3+r$ and consider the possible values for
+$r$.]
+\end{exercise}
+
+\begin{proof}
+    \textbf{Exercise 3. (a)}
+
+    If $n$ is odd, then $n$ can be expressed as $2k+1$ for some integer $k$.
+
+    If we plug $2k+1$ into $8\mid n^{2}-1$, we get:
+    \[
+        8\mid(2k+1)^{2}-1
+    \]
+    \[
+        8\mid4k^{2}+4k+1-1
+    \]
+    \[
+        8\mid4k^{2}+4k
+    \]
+    \[
+        8\mid4k(k+1)
+    \]
+    \[
+        2\mid k(k+1)
+    \]
+
+    In the equation above, $k(k+1)$ must be even. This is because either $k$ or $k+1$ will be even 
+    and the other odd, and the product of an even and odd always results in an even. We also know
+    that any even number can be divisible by 2. Therefore, $8\mid n^{2}-1$ is true if $n$ is odd.
+    
+\end{proof}
+
+\begin{proof}
+    \textbf{Exercise 3. (b)}
+
+    If $n$ is not divisible by 3, then $n$ can be expressed as $q\cdot 3 + r$, where $q$ is the 
+    quotient and $r$ is the remainder of when $n$ is divided by 3.
+
+    If we plug $q\cdot3+r$ into $3\mid n^{2}-1$, we get:
+    \[
+        3\mid(q\cdot 3 + r)^{2}-1
+    \]
+    \[
+        3\mid9q^{2}+6qr+r^{2}-1
+    \]
+
+    We can confirm if the equation is true by plugging in all the possible values of $r$:
+    \begin{itemize}
+        \item If $r=0$, that means $3\mid n$, and we get $3\mid9q^{2}-1$ which is false.
+        \item If $r=1$, that means $3\nmid n$, and we get $3\mid9q^{2}+6q$ which is true.
+        \item If $r=2$, that means $3\nmid n$, and we get $3\mid9q^{2}+12q+3$ which is true.
+    \end{itemize}
+    
+    \bigskip
+
+    As we can see above, when $3\nmid n$, $3\mid n^{2}-1$ holds true.
+\end{proof}
+
+\end{document}

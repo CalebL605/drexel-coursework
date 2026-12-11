@@ -1,0 +1,33 @@
+SELECT * FROM hc848.DATA_ELECTRIC_VEHICLE;
+
+SELECT count(*),count(DOL                                          ),count(DISTINCT DOL                                          ) FROM hc848.DATA_ELECTRIC_VEHICLE;
+SELECT count(*),count(VIN                                          ),count(DISTINCT VIN                                          ) FROM hc848.DATA_ELECTRIC_VEHICLE;
+SELECT count(*),count(COUNTY                                       ),count(DISTINCT COUNTY                                       ) FROM hc848.DATA_ELECTRIC_VEHICLE;
+SELECT count(*),count(CITY                                         ),count(DISTINCT CITY                                         ) FROM hc848.DATA_ELECTRIC_VEHICLE;
+SELECT count(*),count(STATE                                        ),count(DISTINCT STATE                                        ) FROM hc848.DATA_ELECTRIC_VEHICLE;
+SELECT count(*),count(POSTAL_CODE                                  ),count(DISTINCT POSTAL_CODE                                  ) FROM hc848.DATA_ELECTRIC_VEHICLE;
+SELECT count(*),count(MODEL_YEAR                                   ),count(DISTINCT MODEL_YEAR                                   ) FROM hc848.DATA_ELECTRIC_VEHICLE;
+SELECT count(*),count(MAKE                                         ),count(DISTINCT MAKE                                         ) FROM hc848.DATA_ELECTRIC_VEHICLE;
+SELECT count(*),count(MODEL                                        ),count(DISTINCT MODEL                                        ) FROM hc848.DATA_ELECTRIC_VEHICLE;
+SELECT count(*),count(ELECTRIC_VEHICLE_TYPE                        ),count(DISTINCT ELECTRIC_VEHICLE_TYPE                        ) FROM hc848.DATA_ELECTRIC_VEHICLE;
+SELECT count(*),count(CLEAN_ALTERNATIVE_FUEL_VEHICLE_ELIGIBILITY   ),count(DISTINCT CLEAN_ALTERNATIVE_FUEL_VEHICLE_ELIGIBILITY   ) FROM hc848.DATA_ELECTRIC_VEHICLE;
+SELECT count(*),count(ELECTRIC_RANGE                               ),count(DISTINCT ELECTRIC_RANGE                               ) FROM hc848.DATA_ELECTRIC_VEHICLE;
+SELECT count(*),count(BASE_MSRP                                    ),count(DISTINCT BASE_MSRP                                    ) FROM hc848.DATA_ELECTRIC_VEHICLE;
+SELECT count(*),count(LEGISLATIVE_DISTRICT                         ),count(DISTINCT LEGISLATIVE_DISTRICT                         ) FROM hc848.DATA_ELECTRIC_VEHICLE;
+SELECT count(*),count(ELECTRIC_UTILITY                             ),count(DISTINCT ELECTRIC_UTILITY                             ) FROM hc848.DATA_ELECTRIC_VEHICLE;
+
+SELECT DOL                                          , count(*) FROM hc848.DATA_ELECTRIC_VEHICLE GROUP BY DOL                                           ORDER BY 1;
+SELECT VIN                                          , count(*) FROM hc848.DATA_ELECTRIC_VEHICLE GROUP BY VIN                                           ORDER BY 1;
+SELECT COUNTY                                       , count(*) FROM hc848.DATA_ELECTRIC_VEHICLE GROUP BY COUNTY                                        ORDER BY 1;
+SELECT CITY                                         , count(*) FROM hc848.DATA_ELECTRIC_VEHICLE GROUP BY CITY                                          ORDER BY 1;
+SELECT STATE                                        , count(*) FROM hc848.DATA_ELECTRIC_VEHICLE GROUP BY STATE                                         ORDER BY 1;
+SELECT POSTAL_CODE                                  , count(*) FROM hc848.DATA_ELECTRIC_VEHICLE GROUP BY POSTAL_CODE                                   ORDER BY 1;
+SELECT MODEL_YEAR                                   , count(*) FROM hc848.DATA_ELECTRIC_VEHICLE GROUP BY MODEL_YEAR                                    ORDER BY 1;
+SELECT MAKE                                         , count(*) FROM hc848.DATA_ELECTRIC_VEHICLE GROUP BY MAKE                                          ORDER BY 1;
+SELECT MODEL                                        , count(*) FROM hc848.DATA_ELECTRIC_VEHICLE GROUP BY MODEL                                         ORDER BY 1;
+SELECT ELECTRIC_VEHICLE_TYPE                        , count(*) FROM hc848.DATA_ELECTRIC_VEHICLE GROUP BY ELECTRIC_VEHICLE_TYPE                         ORDER BY 1;
+SELECT CLEAN_ALTERNATIVE_FUEL_VEHICLE_ELIGIBILITY   , count(*) FROM hc848.DATA_ELECTRIC_VEHICLE GROUP BY CLEAN_ALTERNATIVE_FUEL_VEHICLE_ELIGIBILITY    ORDER BY 1;
+SELECT ELECTRIC_RANGE                               , count(*) FROM hc848.DATA_ELECTRIC_VEHICLE GROUP BY ELECTRIC_RANGE                                ORDER BY 1;
+SELECT BASE_MSRP                                    , count(*) FROM hc848.DATA_ELECTRIC_VEHICLE GROUP BY BASE_MSRP                                     ORDER BY 1;
+SELECT LEGISLATIVE_DISTRICT                         , count(*) FROM hc848.DATA_ELECTRIC_VEHICLE GROUP BY LEGISLATIVE_DISTRICT                          ORDER BY 1;
+SELECT ELECTRIC_UTILITY                             , count(*) FROM hc848.DATA_ELECTRIC_VEHICLE GROUP BY ELECTRIC_UTILITY                              ORDER BY 1;

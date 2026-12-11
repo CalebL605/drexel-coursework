@@ -1,0 +1,63 @@
+<h1>Module Moderation</h1>
+
+{{#if success}}
+    <div class="alert alert-success">{{success}}</div>
+{{/if}}
+
+{{#if error}}
+    <div class="alert alert-danger">{{error}}</div>
+{{/if}}
+
+{{#if modules.length}}
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Type</th>
+                    <th>Submitted</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each modules}}
+                    <tr>
+                        <td>
+                            <strong>{{title}}</strong>
+                            {{#if description}}
+                                <br><small class="text-muted">{{description}}</small>
+                            {{/if}}
+                        </td>
+                        <td>{{authorName}}</td>
+                        <td>{{type}}</td>
+                        <td>{{formatDate created}}</td>
+                        <td>
+                            <div class="btn-group btn-group-sm">
+                                <a href="/modules/{{moduleID}}" class="btn btn-outline-primary">
+                                    <i class="fas fa-eye"></i> Review
+                                </a>
+                                <form method="POST" action="/modules/moderate/{{moduleID}}/approve" class="d-inline">
+                                    <button type="submit" class="btn btn-success" onclick="return confirm('Approve this module?')">
+                                        <i class="fas fa-check"></i> Approve
+                                    </button>
+                                </form>
+                                <form method="POST" action="/modules/moderate/{{moduleID}}/reject" class="d-inline">
+                                    <button type="submit" class="btn btn-danger" onclick="return confirm('Reject this module?')">
+                                        <i class="fas fa-times"></i> Reject
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+{{else}}
+    <div class="text-center py-5">
+        <i class="fas fa-gavel text-muted" style="font-size: 3rem;"></i>
+        <h3 class="mt-3 text-muted">No modules pending moderation</h3>
+        <p class="text-muted">All submitted modules have been reviewed.</p>
+    </div>
+{{/if}}

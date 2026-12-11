@@ -1,0 +1,541 @@
+\documentclass[12pt]{article}
+
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{fancyhdr}
+\usepackage{csquotes}
+\usepackage{listings}
+
+\usepackage{tikz}
+\usetikzlibrary{automata, positioning}
+
+\setlength{\headheight}{15pt}
+\addtolength{\topmargin}{-3pt}
+\pagestyle{fancy}
+\setlist[enumerate,1]{itemsep=1em, leftmargin=1em}
+\setlist[enumerate,2]{parsep=1em}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\lhead{Caleb Liang}
+\chead{CS 277 Reading 8}
+\rhead{March 4, 2025}
+
+\cfoot{\thepage}
+
+\begin{document}
+\begin{enumerate}
+
+\item Consider the following grammar:
+\begin{align}
+    S \, &\rightarrow \, M \\
+    S \, &\rightarrow \, U \\
+    M \, &\rightarrow \, \textbf{'if'} \; \textbf{'e'} \; M \; \textbf{'else'} \; M \\
+    M \, &\rightarrow \, \textbf{'s;'} \\
+    U \, &\rightarrow \, \textbf{'if'} \; \textbf{'e'} \; S \\
+    U \, &\rightarrow \, \textbf{'if'} \; \textbf{'e'} \; M \; \textbf{'else'} \; U
+\end{align}
+\setcounter{equation}{0}
+
+\vspace{-10pt}
+Provide a left-most derivation to show that the following strings are in L(S) (ignore whitespace,
+other than to separate tokens):
+\begin{enumerate}
+\item \texttt{if e s;}
+\begin{flushleft}
+    $S$ \\
+    $U$ \\
+    \texttt{if} \, \texttt{e} \, $S$ \\
+    \texttt{if} \, \texttt{e} \, $M$ \\
+    \texttt{if} \, \texttt{e} \, \texttt{s;}
+\end{flushleft}
+
+\item \texttt{if e s; else s;}
+\begin{flushleft}
+    $S$ \\
+    $M$ \\
+    \texttt{if} \, \texttt{e} \, $M$ \, \texttt{else} \, $M$ \\
+    \texttt{if} \, \texttt{e} \, \texttt{s;} \, \texttt{else} \, $M$ \\
+    \texttt{if} \, \texttt{e} \, \texttt{s;} \, \texttt{else} \, \texttt{s;}
+\end{flushleft}
+
+\item \texttt{if e if e s; else s;}
+\begin{flushleft}
+    $S$ \\
+    $U$ \\
+    \texttt{if} \, \texttt{e} \, $S$ \\
+    \texttt{if} \, \texttt{e} \, $M$ \\
+    \texttt{if} \, \texttt{e} \, \texttt{if} \, \texttt{e} \, $M$ \, \texttt{else} \, $M$ \\
+    \texttt{if} \, \texttt{e} \, \texttt{if} \, \texttt{e} \, \texttt{s;} \, \texttt{else} \, $M$ \\
+    \texttt{if} \, \texttt{e} \, \texttt{if} \, \texttt{e} \, \texttt{s;} \, \texttt{else} \, \texttt{s;}
+\end{flushleft}
+
+\item \texttt{if e if e s; else s; else s;}
+\begin{flushleft}
+    $S$ \\
+    $M$ \\
+    \texttt{if} \, \texttt{e} \, $M$ \, \texttt{else} \, $M$ \\
+    \texttt{if} \, \texttt{e} \, \texttt{if} \, \texttt{e} \, $M$ \, \texttt{else} \, $M$ \, \texttt{else} \, $M$ \\
+    \texttt{if} \, \texttt{e} \, \texttt{if} \, \texttt{e} \, \texttt{s;} \, \texttt{else} \, $M$ \, \texttt{else} \, $M$ \\
+    \texttt{if} \, \texttt{e} \, \texttt{if} \, \texttt{e} \, \texttt{s;} \, \texttt{else} \, \texttt{s;} \, \texttt{else} \, $M$ \\
+    \texttt{if} \, \texttt{e} \, \texttt{if} \, \texttt{e} \, \texttt{s;} \, \texttt{else} \, \texttt{s;} \, \texttt{else} \, \texttt{s;}
+\end{flushleft}
+
+\end{enumerate}
+
+\item Consider the following grammar:
+\begin{align*}
+    \begin{aligned}
+        (1) \quad E \, &\rightarrow \, T \; R \\
+        (2) \quad R \, &\rightarrow \, \epsilon \\
+        (3) \quad R \, &\rightarrow \, \text{'+'} \; E \\
+        (4) \quad R \, &\rightarrow \, \text{'-'} \; E \\
+        (5) \quad T \, &\rightarrow \, F \; S
+    \end{aligned}
+    &\qquad\qquad\qquad\qquad\qquad
+    \begin{aligned}
+        (6) \quad S \, &\rightarrow \, \epsilon \\
+        (7) \quad S \, &\rightarrow \, \text{'*'} \; T \\
+        (8) \quad S \, &\rightarrow \, \text{'/'} \; T \\
+        (9) \quad F \, &\rightarrow \, \text{'\textbf{n}'} \\
+        (10) \quad F \, &\rightarrow \, \text{'('} \; E \; \text{')'}
+    \end{aligned}
+\end{align*}
+
+\setcounter{equation}{0}
+
+\vspace{-10pt}
+Provide a parse trees to show that the following strings are in L(E) (ignore whitespace, other
+than to separate tokens):
+\begin{enumerate}
+\item \texttt{n-n+n}
+\begin{center}
+    \begin{tikzpicture}[
+        level 1/.style={sibling distance=3cm}, 
+        level 2/.style={sibling distance=1.5cm},
+        level 3/.style={sibling distance=3cm},
+        level 4/.style={sibling distance=1.5cm}]
+        \node {E}
+            child { node {T}
+                child { node {F}
+                    child { node {\textbf{n}} }
+                }
+                child { node {S}
+                    child { node {$\epsilon$} }
+                } 
+            }
+            child { node {R}
+                child { node {\textbf{-}} }
+                child { node {E}
+                    child { node {T}
+                        child { node {F} 
+                            child { node {\textbf{n}} }
+                        }
+                        child { node {S} 
+                            child { node {$\epsilon$} }
+                        }
+                    }
+                    child { node {R}
+                        child { node {\textbf{+}} }
+                        child { node {E} 
+                            child { node {T} 
+                                child { node {F} 
+                                    child { node {\textbf{n}} }
+                                }
+                                child { node {S} 
+                                    child { node {$\epsilon$} }
+                                }
+                            }
+                            child { node {R} 
+                                child { node {$\epsilon$} }
+                            }
+                        } 
+                    } 
+                } 
+            };
+    \end{tikzpicture}
+\end{center}
+
+\newpage
+
+\item \texttt{n-(n+n)}
+\begin{center}
+    \begin{tikzpicture}[
+        level 1/.style={sibling distance=6cm}, 
+        level 2/.style={sibling distance=3cm},
+        level 5/.style={sibling distance=1.5cm},
+        level 6/.style={sibling distance=3cm},
+        level 7/.style={sibling distance=1.5cm}]
+        \node {E}
+            child { node {T}
+                child { node {F}
+                    child { node {\textbf{n}} }
+                }
+                child { node {S}
+                    child { node {$\epsilon$} }
+                }
+            }
+            child { node {R}
+                child { node {\textbf{-}} }
+                child { node {E}
+                    child { node {T}
+                        child { node {F}
+                            child { node {\textbf{(}} }
+                            child { node {E} 
+                                child { node {T}
+                                    child { node {F} 
+                                        child { node {\textbf{n}} }
+                                    }
+                                    child { node {S} 
+                                        child { node {$\epsilon$} }
+                                    }
+                                }
+                                child { node {R}
+                                    child { node {\textbf{+}} }
+                                    child { node {E} 
+                                        child { node {T} 
+                                            child { node {F} 
+                                                child { node {\textbf{n}} }
+                                            }
+                                            child { node {S} 
+                                                child { node {$\epsilon$} }
+                                            }
+                                        }
+                                        child { node {R} 
+                                            child { node {$\epsilon$} }
+                                        }
+                                    } 
+                                }
+                            }
+                            child { node {\textbf{)}} }
+                        }
+                        child { node {S}
+                            child { node {$\epsilon$} }
+                        }
+                    }
+                    child { node {R}
+                        child { node {$\epsilon$} }
+                    }
+                }
+            };
+    \end{tikzpicture}
+\end{center}
+
+\newpage
+
+\item \texttt{(n+n)/(n-n)}
+\begin{center}
+    \begin{tikzpicture}[
+        level 1/.style={sibling distance=6cm},
+        level 2/.style={sibling distance=8cm},
+        level 3/.style={sibling distance=1.5cm},
+        level 4/.style={sibling distance=3cm},
+        level 5/.style={sibling distance=1.5cm},
+        level 6/.style={sibling distance=3cm},
+        level 7/.style={sibling distance=1.5cm}]
+        \node {E}
+            child { node {T}
+                child { node {F}
+                    child { node {\textbf{(}} }
+                    child { node {E} 
+                        child { node {T}
+                            child { node {F} 
+                                child { node {\textbf{n}} }
+                            }
+                            child { node {S} 
+                                child { node {$\epsilon$} }
+                            }
+                        }
+                        child { node {R}
+                            child { node {\textbf{+}} }
+                            child { node {E} 
+                                child { node {T} 
+                                    child { node {F} 
+                                        child { node {\textbf{n}} }
+                                    }
+                                    child { node {S} 
+                                        child { node {$\epsilon$} }
+                                    }
+                                }
+                                child { node {R} 
+                                    child { node {$\epsilon$} }
+                                }
+                            } 
+                        }
+                    }
+                    child { node {\textbf{)}} }
+                }
+                child { node {S}
+                    child { node {\textbf{/}} }
+                    child { node {T}
+                        child { node {F}
+                            child { node {\textbf{(}} }
+                            child { node {E} 
+                                child { node {T}
+                                    child { node {F} 
+                                        child { node {\textbf{n}} }
+                                    }
+                                    child { node {S} 
+                                        child { node {$\epsilon$} }
+                                    }
+                                }
+                                child { node {R}
+                                    child { node {\textbf{-}} }
+                                    child { node {E} 
+                                        child { node {T} 
+                                            child { node {F} 
+                                                child { node {\textbf{n}} }
+                                            }
+                                            child { node {S} 
+                                                child { node {$\epsilon$} }
+                                            }
+                                        }
+                                        child { node {R} 
+                                            child { node {$\epsilon$} }
+                                        }
+                                    } 
+                                }
+                            }
+                            child { node {\textbf{)}} }
+                        }
+                        child { node {S}
+                            child { node {$\epsilon$} }
+                        }
+                    }
+                }
+            }
+            child { node {R} 
+                child { node {$\epsilon$} }
+            };
+    \end{tikzpicture}
+\end{center}
+
+\end{enumerate}
+
+\item Consider the following grammar:
+\begin{align}
+    S \, &\rightarrow \, S \; T \\
+    S \, &\rightarrow \, \text{'\textbf{a}'} \\
+    T \, &\rightarrow \, \text{'\textbf{a}'} \; T \; \text{'\textbf{a}'} \\
+    T \, &\rightarrow \, T \; \text{'\textbf{aa}'} \\
+    T \, &\rightarrow \, \epsilon
+\end{align}
+\setcounter{equation}{0}
+
+\vspace{-10pt}
+Use induction to prove that $S$ has an odd number of '\textbf{a}'s. (You will need to reason about 
+$T$, as well.)
+
+\textbf{Base Case:} \\
+The simplest string derivable from $S$ is the second production: $S \rightarrow \text{'\textbf{a}'}$.
+As we can see, the simplest string only has one '\textbf{a}', which means there is an odd number of 
+'\textbf{a}'s. Therefore, the base case holds. 
+
+\textbf{Inductive Hypothesis:} \\ 
+Assume that for some string derived from $L(S)$, there is an odd number of '\textbf{a}'s.
+
+\textbf{Inductive Case:} \\
+Let first consider the productions for $T$:
+\begin{align*}
+    T \, &\rightarrow \, \text{'\textbf{a}'} \; T \; \text{'\textbf{a}'} \\
+    T \, &\rightarrow \, T \; \text{'\textbf{aa}'} \\
+    T \, &\rightarrow \, \epsilon
+\end{align*}
+The first production adds two '\textbf{a}'s to the string, the second production adds two '\textbf{a}'s
+to the string, and the third production adds zero '\textbf{a}'s to the string. Since zero and two are even
+numbers, the number of '\textbf{a}'s in $T$ will always be even.
+
+Now, let's consider the productions for $S$:
+\begin{align*}
+    S \, &\rightarrow \, S \; T \\
+    S \, &\rightarrow \, \text{'\textbf{a}'}
+\end{align*}
+The first production concatenates the strings of $S$ and $T$, which will result in an odd number of '\textbf{a}'s
+since $T$ has an even number of '\textbf{a}'s and $S$ has an odd number of '\textbf{a}'s (by the inductive hypothesis).
+The second production simply adds one '\textbf{a}' to the string, which will result in an odd number of '\textbf{a}'s.
+
+Therefore, the inductive case holds.
+
+\item  Consider the following unambiguous grammar which describes a subset of regular expressions. 
+Note, '$\mid$' is the \textit{choice operator}, not BNF syntax:
+\begin{align}
+    E \, &\rightarrow \, E \; \text{'$\mid$'} \; P \\
+    E \, &\rightarrow \, P \\
+    P \, &\rightarrow \, \text{'('} \; E \; \text{')'} \\
+    P \, &\rightarrow \, \text{'\textbf{a}'} \, \mid \, \text{'\textbf{b}'} \, \mid \, \cdots \, 
+    \mid \, \text{'\textbf{z}'}
+\end{align}
+\setcounter{equation}{0}
+
+\vspace{-10pt}
+Extend this grammar (add/modify rules) so that it also describes concatenation, which has
+higher precedence than choice, and associates left-to-right. Your grammar should be unambiguous 
+(but needn't be LL(k)).
+
+\begin{align}
+    E \, &\rightarrow \, E \; \text{'$\mid$'} \; C \\
+    E \, &\rightarrow \, C \\
+    C \, &\rightarrow \, C \; P \\
+    C \, &\rightarrow \, P \\
+    P \, &\rightarrow \, \text{'('} \; E \; \text{')'} \\
+    P \, &\rightarrow \, \text{'\textbf{a}'} \, \mid \, \text{'\textbf{b}'} \, \mid \, \cdots \, 
+    \mid \, \text{'\textbf{z}'}
+\end{align}
+\setcounter{equation}{0}
+
+\item Use the rules of construction, as discussed in class, to create an NFA which accepts the 
+languages described by the following regular expressions:
+\begin{enumerate}
+\item \texttt{(a|b)c*}
+\begin{center}
+    \begin{tikzpicture}[auto] 
+        \node[state, initial] (q_0) {$0$}; 
+        \node[state, accepting] (q_1) [right=of q_0] {$1$};
+    
+        \path[->]
+            (q_0) edge node {a, b} (q_1)
+            (q_1) edge [loop above] node {c} ();
+    \end{tikzpicture}
+\end{center}  
+
+\item \texttt{a|bc*}
+\begin{center}
+    \begin{tikzpicture}[auto] 
+        \node[state, initial] (q_0) {$0$}; 
+        \node[state, accepting] (q_1) [above right=of q_0] {$1$};
+        \node[state, accepting] (q_2) [below right=of q_0] {$2$};
+    
+        \path[->]
+            (q_0) edge node {a} (q_1)
+                  edge node {b} (q_2)
+            (q_2) edge [loop below] node {c} ();
+    \end{tikzpicture}
+\end{center}  
+
+\item \texttt{(a|b)*c}  
+\begin{center}
+    \begin{tikzpicture}[auto] 
+        \node[state, initial] (q_0) {$0$}; 
+        \node[state, accepting] (q_1) [right=of q_0] {$1$};
+    
+        \path[->]
+            (q_0) edge [loop above] node {a, b} ()
+                  edge node {c} (q_1);
+    \end{tikzpicture}
+\end{center} 
+
+\end{enumerate}
+
+\item Draw the parse table for the following grammar:
+\begin{align}
+    S \, &\rightarrow \, R \; T \\
+    R \, &\rightarrow \, \text{'\textbf{a}'} \; R \\
+         &\rightarrow \, \text{'\textbf{b}'} \; R \\
+         &\rightarrow \, \epsilon \\
+    T \, &\rightarrow \, U \; V \\
+    U \, &\rightarrow \, \text{'\textbf{c}'} \\
+         &\rightarrow \, \epsilon \\
+    V \, &\rightarrow \, \text{'\textbf{d}'}
+\end{align}
+\setcounter{equation}{0}
+
+\begin{center}
+    \begin{tabular}{c|c|c|c|c}
+    & \textbf{a} & \textbf{b} & \textbf{c} & \textbf{d} \\
+    \hline
+    S & 1 & 1 & 1 & 1 \\
+    \hline
+    R & 2 & 3 & 4 & 4 \\  
+    \hline
+    T &  &  & 5 & 5 \\
+    \hline
+    U &  &  & 6 & 7 \\
+    \hline
+    V &  &  &  & 8 \\
+    \end{tabular}
+\end{center}
+
+\item Consider the following grammar:
+\begin{align}
+    A \, &\rightarrow \, B \; \text{'\textbf{k}'} \; C \\
+    A \, &\rightarrow \, \text{'['} \; L \; \text{']'} \\
+    L \, &\rightarrow \, \text{'\textbf{n}'} \; \{ \; \text{'\textbf{,}'} \; \text{'\textbf{n}'} \; \} \\
+    B \, &\rightarrow \, \text{'\textbf{x}'} \; \text{'\textbf{j}'} \; B \\
+    B \, &\rightarrow \, \text{'\textbf{y}'} \\
+    V \, &\rightarrow \, \text{'\textbf{m}'} \, \mid \, \text{'\textbf{n}'}
+\end{align}
+\setcounter{equation}{0}
+
+\vspace{-10pt}
+Given the following helper functions and literals, write a recursive descent parser which simply
+returns \texttt{TRUE} or \texttt{FALSE}.
+
+\textbf{\texttt{ENDM:TOKEN}} The last token in the stream; the sentinel end marker
+
+\textbf{\texttt{CurTok():TOKEN}} Returns the current token every time (\textit{const} operation)
+
+\textbf{\texttt{NextTok():VOID}} Advances input to the next token. Behavior undefined if \texttt{CurTok()}
+is \texttt{ENDM}
+
+\begin{lstlisting}[language=C, mathescape=true]
+bool A() {
+    if (CurTok() == '[') {
+        NextTok();
+        if (L()) {
+            if (CurTok() == ']') {
+                NextTok();
+                return CurTok() == ENDM;
+            }
+        }
+    } else if (B()) {
+        if (CurTok() == 'k') {
+            NextTok();
+            if (C()) {
+                return CurTok() == ENDM;
+            }
+        }
+    }
+    return false;
+}
+
+bool L() {
+    if (CurTok() != 'n') {
+        return false;
+    }
+    NextTok();
+    while (CurTok() == ',') {
+        NextTok();
+        if (CurTok() != 'n') {
+            return false;
+        }
+        NextTok();
+    }
+    return true;
+}
+
+bool B() {
+    if (CurTok() == 'x') {
+        NextTok();
+        if (CurTok() == 'j') {
+            NextTok();
+            return B();
+        }
+    } else if (CurTok() == 'y') {
+        NextTok();
+        return true;
+    }
+    return false;
+}
+
+bool C() {
+    if (CurTok() == 'm' || CurTok() == 'n') {
+        NextTok();
+        return true;
+    }
+    return false;
+}
+\end{lstlisting}
+
+\end{enumerate}
+\end{document}

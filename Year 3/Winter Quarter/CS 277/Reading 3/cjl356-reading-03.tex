@@ -1,0 +1,183 @@
+\documentclass[12pt]{article}
+
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{fancyhdr}
+\usepackage{csquotes}
+
+\setlength{\headheight}{15pt}
+\addtolength{\topmargin}{-3pt}
+\pagestyle{fancy}
+\setlist[enumerate,1]{itemsep=1em, leftmargin=1em}
+\setlist[enumerate,2]{parsep=1em}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\lhead{Reading 03}
+\chead{Caleb Liang}
+\rhead{\today}
+
+\lfoot{CS 277}
+\cfoot{\thepage}
+\rfoot{Week 3}
+
+\begin{document}
+\begin{enumerate}
+
+\item Show that
+\[
+    \sum_{i=1}^n i^2 = \frac{n(n+1)(2n+1)}{6}
+\]
+
+\textbf{Step 1. Base Case:} \\
+Show that the formula holds for \(n = 1\).
+\begin{align}
+    \sum_{i=1}^1 i^2 &= \frac{1(1+1)(2 \cdot 1 + 1)}{6}\hspace{2cm}\\
+    1 &= 1.
+\end{align}
+The base case holds, as both sides are equal.
+
+\textbf{Step 2. Inductive Hypothesis:} \\
+Assume that the formula is true for \(n = k\), i.e.,
+\[
+    \sum_{i=1}^k i^2 = \frac{k(k+1)(2k+1)}{6}.
+\]
+
+\textbf{Step 3. Inductive Case:} \\
+We need to prove the formula holds for \(n = k+1\), i.e.,
+\begin{align}
+    \sum_{i=1}^{k+1} i^2 &= \frac{(k+1)(k+2)(2(k+1)+1)}{6}\hspace{2cm}\\
+    \sum_{i=1}^k i^2 + (k+1)^2 &= \frac{(k+1)(k+2)(2k+3)}{6}\\
+    \text{(IH)} \qquad \frac{k(k+1)(2k+1)}{6} + (k+1)^2 &= \frac{(k+1)(k+2)(2k+3)}{6}\\
+    \frac{k(k+1)(2k+1)}{6} + \frac{6(k+1)^2}{6} &= \frac{(k+1)(k+2)(2k+3)}{6}\\
+    \frac{k(k+1)(2k+1) + 6(k+1)^2}{6} &= \frac{(k+1)(k+2)(2k+3)}{6}\\
+    \frac{(k+1)\big(k(2k+1) + 6(k+1)\big)}{6} &= \frac{(k+1)(k+2)(2k+3)}{6}\\
+    \frac{(k+1)\big(2k^2 + 7k + 6\big)}{6} &= \frac{(k+1)(k+2)(2k+3)}{6}\\
+    \frac{(k+1)(k+2)(2k+3)}{6} &= \frac{(k+1)(k+2)(2k+3)}{6}
+\end{align}
+The inductive case holds, as both sides are equal.
+
+By induction, the formula
+\[
+    \sum_{i=1}^n i^2 = \frac{n(n+1)(2n+1)}{6}
+\]
+is true for all \(n \geq 1\).
+
+\setcounter{equation}{0}
+
+\item Numbers of the form
+\[
+    t_n = \frac{n(n+1)}{2}
+\]
+are called \textit{triangular numbers}, because number marbles arranged in an equilateral triangle,
+$n$ on a side, will total $\sum_{i=1}^{n}i$ marbles, which we saw in class. (Note, the triangular
+numbers are simply the sequence of partial sums of the arithmetic series.) For example, bowling 
+pins are arranged in a triangle 4 on a side and there are $t_4 = \frac{4 \times 5}{2} = 10$ pins. 
+Show by induction on $n$ that
+\[
+    \sum_{j=1}^n t_j = \frac{n(n+1)(n+2)}{6}
+\]
+Note, you’ll need that formula for $t_n$, above.
+
+\textbf{Step 1. Base Case:} \\
+Show that the formula holds for \(n = 1\).
+\begin{align}
+    \sum_{j=1}^1 t_j &= \frac{1(1+1)(1+2)}{6}\\
+    \frac{1(1+1)}{2} &= \frac{1(2)(3)}{6}\\
+    1 &= 1.
+\end{align}
+The base case holds, as both sides are equal.
+
+\textbf{Step 2. Inductive Hypothesis:} \\
+Assume that the formula is true for \(n = k\), i.e.,
+\[
+    \sum_{j=1}^k t_j = \frac{k(k+1)(k+2)}{6}.
+\]
+
+\textbf{Step 3. Inductive Case:} \\
+We need to prove the formula holds for \(n = k+1\), i.e.,
+\begin{align}
+    \sum_{j=1}^{k+1} t_j &= \frac{(k+1)(k+2)(k+3)}{6}\hspace{2cm}\\
+    \sum_{j=1}^k t_j + t_{k+1} &= \frac{(k+1)(k+2)(k+3)}{6}\\
+    \text{(IH)} \qquad \frac{k(k+1)(k+2)}{6} + \frac{(k+1)(k+2)}{2} &= \frac{(k+1)(k+2)(k+3)}{6}\\
+    \frac{k(k+1)(k+2) + 3(k+1)(k+2)}{6} &= \frac{(k+1)(k+2)(k+3)}{6}\\
+    \frac{(k+1)(k+2)(k+3)}{6} &= \frac{(k+1)(k+2)(k+3)}{6}
+\end{align}
+The inductive case holds, as both sides are equal.
+
+By induction, the formula
+\[
+    \sum_{j=1}^n t_j = \frac{n(n+1)(n+2)}{6}
+\]
+is true for all \(n \geq 1\).
+
+\setcounter{equation}{0}
+
+\item If you are familiar with the UNIX ﬁle system or a similar system, give a recursive deﬁnition 
+of the possible directory/ﬁle structures.
+
+\textbf{Basis Rule:} \\
+A file is a file system object that cannot contain any other files or directories.
+
+\textbf{Inductive Rule:} \\
+A directory is a file system object that can contain:
+\begin{itemize}
+    \item Zero or more files.
+    \item Zero or more subdirectories, where each subdirectory is itself a directory structure 
+    that follows this same definition.
+\end{itemize}
+
+\item For each of the following strings, indicate which are proﬁle-balanced. For each that is 
+balanced, use the recursive deﬁnition in $\S2.6$ to show that they are balanced.
+\begin{enumerate}
+    \item \texttt{(()(())}
+    
+    Not proﬁle-balanced because the string does not have an equal number of left and right 
+    parenthese.
+
+    \item \texttt{()())(()}
+    
+    Not proﬁle-balanced because the profile of the string becomes negative on the third right 
+    parenthesis.
+
+    \item \texttt{((()())()())}
+    
+    \textbf{Base Case:} \\
+    The empty string $\epsilon$ is a string of balanced parenthese.
+
+    \textbf{Inductive Case:} \\
+    If $x$ and $y$ are strings of balanced parenthese, then $(x)y$ is a string of balanced
+    parenthese.
+    \begin{align}
+        x = \epsilon, y = \epsilon &\implies (x)y = \texttt{()}\\
+        x = \epsilon, y = \texttt{()} &\implies (x)y = \texttt{()()}\\
+        x = \texttt{()()}, y = \texttt{()()} &\implies (x)y = \texttt{(()())()()}\\
+        x = \texttt{(()())()()}, y = \epsilon &\implies (x)y = \texttt{((()())()())}
+    \end{align}
+    Therefore, the string \texttt{((()())()())} is proﬁle-balanced.
+    
+    \setcounter{equation}{0}
+
+    \item \texttt{(()(()(())))}
+
+    \textbf{Base Case:} \\
+    The empty string $\epsilon$ is a string of balanced parenthese.
+
+    \textbf{Inductive Case:} \\
+    If $x$ and $y$ are strings of balanced parenthese, then $(x)y$ is a string of balanced
+    parenthese.
+    \begin{align}
+        x = \epsilon, y = \epsilon &\implies (x)y = \texttt{()}\\
+        x = \texttt{()}, y = \epsilon &\implies (x)y = \texttt{(())}\\
+        x = \epsilon, y = \texttt{(())} &\implies (x)y = \texttt{()(())}\\
+        x = \texttt{()(())}, y = \epsilon, &\implies (x)y = \texttt{(()(()))}\\
+        x = \epsilon, y = \texttt{(()(()))} &\implies (x)y = \texttt{()(()(()))}\\
+        x = \texttt{()(()(()))}, y = \epsilon &\implies (x)y = \texttt{(()(()(())))}
+    \end{align}
+    Therefore, the string \texttt{(()(()(())))} is proﬁle-balanced.
+
+\end{enumerate}
+
+\end{enumerate}
+\end{document}

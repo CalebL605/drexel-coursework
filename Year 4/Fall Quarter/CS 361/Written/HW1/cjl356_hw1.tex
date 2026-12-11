@@ -1,0 +1,401 @@
+% Mark Boady
+% Drexel University 2021
+% CS361 - Homework Questions
+
+%Show Answers
+%\documentclass[addpoints,answers]{exam}
+
+%To Hide Answers
+\documentclass[addpoints]{exam}
+
+
+\usepackage{listings}
+\usepackage{amsmath}
+\usepackage{algpseudocode}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{hyperref}
+\usepackage{logicproof}
+\usepackage{multicol}
+\usepackage{environ}
+\usepackage{xcolor}
+\usepackage{makecell}
+
+%These setting will make the code areas look Pretty
+\lstset{
+	escapechar=~,
+	numbers=left, 
+	%numberstyle=\tiny, 
+	stepnumber=1, 
+	firstnumber=1,
+	%numbersep=5pt,
+	language=C++,
+	stringstyle=\ttfamily,
+	%basicstyle=\footnotesize, 
+	showstringspaces=false,
+	frame=single
+}
+
+
+%Basic Header Information
+\newcommand{\class}[0]{CS 361}
+\newcommand{\week}[0]{}
+\newcommand{\lab}[0]{Homework 01 - Theory}
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Start of Document
+
+\begin{document}
+
+%Title Stuff
+\pagestyle{headandfoot}
+\runningheadrule
+\firstpageheader{\class}{\lab}{\week}
+\runningheader{\class}{\lab}{\week}
+\firstpagefooter{}{\thepage}{}
+\runningfooter{}{\thepage}{}
+
+\title{\class{} - \lab{}}
+\author{Caleb Liang}
+\date{\week}
+\maketitle
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Introduction Section
+
+%\section{Overview}
+
+%This homework consists of a few theory questions. The focus is on possible scenarios of execution 
+%for atomic statements.
+
+%All answers must be {\bf typed} and submitted as a single {\bf PDF}. The PDF must include your name 
+%and all questions must be clearly labeled. You do not have to repeat the question text, only label 
+%the questions clearly.
+
+%For all algorithm examples, lines that are not given numbers are considered starting conditions and 
+%not part of the algorithm. For example, if an algorithm has a local variable that starts at value 
+%$x=10$, this might not be given a line number. It is a started condition for the threads. In practice, 
+%it would be done before the threads start.
+
+%All lines are assumed to be {\bf atomic statements}. Execution will never context switch in the 
+%middle of completing a numbered line.
+
+%\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\section{Questions}
+
+%This homework is worth \numpoints{} points.
+
+%Set up for Questions
+\begin{questions}
+\qformat{Question \thequestion{} : \totalpoints{} \points \hfill}
+
+\question
+
+Use the following algorithm to answer this question. 
+%The statement \texttt{for i from a to b} means $i$ iterates through all values in the range including 
+%$a$ and $b$. In python this would be \lstinline[language=python]{for i in range(a,b+1)} and in C it 
+%would be \lstinline{for(int i=a; i <= b; i++;)}. The loop exits when $i=b+1$.
+
+\begin{center}
+\begin{tabular}{| c | c |}
+	\hline
+	\multicolumn{2}{| c |}{{\bf Algorithm: Concurrent Counting}} \\ \hline
+	\multicolumn{2}{| c |}{Setup: $n=0$} \\ \hline
+	{\bf Thread P} & {\bf Thread Q} \\ \hline
+\makecell[l]{
+local variable temp, i\\
+p1: for i from 1 to 10 do\\
+p2:\hspace{3ex} temp=n\\
+p3:\hspace{3ex} n=temp+1
+}
+	 & 
+\makecell[l]{
+local variable temp, j\\
+q1: for j from 1 to 10 do\\
+q2:\hspace{3ex} temp=n\\
+q3:\hspace{3ex} n=temp+1
+}
+	 \\ \hline
+\end{tabular}
+\end{center}
+
+%{\bf Note}: If your scenario table has extended repetitions you may write a row stating something 
+%like "Previous 3 lines repeat 4 times" instead of duplicating the same sequence.
+
+\begin{parts}
+	\part[10] Give a Scenario where the final value of $n$ is  $10$. Show the Scenario Table.
+
+	\begin{center}
+	\begin{tabular}{| c | c | l | c | c | c | c | c |}
+		\hline
+		\multicolumn{8}{| c |}{{\bf Scenario Table}} \\ \hline
+		{\bf P} & {\bf Q} & {\bf Instruction} & {\bf n} & {\bf p::temp} & {\bf p::i} & {\bf q::temp} 
+		& {\bf q::j} \\ \hline
+		p1 & q1 & Initialization & 0 & - & - & - & - \\ \hline
+		p2 & q1 & p1: for i from 1 to 10 do & 0 & - & 1 & - & - \\ \hline
+		p2 & q2 & q1: for j from 1 to 10 do & 0 & - & 1 & - & 1 \\ \hline
+		p3 & q2 & p2: temp=n & 0 & 0 & 1 & - & 1 \\ \hline
+		p3 & q3 & q2: temp=n & 0 & 0 & 1 & 0 & 1 \\ \hline
+		p1 & q3 & p3: n=temp+1 & 1 & 0 & 1 & 0 & 1 \\ \hline
+		p1 & q1 & q3: n=temp+1 & 1 & 0 & 1 & 0 & 1 \\ \hline
+		\multicolumn{8}{| c |}{{Previous 6 lines repeat 9 times}} \\ \hline
+		- & - & exited & 10 & 9 & 10 & 9 & 10 \\ \hline
+	\end{tabular}
+	\end{center}
+	
+	\vspace{1em}
+
+	\part[10] Give a Scenario where the final value of $n$ is $2$. Show the Scenario Table.
+
+	\begin{center}
+	\begin{tabular}{| c | c | l | c | c | c | c | c |}
+		\hline
+		\multicolumn{8}{| c |}{{\bf Scenario Table}} \\ \hline
+		{\bf P} & {\bf Q} & {\bf Instruction} & {\bf n} & {\bf p::temp} & {\bf p::i} & {\bf q::temp} 
+		& {\bf q::j} \\ \hline
+		p1 & q1 & Initialization & 0 & - & - & - & - \\ \hline
+		p2 & q1 & p1: for i from 1 to 10 do & 0 & - & 1 & - & - \\ \hline
+		p3 & q1 & p2: temp=n & 0 & 0 & 1 & - & - \\ \hline
+		p3 & q2 & q1: for j from 1 to 10 do & 0 & 0 & 1 & - & 1 \\ \hline
+		p3 & q3 & q2: temp=n & 0 & 0 & 1 & 0 & 1 \\ \hline
+		p3 & q1 & q3: n=temp+1 & 1 & 0 & 1 & 0 & 1 \\ \hline
+		\multicolumn{8}{| c |}{{Previous 3 lines repeat 8 times}} \\ \hline
+		p1 & q1 & p3: n=temp+1 & 1 & 0 & 1 & 8 & 9 \\ \hline
+		p1 & q2 & q1: for j from 1 to 10 do & 1 & 0 & 1 & 8 & 10 \\ \hline
+		p1 & q3 & q2: temp=n & 1 & 0 & 1 & 1 & 10 \\ \hline
+		p2 & q3 & p1: for i from 1 to 10 do & 1 & 0 & 2 & 1 & 10 \\ \hline
+		p3 & q3 & p2: temp=n & 1 & 1 & 2 & 1 & 10 \\ \hline
+		p1 & q3 & p3: n=temp+1 & 2 & 1 & 2 & 1 & 10 \\ \hline
+		\multicolumn{8}{| c |}{{Previous 3 lines repeat 8 times}} \\ \hline
+		- & - & q3: n=temp+1 & 2 & 9 & 10 & 1 & 10 \\ \hline
+		- & - & exited & 2 & 9 & 10 & 1 & 10 \\ \hline
+	\end{tabular}
+	\end{center}
+
+\end{parts}
+
+\newpage 
+\question
+
+Three algorithms that all solve the same problem are given below.  
+
+Assume that for the function $f$, there is one unique integer value $i \in \mathbb{Z}$ for which 
+$f(i)=0$. Each of the following algorithms searches for $i$.
+
+Each of the algorithms does not work as intended. 
+
+Provide one counterexample to show why the algorithm does not work correctly.  To work correctly, 
+{\bf both} threads {\bf must} exit and it {\bf must} be obvious what the correct value of $i$ is.
+
+State any assumptions before the start of the scenario table.  For example, you might say something 
+like "assume Thread P has found \lstinline{f(i)==0} to be true on line p4." Then start the scenario 
+table on line p4. Your scenario table should focus on showing the flaw of the algorithm happening.
+
+{\bf Note}: The instruction \texttt{await turn==2 then turn=1} is a single atomic operation that busy 
+waits. It loops on that line if the condition is false.  If the condition is true, it execute the 
+assignment and moves on. It is a single line version of the following code:
+
+\begin{lstlisting}
+while(turn != 2){
+	//Just wait here!
+}
+turn = 1
+\end{lstlisting}
+
+\begin{parts}
+
+\part[10] Write a Scenario Table showing this algorithm does not work. \\
+
+\begin{center}
+\begin{tabular}{| c | c |}
+	\hline
+	\multicolumn{2}{| c |}{{\bf Algorithm Zero A}} \\ \hline
+	\multicolumn{2}{| c |}{Setup: global boolean found} \\ \hline
+	{\bf Thread P} & {\bf Thread Q} \\ \hline
+\makecell[l]{
+local variable i=0\\
+p1: found = false\\
+p2: while not found\\
+p3:\hspace{3ex} i=i+1\\
+p4:\hspace{3ex} found = (f(i)==0)
+}
+	 & 
+\makecell[l]{
+local variable j=1\\
+q1: found = false\\
+q2: while not found\\
+q3:\hspace{3ex} j=j-1\\
+q4:\hspace{3ex} found = (f(j)==0)
+}
+	 \\ \hline
+\end{tabular}
+\end{center}
+
+\vspace{2em}
+
+Assume that for the function $f$, $f(0)$ = $0$.
+
+\vspace{1em}
+
+\begin{center}
+	\begin{tabular}{| c | c | l | c | c | c |}
+		\hline
+		\multicolumn{6}{| c |}{{\bf Scenario Table}} \\ \hline
+		\multicolumn{6}{| c |}{Assume Thread Q has found $f(j)=0$ to be true on line q4} \\ \hline
+		{\bf P} & {\bf Q} & {\bf Instruction} & {\bf found} & {\bf p::i} & {\bf q::j} \\ \hline
+		p1 & - & q4: found = (f(j) == 0) & true & 0 & 0 \\ \hline
+		p2 & - & p1: found = false & false & 0 & 0 \\ \hline
+		p3 & - & p2: while not found & false & 0 & 0 \\ \hline
+		p4 & - & p3: i=i+1 & false & 1 & 0 \\ \hline
+		p2 & - & p4: found = (f(i)==0) & false & 1 & 0 \\ \hline
+		p3 & - & p2: while not found & false & 1 & 0 \\ \hline
+		\multicolumn{6}{| c |}{Thread P loops forever since it can never decrement to '0' again} \\ \hline
+	\end{tabular}
+\end{center}
+
+\vspace{1em}
+
+Since Thread P never exits, the algorithm does not work.
+
+\newpage
+\part[10] Write a Scenario Table showing this algorithm does not work. \\
+
+\begin{center}
+\begin{tabular}{| c | c |}
+	\hline
+	\multicolumn{2}{| c |}{{\bf Algorithm Zero B}} \\ \hline
+	\multicolumn{2}{| c |}{Setup: boolean found=false} \\ \hline
+	{\bf Thread P} & {\bf Thread Q} \\ \hline
+\makecell[l]{
+local variable i=0\\
+p1: while not found\\
+p2:\hspace{3ex} i=i+1\\
+p3:\hspace{3ex} found = (f(i)==0)
+}
+	 & 
+\makecell[l]{
+local variable j=1\\
+q1: while not found\\
+q2:\hspace{3ex} j=j-1\\
+q3:\hspace{3ex} found = (f(j)==0)
+}
+	 \\ \hline
+\end{tabular}
+\end{center}
+
+\vspace{2em}
+
+Assume that for the function $f$, $f(0)$ = $0$.
+
+\vspace{1em}
+
+\begin{center}
+	\begin{tabular}{| c | c | l | c | c | c |}
+		\hline
+		\multicolumn{6}{| c |}{{\bf Scenario Table}} \\ \hline
+		{\bf P} & {\bf Q} & {\bf Instruction} & {\bf found} & {\bf p::i} & {\bf q::j} \\ \hline
+		p1 & q1 & Initialization & false & 0 & 1 \\ \hline
+		p2 & q1 & p1: while not found & false & 0 & 1 \\ \hline
+		p2 & q2 & q1: while not found & false & 0 & 1 \\ \hline
+		p2 & q3 & q2: j=j-1 & false & 0 & 0 \\ \hline
+		p2 & q1 & q3: found = (f(j)==0) & true & 0 & 0 \\ \hline
+		p2 & - & q1: while not found & true & 0 & 0 \\ \hline
+		p3 & - & p2: i=i+1 & true & 1 & 0 \\ \hline
+		p1 & - & p3: found = (f(i)==0) & false & 1 & 0 \\ \hline
+		p2 & - & p1: while not found & false & 1 & 0 \\ \hline
+		\multicolumn{6}{| c |}{Thread P loops forever since it can never decrement to '0' again} \\ \hline
+	\end{tabular}
+\end{center}
+
+\vspace{1em}
+
+Since Thread P never exits, the algorithm does not work.
+
+\newpage
+\part[10] Write a Scenario Table showing this algorithm does not work. \\
+
+\begin{center}
+\begin{tabular}{| c | c |}
+	\hline
+	\multicolumn{2}{| c |}{{\bf Algorithm Zero C}} \\ \hline
+	\multicolumn{2}{| c |}{Setup: boolean found=false, turn=1} \\ \hline
+	{\bf Thread P} & {\bf Thread Q} \\ \hline
+\makecell[l]{
+local variable i=0\\
+p1: while not found\\
+p2:\hspace{3ex}await turn==1 \\
+\phantom{p2:}\hspace{6ex}then turn=2\\
+p3:\hspace{3ex} i=i+1\\
+p4:\hspace{3ex} if f(i)==0\\
+p5:\hspace{6ex} found = true
+}
+	 & 
+\makecell[l]{
+local variable j=1\\
+q1: while not found\\
+q2:\hspace{3ex}await turn==2 \\
+\phantom{q2:}\hspace{6ex}then turn=1\\
+q3:\hspace{3ex} j=j-1\\
+q4:\hspace{3ex} if f(j)==0\\
+q5:\hspace{6ex} found = true
+}
+	 \\ \hline
+\end{tabular}
+\end{center}
+
+\vspace{2em}
+
+Assume that for the function $f$, $f(0)$ = $0$.
+
+\vspace{1em}
+
+\begin{center}
+	\begin{tabular}{| c | c | l | c | c | c | c |}
+		\hline
+		\multicolumn{7}{| c |}{{\bf Scenario Table}} \\ \hline
+		{\bf P} & {\bf Q} & {\bf Instruction} & {\bf found} & {\bf turn} & {\bf p::i} & {\bf q::j} \\ \hline
+		p1 & q1 & Initialization & false & 1 & 0 & 1 \\ \hline
+		p2 & q1 & p1: while not found & false & 1 & 0 & 1 \\ \hline
+		p2 & q2 & q1: while not found & false & 1 & 0 & 1 \\ \hline
+		p3 & q2 & p2: await turn==1 then turn=2 & false & 2 & 0 & 1 \\ \hline
+		p4 & q2 & p3: i=i+1 & false & 2 & 1 & 1 \\ \hline
+		p1 & q2 & p4: if f(i)==0 & false & 2 & 1 & 1 \\ \hline
+		p2 & q2 & p1: while not found & false & 2 & 1 & 1 \\ \hline
+		p2 & q3 & q2: await turn==2 then turn=1 & false & 1 & 1 & 1 \\ \hline
+		p2 & q4 & q3: j=j-1 & false & 1 & 1 & 0 \\ \hline
+		p2 & q5 & q4: if f(j)==0 & false & 1 & 1 & 0 \\ \hline
+		p2 & q1 & q5: found = true & true & 1 & 1 & 0 \\ \hline
+		p2 & - & q1: while not found & true & 1 & 1 & 0 \\ \hline
+		p3 & - & p2: await turn==1 then turn=2 & true & 2 & 1 & 0 \\ \hline
+		p4 & - & p3: i=i+1 & true & 2 & 2 & 0 \\ \hline
+		p1 & - & p4: if f(i)==0 & true & 2 & 2 & 0 \\ \hline
+		- & - & p1: while not found & true & 2 & 2 & 0 \\ \hline
+		- & - & exited & true & 2 & 2 & 0 \\ \hline
+	\end{tabular}
+\end{center}
+
+\vspace{1em}
+
+Both threads exit, but it is not obvious what the correct value of $i$ is since Thread P
+never found $f(i)==0$ to be true. Thus the algorithm does not work.
+
+\end{parts}
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% End of Document
+
+
+\end{questions}
+\end{document}

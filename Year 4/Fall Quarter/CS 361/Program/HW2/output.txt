@@ -1,0 +1,81 @@
+Noodle Bar Simulator
+Person 1 woke up from their nap.
+Person 3 woke up from their nap.
+Person 2 woke up from their nap.
+Person 6 woke up from their nap.
+Person 9 woke up from their nap.
+Person 8 woke up from their nap.
+Person 4 woke up from their nap.
+Person 11 woke up from their nap.
+Person 10 woke up from their nap.
+Person 16 woke up from their nap.
+Person 20 woke up from their nap.
+Person 13 woke up from their nap.
+Person 19 woke up from their nap.
+Person 17 woke up from their nap.
+Person 12 woke up from their nap.
+Person 14 woke up from their nap.
+Person 18 woke up from their nap.
+Person 5 woke up from their nap.
+Person 15 woke up from their nap.
+Person 7 woke up from their nap.
+Person 1 got to the noodle bar.
+Person 1 started eating.
+Person 14 got to the noodle bar.
+Person 5 got to the noodle bar.
+Person 7 got to the noodle bar.
+Person 14 started eating.
+Person 18 got to the noodle bar.
+Person 18 started eating.
+Person 7 started eating.
+Person 5 started eating.
+Person 15 got to the noodle bar.
+Person 2 got to the noodle bar.
+Person 9 got to the noodle bar.
+Person 1 finished eating and is heading home.
+Person 15 started eating.
+Person 11 got to the noodle bar.
+Person 16 got to the noodle bar.
+Person 20 got to the noodle bar.
+Person 13 got to the noodle bar.
+Person 17 got to the noodle bar.
+Person 18 finished eating and is heading home.
+Person 2 started eating.
+Person 5 finished eating and is heading home.
+Person 11 started eating.
+Person 3 got to the noodle bar.
+Person 6 got to the noodle bar.
+Person 8 got to the noodle bar.
+Person 4 got to the noodle bar.
+Person 10 got to the noodle bar.
+Person 19 got to the noodle bar.
+Person 12 got to the noodle bar.
+Person 14 finished eating and is heading home.
+Person 16 started eating.
+Person 7 finished eating and is heading home.
+Person 13 started eating.
+Person 15 finished eating and is heading home.
+Person 9 started eating.
+Person 16 finished eating and is heading home.
+Person 19 started eating.
+Person 2 finished eating and is heading home.
+Person 20 started eating.
+Person 11 finished eating and is heading home.
+Person 6 started eating.
+Person 20 finished eating and is heading home.
+Person 3 started eating.
+Person 9 finished eating and is heading home.
+Person 4 started eating.
+Person 13 finished eating and is heading home.
+Person 17 started eating.
+Person 4 finished eating and is heading home.
+Person 8 started eating.
+Person 19 finished eating and is heading home.
+Person 10 started eating.
+Person 17 finished eating and is heading home.
+Person 12 started eating.
+Person 3 finished eating and is heading home.
+Person 6 finished eating and is heading home.
+Person 10 finished eating and is heading home.
+Person 12 finished eating and is heading home.
+Person 8 finished eating and is heading home.

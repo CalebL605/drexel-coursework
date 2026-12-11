@@ -1,0 +1,146 @@
+\documentclass[12pt]{article}
+
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{fancyhdr}
+\usepackage{csquotes}
+\usepackage{listings}
+
+\usepackage{tikz}
+\usetikzlibrary{automata, positioning}
+
+\setlength{\headheight}{15pt}
+\addtolength{\topmargin}{-3pt}
+\pagestyle{fancy}
+\setlist[enumerate,1]{itemsep=1em, leftmargin=1em}
+\setlist[enumerate,2]{parsep=1em}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\lhead{Caleb Liang}
+\chead{CS 277 Reading 8}
+\rhead{March 4, 2025}
+
+\cfoot{\thepage}
+
+\begin{document}
+\begin{enumerate}
+
+\item Describe the "pigeonhole principle".
+
+The pigeonhole principle states that if $m+1$ pigeons are placed into $m$ pigeonholes, then at 
+least one pigeonhole must contain more than one pigeon.
+
+\item Find grammars that define the languages of the following regular expressions:
+\begin{enumerate}
+\item $(a \mid b) * a$
+\begin{align}
+    <\!S\!> \, &\rightarrow \; <\!D\!> \; a \\
+    <\!D\!> \, &\rightarrow \; <\!C\!> \; <\!D\!> \; \mid \; \epsilon \\
+    <\!C\!> \, &\rightarrow \; a \; \mid \; b 
+\end{align}
+
+\setcounter{equation}{0}
+
+\item $a* \mid b* \mid (ab)*$
+\begin{align}
+    <\!S\!> \, &\rightarrow \; <\!A\!> \; \mid \; <\!B\!> \; \mid \; <\!C\!> \\
+    <\!A\!> \, &\rightarrow \; a \; <\!A\!> \; \mid \; \epsilon \\
+    <\!B\!> \, &\rightarrow \; b \; <\!B\!> \; \mid \; \epsilon \\
+    <\!C\!> \, &\rightarrow \; a \; b \; <\!C\!> \; \mid \; \epsilon
+\end{align}
+
+\setcounter{equation}{0}
+
+\item $a*b*c*$
+\begin{align}
+    <\!S\!> \, &\rightarrow \; <\!A\!> \; <\!B\!> \; <\!C\!>  \\
+    <\!A\!> \, &\rightarrow \; a \; <\!A\!> \; \mid \; \epsilon \\
+    <\!B\!> \, &\rightarrow \; b \; <\!B\!> \; \mid \; \epsilon \\
+    <\!C\!> \, &\rightarrow \; c \; <\!C\!> \; \mid \; \epsilon
+\end{align}
+
+\setcounter{equation}{0}
+\end{enumerate}
+
+Consider, if each of your grammars is LL(1)
+\begin{enumerate}
+\item The first grammer is not LL(1) because the two predict sets for $<\!D\!>$ are $\{a, b\}$ and
+$\{a\}$. Since the predict sets contain the common terminal $a$, the grammar is not LL(1).
+
+\item The second grammer is not LL(1) because the three predict sets for $<\!S\!>$ are $\{a, \epsilon\}$, 
+$\{b, \epsilon\}$,and $\{a, \epsilon\}$. Since two predict sets contain the common terminal $a$ and all 
+the predict sets contain $\epsilon$, the grammar is not LL(1).
+
+\item The third grammer is LL(1) because the predict sets for $<\!S\!>$ is $\{a, b, c, \epsilon\}$, for 
+$<\!A\!>$ are $\{a\}$ and $\{b, c, \epsilon\}$, for $<\!B\!>$ are $\{b\}$ and $\{c, \epsilon\}$, and 
+for $<\!C\!>$ are $\{c\}$ and $\{\epsilon\}$. As you can see, the predict sets for each nonterminal
+does not share a common terminal, so the grammar is LL(1).
+\end{enumerate}
+
+\item One sometimes sees fallacious assertions that a language like $E$ of this section is
+described by a regular expression. The argument is that for each $n$, $0^n1^n$ is a regular 
+expression defining the language with one string, $0^n1^n$ Thus,
+\[
+    01 \mid 0^2 1^2 \mid 0^3 1^3 \mid \ldots
+\]
+is a regular expression describing $E$. What is wrong with this argument?
+
+This argument is wrong because the regular expression describing $E$ is not a valid regular expression. 
+Regular expressions are finite expressions and cannot have infinte unions as shown in the argument. 
+That’s why the argument fails to show that $0^n1^n$ is regular.
+
+\item Design automata to read strings of 0's and 1's, and
+\begin{enumerate}
+\item Determine if the sequence read so far has even parity (i.e., there have been an even number
+of 1's). Specifically, the automaton accepts if the string so far has even parity and rejects
+if it has odd parity.
+\begin{center}
+    \begin{tikzpicture}[auto] 
+        \node[state, initial, accepting] (q_0) {$0$}; 
+        \node[state] (q_1) [right=of q_0] {$1$}; 
+    
+        \path[->]
+            (q_0) edge [loop above] node {0} ()
+                  edge [bend left] node {1} (q_1)
+            (q_1) edge [loop above] node {0} ()
+                  edge [bend left] node {1} (q_0);
+    \end{tikzpicture}
+\end{center}    
+
+\item Check that there are no more than two consecutive 1's. That is, accept unless 111 is a
+substring of the input string read so far.
+\begin{center}
+    \begin{tikzpicture}[auto] 
+        \node[state, initial, accepting] (q_0) {$0$}; 
+        \node[state, accepting] (q_1) [right=of q_0] {$1$}; 
+        \node[state, accepting] (q_2) [right=of q_1] {$2$}; 
+        \node[state] (q_3) [right=of q_2] {$3$}; 
+    
+        \path[->]
+            (q_0) edge [loop above] node {0} ()
+                  edge [bend left] node {1} (q_1)
+            (q_1) edge [bend left] node {0} (q_0)
+                  edge [bend left] node {1} (q_2)
+            (q_2) edge [bend left=60] node {0} (q_0)
+                  edge [bend left] node {1} (q_3)
+            (q_3) edge [loop above] node {0, 1} ();
+    \end{tikzpicture}
+\end{center} 
+\end{enumerate}
+
+What is the intuitive meaning of each of your states?
+\begin{enumerate}
+\item This automata is in state 0 if it has seen an even number of 1's and it is in state 1 if it has 
+seen an odd number of 1's. The automata accepts if it is in state 0 and rejects if it is in state 1
+to determine if the sequence read so far has even parity.
+
+\item This automata is in state 0 if it has seen 0 consecutive 1's, state 1 if it has seen 1, state 2 
+if it has seen 2, and state 3 if it has seen 3 or more consecutive 1's. The automata accepts if it is 
+in state 0, 1, or 2 and rejects if it is in state 3 to check that there are no more than two consecutive 
+1's. 
+\end{enumerate}
+
+\end{enumerate}
+\end{document}

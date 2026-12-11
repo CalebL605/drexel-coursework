@@ -1,0 +1,656 @@
+Unit 1:
+	Part 1:
+		Gravity:
+			Newton's First Law: object will remain at rest unless acted on
+			Newton's Second Law: F = ma
+			Newton's Third Law: Every action has an equal reaction
+			As radius increases, gravity decreases
+			As mass increases, gravity increases
+			Law of Universal Gravity = g ∈ m/r^2
+
+		Seasons:
+			One day = one complete rotation of the Earth on its axis
+			One year = one complete orbit on the Sun
+			The tilt of the Earth tells us the season as it rotates around the Sun
+			Southern and Northern hemisphere has opposite seasons because of the tilt
+			Summer = more than 12 hours of daytime
+			Winter = more than 12 hours of nighttime
+			Equinox = when the day experiences equal amount of day and night, 12 hours
+			Solstice = when Earth is at its extreme tilt, longest day in the summer or longest night in the winter
+			South Pole is always night when it June, always day when it is December
+
+
+	Part 2:
+		Moon Phases:
+			Mars has two moons, Phobos("fear") and Deimos("dread"), mythological sons of Mars(Ares)
+			Phases:
+				New Moon - moon is between Sun and Earth, causing it to look black 
+				Waxing Crescent - crescent shape illuminated moon becoming more illuminated for Earth
+				First Quarter - moon is to the left of Earth relative to the Sun, half moon
+				Waxing Gibbous - moon is illuminated except for a crescent and is becoming more illuminated
+				Full Moon - moon is furthest away from Sun, causing it to be bright 
+				Waning Gibbous - moon is illuminated except for a crescent and is becoming less illuminated
+				Third Quarter - moon is to the right of Earth relative to the Sun, half moon
+				Waning Crescent - crescent shape illuminated moon becoming less illuminated for Earth
+			
+			The moon phase takes a month to complete so approx. a week from New Moon -> First Quarter
+			Moon phase is overhead when observer is right under its phase 
+			Moon phase sets 6 hours (a quarter distance of the globe) after it was overhead
+			Moon phase rises 6 hours (a quarter distance of the globe) before it was overhead
+			Moon rises in the East and sets in the West like the Sun
+			Half of Moon's surface is always illuminated by the Sun
+
+			Solar eclipse happens when the Sun is blocked by the Moon, happens at day
+			Lunar eclipse happens when the Moon is fully visible, happens at night
+			Solar eclipse is not visible sometimes because the Moon isn't always in the right plane since it's orbit around Earth is tipped by 5 degrees
+
+		Constellations:
+			The North Celestial Pole is the point in the sky above the North Pole, around which all stars in the Northern Hemisphere appear to rotate around
+			Stars moves from east to west
+			Any particular shape that can be traced in the sky is called a "asterism"
+			The asterism we know are created by drawing the brightest stars easiest seen from Earth
+			When the sun is on a constellation, that your constellation that you were born in
+			The constellation that is opposite facing the constellation that the sun is on is what we can see at midnight
+
+			Constellations close to the North pole of Earth move in a circle around the North star, Polaris, over the course of a single night
+			There are a total of 88 constellations
+			We can see roughly 44 constellations at any given time from a single location on a clear night
+			Zodiac are the subset of constellations which are crossed by the ecliptic line
+			The ecliptic line is the plane in which the Earth orbits the sun
+			Constellation is a region in the sky that contains asterisms, stars, nebulae, galaxies, and other objects too faint to see
+		
+	
+	Part 3:
+		Light:
+			UV - ultraviolet = color above(in Latin: "ultra") violet
+			IR - infrared = color below(in Latin: "infra") red
+			Shorter Wavelength -> Gamma Rays -> X-rays -> UV -> Visible colors -> IR -> Microwave -> Radiowave -> Longer Wavelength
+			Wavelength increases, frequency decreases and vice versa in a 1:1 ratio
+
+			Light is a wave that is made up of photons
+			Photon's wavelength or frequency can be measured to determine its energy
+			Short waves or higher frequency require more energy to generate
+			Cooler colors has shorter wavelength then warmer colors so therefore it uses more energy than warmer colors
+			All lights move at the same speed
+			The source of light of ultraviolet is warmer than visible lights while infrared is cooler
+			Blackbody - a body that absorbs all light and radiation
+			Higher temperature has its blackbody spectrum peak at a shorter wavelength and look brighter in the infrared wavelength region
+
+		Spectroscopy:
+			Is the science of looking at the light or looking at the spectra
+			Absorption spectrum appears as a continuous spectrum interrupted by a series of dark lines
+			Dark lines in an absorption spectrum show particular energies of light coming from a distant object that are absorbed by some material in between
+			Photons are absorbed by the electron and the electron will move from a lower to a higher energy level
+			Photons that have different energy difference than the electrons will move through it
+			Higher energy difference in an absorption spectrum corresponds to a shorter wavelength and bluer color
+			Materials with electrons that goes from high to low energy shows up as a dark spectrum with colorful emission lines
+			Photons that is emitted from electrons cause electrons to move from a higher to a lower energy level
+			Sun is a green star that has a lot of hydrogen and helium
+
+		Telescopes:
+			Enlarges small objects so we can see them better
+			Concentrate light from a larger area than a human eye does
+			Can see in wavelengths outside the human visible range
+			Can observe objects continuously for longer than a human can
+			
+			When magnifying an object, your field of view gets smaller, so you can only see a small area
+			A telescope's light-gathering power depends on the area of its circular mirror in a 1:1 ratio
+			A refracting telescope uses lenses to focus light
+			A reflecting telescope uses mirrors to focus light
+			Gamma Rays, X-Rays, Ultraviolet, Infrared Rays are better observed from space
+			Radio Waves and Visible Light are observable from Earth
+
+			Ground based telescopes have resolution restrictions imposed by the atmospheric blurring of images
+			The larger telescope can observe objects fainter than a smaller telescope
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Unit 2: 
+	Part 1:
+		Kepler's Laws:
+			First Law: All planets orbit the Sun in ellipses
+				   There need to be 2 foci points for a elliptic rotation, Sun is the only one for Earth
+			Second Law: The planet moves faster around the Sun's orbit the closer it is
+				    A line joining a planet and the Sun sweeps out equal areas in equal intervals of time.
+			Third Law: P^2 is proportional to a^3 (P^2 = a^)
+				   P = orbital period around the Sun
+				   a = semimajor axis or average distance of the planet from the Sun (measure in AU [astronomical units])
+
+			Mar's year is 1.87 Earth years long, so 683 Earth days
+
+		Jupiter's Moons:
+			 Galileo Galilei proved that Earth is not the center of the Universe when discovering that moons orbit Jupiter and the phases of Venus as it orbits the Sun
+			
+			The 4 Galilean(Jupiter) moons:
+				Io - Closest moon to Jupiter
+				Europa - Is believed to have a liquid ocean beneath a layer of ice
+				Granymede - Largest Jupiter moon
+				Callisto
+
+			Semimajor axis increases, the amplitude increases, it gets stretched along the y-axis
+			Period increases, frequency decreases, it gets stretched along the x-axis
+			Jupiter is 317.8 Earth masses, in game we calculated to around 340 Earth masses
+
+	
+	Part 2: (PLOT: Compete with Chi-Bin's team that on Earth in a game)
+		Inner Solar System:
+			Mercury:
+				Temeprature ranges from -290F to 800F because there is no atmosphere to retain the heat so daytime is extremely hot and nighttime is extremely cold
+				One Mercury day is as long as 176 Earth days because Mercury rotates slowly
+				Mercury orbits the Sun every 88 Earth days and its gravity is lighter than Earth
+				There are craters on Mercury because of collisions with meteorites and comets
+				Mercury is made of rocks and metals
+				A crater that is always in shadow since there is water ice to survive may never see an ounce of daylight
+				Mercury's sky is black during the daytime because there is so little atmosphere that the sunlight isn't scattered
+
+			Venus:
+				Temperature is hotter than Mercury, 700K or 880F. Has a carbon dioxide atmosphere with sulfuric acid clouds
+				Same density as Mercury so mostly rock and metal
+				Venus' volcanoes are continuously active
+				Someone watching the sky from the Venus surface will see that the Sun would rise in the West and set in the East
+				Craters on Venus are much larger in size than those on Earth, Moon, and Mars
+				Volcanoes on Venus produce very large lava flows that cover at least 85% of the planet's surface
+				Venus is in crescent phase when Venus is approaching the point in front of the Sun or passing it
+				Venus is in gibbous phase when Venus is passing behind the Sun or is just emerging from it 
+				Venus' year is 2/3 of Earth's year, about 224 Earth days to orbit the Sun
+				Venus' rotation time is very long, so the days are very long compared to its fast orbit around the Sun
+
+			Earth:
+				Mountains come from the fact that in some locations, plates of rock on the planet's surface press together and they rise together
+				Auroras are most frequently and likely seen around Earth's poles
+				Earth's atmosphere contains 78%	nitrogen, shields us from harmful UV radiatiom from the sun, and protects us from meteors by burning them up
+				Ozone(O^3) is a molecule formed by three oxygen atoms bonded together
+				Ozone Layer is the part of Earth's atmoshpere that protects us from the harmful UV radiation from the Sun
+				The greenhouse effect is greater on Venus than on Earth
+				Terrestrial means "like Earth"
+
+			Moon:
+				The dark regions of the moon is called maria which means seas
+				The light areas are called highland
+				The seas were formed because they are craters filled with lava 1-4 billion years ago
+				Moon's surface is covered by powdery dust and rocky debris so its density is less than Earth's
+				Moon is 27% the size of Earth
+				The moon is thought to have formed when a Mars-sized body collided with a young Earth
+				The Moon is not symmetric and the far side is so different from the near side
+
+			Mars:
+				Mars' two moons are 0.3% the size of Mars
+				Has the largest volcano in the solar system, Olympus Mons, the large canyon system of Vallas Marineris, and the polar ice caps that change with the seasons
+				Iron Oxide (Rust) permeates the surface of Mars which gives the Martian soil its distinctive color
+				Outflow channels, evidence for subsurface water ice, and polar ice caps are proof that Mars was once wetter than it is today
+				Mercury and Mars has the least amount of atmosphere
+				Because the four planet's densities are similar, they are made of similar substances
+
+		Asteriods:
+			Asteriods are found in high concentration in an asteroid belt between the orbits of Mars and Jupiter
+			Asteriods are solid, rocky, or metallic, and they can have craters
+			Most orbit the Sun in slightly elliptical orbits
+			Shine because of reflected light
+			Some are bigger than a mile in diameter
+			Always within the Solar System
+			Remnants of the formation of the Solar System
+			Do not contain significant amount of icy gases
+
+		Meteors and Meteorites:
+			A meteorite is a meteor that passes through the Earth's atmosphere and survives to hit the Earth
+			The size of a meteor are mostly between the size of a small grain and a large boulder
+			Most meteorites comes from asteroids
+			Also known as shooting stars
+			Less than 100 meters in diameter
+			Most burn up as they enter Earths atmosphere
+			Always within the Solar System
+			Streak across the sky very fast
+			Do not contain significant amount of icy gases
+			Remnants of the formation of the Solar System
+			The material in a meteorite is roughly as old as the Solar System
+			Most meteors are very small (centimeter scale) pieces of rock burning in the Earth's atmosphere
+			A meteor shower	 can only occur when Earth's orbit crosses a trail of debris left behind from a comet
+
+		Comets:
+			Comets develop a tail only when they get closer to the Sun in their orbit, tail points away from Sun
+			Halley's comet is a short period comet that was last seen in 2061
+			The size of the head of a comet is about the size of a city and is made of frozen gases, rock and dust, known as icy object
+			Orbits the Sun in highly elliptical orbits
+			Come from the Kuiper Belt or Oort Cloud into the Solar System 
+			Shine because of reflected light
+			Some are bigger than a mile in diameter
+			Remnants of the formation of the Solar System
+			A comet's nucleus is composed of dust, dry ice, and water ice
+		
+		The aftermath of the impact was what killed the dinosaurs in the KT Event
+		
+
+	Part 3:
+		Outer Solar System:
+			Jupiter:
+				Jovian planets are all cold and are considered Gas Giant Planets
+				Jupiter is primarily compose of Hydrogen and Helium and the top cloud layers are made of Ammonia and Ammonia compounds and is as dense as milk
+				There is a Great Red Spot which is enourmous storm that has lasted about 300 years
+				The weather is usually winds of hundreds of miles per hour and thick clouds
+				Below the top cloud layers, its gaseous on the outside, then liquid hydrogen, then more dense metallic hydrogen, possibliy surrounding a solid core
+				Also has a powerful magnetic field because of the metallic hydrogen that circulates around Jupiter
+				Jupiter's year is about 12 Earth years and Jupiter's day is about 10 Earth hours
+				Tidal heating on the moon Io causes sulfur volcanoes that smells like rotten egg
+				Tidal hearing on the moon Europa causes liquid water ocean underneath the icy crust
+				Like Europa, Ganymede also has an icy crust
+				The moon, Callisto has one of the oldest surfaces in the solar system and has the same size as Mercury
+
+			Saturn:
+				Saturn is made up of Hydrogen and Helium like Jupiter and is less dense than water
+				Saturn's rings are made out of billions of icy particles that range in size from tiny grains to mountains
+				Saturn's moon, Iapetus, has one bright side and one dark side
+				Saturn's moon, Enceladus, has ice volcanoes
+				Saturn's moon, Titan, has its own atmosphere and its thick and nitrogen-rich
+
+			Uranus:
+				Uranus is blue because it has methane in its atmosphere, which absorbs red light and makes the planet appear blue-green
+				Gaseous on the outside and has an extended fluid within consisten of water, methane, and ammonia surrounding a small rocky core  
+				The rings are vertical because a large collision early in its formation could have tipped it over
+				Magnetic field is offset from the planet's core and is tilted with respect to the axis of rotation (60%)
+				Uranus' year is about 84 Earth years and the moons are named after characters in Shakespeare's plays
+
+			Neptune:
+				The composition is like Uranus, methane gives it a blue color
+				Gaseous on the outside and has an extended liquid ocean and a heavier Earth-sized core 
+				Wind speeds are higher here than Jupiter as it can go up to 1200 kilometers per hour
+				Magnetic field is just like Uranus, it offset and tilted wit respect to the axis of rotation
+				Neptune's year is about 164 Earth years 
+				There is a slight atmosphere on Neptune's moon Triton as the gas comes from the ice volcanoes
+
+			Pluto:
+				Puto is a dwarf planet and it is 7 times smaller than Earth's moon and is mostly made up of ice
+				The heart shaped region of Pluto is younger than the other surfaces 
+				Pluto has it's status as planet removed in the early 21st century as it was not much different from other Kuiper Belt objects
+
+			Dwarf planet is any object orbiting the Earth that is large enough to to be round but not one of the 8 planets
+			After the Solar System is the Kuiper Belt, and after that is an enormous, diffuse cloud of about a trillion comets called the Oort Cloud
+			Comets from the Oort Cloud has longer period than the ones from Kuiper Belt
+			Comets in the Kuiper Belt orbit in the same plane as the planets in the solar system
+
+
+		Solar System Formation:
+			The Sun was formed at the center of a spinning disk made of gas and dust
+			The planets in our Solar System are thought to have come from the same cloud of gas and dust that exist between the stars
+			As the solar nebula collapsed, it became a disk
+			The overall rotation of the nebula plus collisions between particles made the particles go in more or less the same direction
+			The planets orbit the sun in close to the same plane because they all formed a disk around the early Sun and there was little material outside the disk
+			Sun and Solar System was formed 4.5 billion years ago
+			Because of temperatures in the disk, rocks and metals froze in both the inner and outer regions, and ices, H gases, and He gases froze only in the outer area
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Unit 3:
+	Part 1:
+		Sun:
+			Sun is just a star like any other stars in the nighttime sky, just happens to be the neareast star to us
+			Sun is 109 times of Earth's radius, which means you can fit 1 million Earths into the Sun
+			Sun is 333,000 times of Earth's mass, so the Sun is 99.9% of the total mass of the entire Solar System
+			Sun is made up of 73% hydrogen and 25% helium by mass (which is about 98% hydrogen and 2% helium by atom count)
+			Photosphere is the region of the Sun where most of the visible light is emitted, not the outermost layer, and is about 5780 K
+			Chromosphere is a thin layer above the photosphere and is made up of thinner and cooler gases
+			Corona is the outer region which we don't really see unless there is a total solar eclipse
+			Granules is the grainy texture of the Sun which are like bubbles
+			Convective Zone is the large region below the Photosphere and is where the bubbly magma comes from that forms the granules
+			Sunspot are the small black spot on the Sun
+			Solar Flare are the "volcano"-looking clouds emitted from the Sun
+			Prominence are the "hoops" looking cloud emitted from the Sun
+			Solar Wind are the steady stream of charges particles coming off the outer regions of the Sun into space
+			Radiative Zone is below the Convective Zone and is obviously extremely hot 
+			Core is the core of the Sun with an energy level (luminosity) of 4*10^26 Watts which is like a gigantic nuclear fusion 
+			The energy produces by the core helps balance out the force of gravity that would crush the Sun since it made up of only gases
+			In the Sun, the atoms have lost their electrons and are highly active
+			PPChain(Proton-Proton Chain): (H + H) + (H + H) -> (2H + (H)) + (2H + (H)) extra:Gamma Ray -> 3He + 3He -> 4He + 2 1H 
+
+			General Result of PPChain: 4H -> He + energy + other products
+			The Corona of the Sun is visible during a Solar Eclipse
+			In the Convective Zone of the Sun, columns of hot gas rise, cool, and descends
+			The part of the Sun that we usually see is the Photosphere
+			In nuclear fusion, energy is produces because the mass of the reacting chemicals is larger than that of the products
+
+		Inverse-Square Law:
+			Luminosity refers to the absolute power output at the source and brightness refers to the apparent output as observed at some distance
+			Brightness = Luminosity / (4pi(distance)^2)
+			
+
+		Stellar Parallax:
+			The further the distance the smaller the parallax angle
+			The size of the parallax angle is inversely proportional to the distance of the star
+			d(parsecs) ~ 1/p (arcsec)
+			1 parsec is about 3.26 light-years or 206,265 AU (astronomical units)
+
+			When using different points in the Earth's orbit as a baseline for a parallaz experiment, it best to do the observations 6 months apart
+			It appears to move more the closer the object is to you
+
+
+	Part 2:
+		Nearby and Bright Stars:
+			The spectrum of the Sun looks like the spectrum of a G0 Star which is 6000 K degrees
+
+			The closest star is the triple star system, Alpha Centauri, located about 1.3 parsecs away to the top right of the Sun
+			The little faint red star, Proxima Centauri, has the same Stellar Spectral Class as the M5 Star which is 2500 K degrees
+			Proxima Centauri is 0.00006 the Sun's luminosity and 0.145 of the Sun's radius
+			Proxiam Centauri is 0.06 parsec away from Alpha Centauri AB (the two close stars in the three star system)
+			Alpha Centauri A is the brightest star of the three and Alpha Centauri B is the dimmer-looking orange star
+			Alpha Centauri A has a luminosity of of 1.6 Suns and a spectral type closest to G0 star which is 6000 K degrees
+			Alpha Centauri A is the fourth brightest star observed from our SOlar System
+			Alpha Centauri B is only 24 AU away from Alpha Centauri B which is closer than Neptune to the Sun
+			Alpha Centauri B has a luminosity of 0.5 Suns and a spectral type closest to a K0 star which is 4000 K degrees
+
+			The second closest star is Barnard's Star which is 1.8 parsecs away to the bottom of the Sun
+			Barnard's Star has the spectral class: M5 star and is 0.00044 the Sun's luminosity and 0.17 of the Sun's radius
+			
+			The third closest star is Wolf 359 which is to the right of the Sun
+			Wolf 359 has the spectral class: M5 star and is 0.000021 of the Sun's luminosity and 0.1 of the Sun's radius
+
+			The fourth closest star is Lalande 21185 which is to the bottom right of the Sun
+			Lalande 21185 has the spectral class: M5 star and is 0.006 of the Sun's luminosity and 0.1 of the Sun's radius
+
+			The fifth closest star is the binary star system Sirius A,B which is to the top right of the Sun
+			Sirius A is also the brightest star observed from our Solar System
+			Sirius A has the spectral class: A0 star which is 10000 K degrees and is 22.6 of the Sun's luminosity and 2.1 of the Sun's radius
+			Sirius B is a white dwarf with a surface temperature of 25200 K degrees and is 0.003 of the Sun's luminosity and 0.0075 of the Sun's radius
+
+			The sixth closest star is the binary star system BL Ceti A,B which is to the top left of the Sun		
+			BL Ceti A has the spectral class: M5 Star and is 0.00006 of the Sun's luminosity and 0.17 of the Sun's radius
+			BL Ceti B has the spectral class: M5 Star and is 0.00005 of the Sun's luminosity and 0.31 of the Sun's radius
+
+			The seventh closest star is Ross 154 which is to the bottom slight left of the Sun
+			Ross 154 has the spectral class: M5 Star and is 0.0003 of the Sun's luminosity and 0.15 of the Sun's radius
+
+			The eighth closest star is Ross 248 which is to the bottom left of the Sun
+			Ross 248 has the spectral class: M5 Star and is 0.0001 of the Sun's luminosity and 0.24 of the Sun's radius
+
+			The nineth closest star is Epsilon Eridani which is to the top slight left of the Sun
+			Epsilon Eridani has the spectral class: K0 Star which is 4000 K degrees and is 0.29 of the Sun's luminosity and 0.9 of the Sun's radius
+
+			The tenth closest star is Lacaille 9352 which is to the top left of the Sun
+			Lacaille 9352 has the spectral class: M0 Star which is 3000 K degrees and is 0.011 of the Sun's luminosity and 0.63 of the Sun's radius
+
+			The second brightest star is Canopus which is a lot further than the stars above and is to the left of the Sun
+			Canopus has the spectral class: F0 Star which is 7000 K degrees and is 1952 times the Sun's luminosity and 71.4 times the Sun's radius
+
+			The third brightest star is Arcturus which is to the bottom of the Sun
+			Canopus has the spectral class: K0 Star which is 4000 K degrees and is 116 times the Sun's luminosity and 25.1 times the Sun's radius
+
+			The fifth brightest star is Vega which is the the bottom slight left of the Sun
+			Vega has the spectral class: A0 Star which is 10000 K degrees and is 51 times the Sun's luminosity and 2 times the Sun's radius
+
+			The sixth brightest star is Capella which is to the top left of the Sun
+			Capella has the spectral class: G5 Star which is 5000 K degrees and is 76 times the Sun's luminosity and 13 times the Sun's radius
+
+			The seventh brightest star is Rigel which is to the top slight right and far above the Sun
+			Rigel has the spectral class: A0 Star which is 10000 K degrees and is 38700 times the Sun's luminosity and 63 times the Sun's radius
+
+			The eighth brightest star is Procyon which is to the close top right the Sun
+			Rigel has the spectral class: F5 Star which is 6500 K degrees and is 7 times the Sun's luminosity and 2 times the Sun's radius
+
+			The nineth brightest star is Achernar which is to the far top right the Sun
+			Rigel has the spectral class: B5 Star which is 15000 K degrees and is 1116 times the Sun's luminosity and 5 times the Sun's radius
+
+			The tenth brightest star is Betelgeuse which is to the left and far above the Sun
+			Betelgeuse has the spectral class: M0 Star which is 3000 K degrees and is 10000 times the Sun's luminosity and 1000 times the Sun's radius
+
+			We can't see low luminosity stars when they are far away, only the high luminosity ones
+			More mass means higher temperature and more luminous stars whilelow mas means lower temperature and less luminous stars
+			Luminosity = (radius)^2 / (surface temperature)^4
+			Order from highest mass to lowest mass: O > B > A > F > G > K > M
+
+		Hertzsprung-Russell Diagram:
+			X-axis measures the temperature from highest to lowest	
+			Y-axis measures the luminosity from lowest to highest
+			On the HR diagram, the temperature increases as the star moves to the left and it gets smaller and bluer
+			On the HR diagram, the temperature will decrease if the star moves to the right and it will get larger and redder
+			on the HR diagram, when the star moves upwards, it gets bigger and the color doesn't change
+			"Main sequence" line is the curve where stars of different masses are located while they are converting hydrogen to helium in their cores
+			The closest stars in the solar system are all close to/on the "Main sequence" and most of them are cooler and less luminous than the Sun
+			The smallest mass and the longest lifetime are stars in the bottom right of the diagram
+
+
+	Part 3:
+		Stellar Evolution: 
+			As the stars goes from red to yellow to blue, the mass of those stars increases
+			Sequence of a Sun-like star: Protostar -> Sun-like star -> Red Giant -> Planetary Nebula -> White Dwarf
+			Stars less massive than the Sun also end their lifes as a White Dwarf
+			Brown Dwarf doesn't change to anything because it must not have hydrogen fusion going on at all (Failed Stars)
+			Medium-mass stars end their lives as a Type 2 Supernova and then neutron stars
+			High-mass stars end their lives as a black hole
+			As stars form, they heat up so they move from right to left on the HR Diagram
+			When a star runs out of hydrogen in it core, it starts to burn helium which causes it to become a red giant, decreasing temperature and increasing luminosity
+			After the variable stage, the star produces a planetary nebula because the outer layer expands outwards
+			Then the core of the Sun-type star shrinks and becomes a white dwarf, the size of Earth
+			Most massive stars burn heavier elements in the core and the heaviest item that is produced is iron because it the most stable nucleus
+			Buring iron in the core produces no energy for the star
+
+			Density at the center of the black hole is infinity
+			Things are torn apart near a black hole because the part of the object closer to the black hole feels a greater force
+			Nothing can travel faster than the speed of light
+			The event horizon of a black hole is the minimum distance from which light can escape the black hole
+
+			An "onion skin" shell burning structure, with elements up to iron being produced, develops in a star much more massive than the sun
+			The center of a planetary nebula is the core of the dying star and something that will eventually become a white dwarf
+			Solar-size and smaller stars die by becoming white dwarfs, size of a Earth
+			When objects approach a black hole, they become redder, time runs more slowly, and it gets stretched out because of tidal forces
+			We can measure the mass of a black hole by measuring the speed of orbit of a star in a binary system with the black hole
+
+		Habitable Zones:
+			Is a region around a star within which liquid water can exist
+			Habitable zone around the Sun includes Earth and almost Venus and Mars
+			If the Sun was 1.2 times its present mass, it would make Earth and Mars habitable
+			If the Sun was twice its present mass, the would make Mars habitable and not Earth
+			If the Sun was 0.75 its present mass, it would only make Venus habitable
+			If Mercury becomes habitable, the the Sun needs to be a little less than 0.75% of it present mass
+			Acidophiles can survive in high acidity so it could live in the clouds of Venus perfectly fine
+			Radiodurans can survive high levels of radiation that exists on Mars' surface
+			Hydrothermal Vent Communities can exist in total darkness and immense pressure in the liquid oceans of Europa
+			
+			Drake Equation estimates the number of transmitting(technological) societies in the Milky Way Galaxy  	
+			N	=	number of civilizations with which humans could communicate
+			R_*	=	mean rate of star formation
+			f_P	=	fraction of stars that have planets
+			n_e	=	mean number of planets that could support life per star with planets
+			f_l	=	fraction of life-supporting planets that develop life
+			f_i	=	fraction of planets with life where life develops intelligence
+			f_c	=	fraction of intelligent civilizations that develop communication
+			L	=	mean length of time that civilizations can communicate
+
+		Extrasolar Planets:
+			Extrasolar planets are planets outside our solar system
+			The first extrasolar planet was found in 1992 by Alex Wolszczan at Penn State
+			They couldn't support life because they orbit a dead neutron star
+			The other planets they found soon were like Jupiter, but very close to the parent star
+
+			The first extrasolar planet in the habitable zone of its host star was found in 2001
+			The most successful early planet finding mission launced in 2009 called Kepler used the "transit" method
+			When a planet passes in front of a star, the brightness of the star diminishes for a time
+			The little drop in brightness can tell you about the planet's temperature and its size
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Unit 4:
+	Part 1:
+		Star Clusters and Nebulae:
+			The main sequence turn off of a star cluster tells us the cluster's age
+			Gas with mix of heavier elements (like carbon, oxygen, silicon, iron, etc) is added to the interstellar medium by supernovae and by planetary nebulae
+			A white dwarf gets left behind in the middle of a planetary nebulae
+
+			Butterfly Nebulae:
+			
+			Cats Eye Nebulae:
+				Its concentric rings are formed because of gases that have been ejected in pulses
+				It has certain symmetry because of bipolar jets that creates matching shapes on both sides
+
+			Helix Nebulae:			
+				The hydrogen gas heated by central remnant causes the red glow 
+				It shaped like a donut because there are multiple  disks of dust and gas at different angles
+
+			V838 Monocerotis: (A red supergiant star)
+				The gas and dust around the star is being illuminated up by the star behind it 
+				The spectra of type 1 supernovae is similar to type 2 supernovae, except that type 2 have hydrogen lines
+
+			Cassiopeia A: (A supernova remnant)
+				The blast wave from the supernova is moving at 16 million kilometers per hour
+				Oxygen, sulfur, hydrogen, nitrogen all exist in the supernova remnant
+				The supernova occur 340 years ago
+
+			Crab Nebula: (A popular supernova remnant)
+				This star exploded in 1054
+				The bluish haze in the middle of the nebula is produced by accelerated electrons
+				The source of this magnetic field, the thing at its center is a neutron star
+
+			Orion Nebulae: (A giant molecular cloud)
+				Trapezium are four young stars whose stellr winds and energy output significantly affect the nebula
+				The stellar winds from the local stars causes those arcs and bubble shapes in the dust and gas distribution of Orion
+
+			Eagle Nebulae: (A giant molecular cloud)
+				Stars are being formed here because shock waves from heated gas are crashing into colder gas and compressing it	
+
+			The supermassive black hole at the center of the galaxy is 26,000 light years away
+
+			Open clusters are less concentrated, younger, and have fewer stars than globular star clusters
+			A supernova is an explosion of a high mass star at the end of its life
+			A nova can be caused by a white star gaining material from a nearby companion star
+			A Type Ia supernova is caused by addition of hydrogen-rich material onto a white dwarf
+			A light echo is caused by light from an exploding star that gradually reaches different layers of gas around the star
+			A supernova is more luminous than a nova
+			Gas clouds must have a mass that exceeds the Jeans mass so that gravity overcomes the internal pressure in the cloud to be able to collapse and form stars
+			The mass of the black hole at the center of the Milky Way is 4 million solar masses
+			You measure the mass of the supermassive black hole by looking at the orbit of nearby stars and apply Kepler's Third Law
+				
+		Galaxies:
+			Three components to the Milky Way Galaxy:
+				Disk: The flat disk shape part of the galaxy and is diameter is approx. 100,000 light years 
+				Bulge: The spherical region at the center of the disk, and the stars there are generally older, that why it more yellow-red
+				Halo: The spherical region that encompasses the disk 
+
+			Stars with less amount of heavy elements are older than stars with more heavy elements
+			
+			Light takes about 100,000 years to cross the Milky Way Galaxy
+			Halo stars have almost no heavy elements because they were formed before those elements were made
+			The stars only form in the disk of the galaxy these days
+			The open clusters are found in the disk
+			Red region = older stars only, Blue region = both younger and older stars but the young stars dominates the light since they are more luminous 
+
+			Andromeda Galaxy is 2.5 million light years away and is the Milky Way's sister galaxy
+			The distribution of galaxies in our Local Group are just two big galaxies (Milky Way and Andromeda) and then the dwarf galaxies clustered around them
+			Andromeda and the Milky Way Galaxy will collide eventually in 5 billion years
+			The collision will start start a bit before 4 billion years and is complete a bit after 5 million years
+
+			The elliptical galaxies are the largest galaxies in our Universe but they can be small as well
+			The elliptical dwarf galaxies near Andromeda looks like an oval shaped haze
+			The irregular galaxies have no defined shape or structure
+
+			The Spiral galaxies has spiral shape in the disk coming from the center
+			The Milky Way and Andromeda are spiral galaxies
+			The Barred Spiral galaxies looks like spiral arms coming from a long bar shape coming from the center
+			The spiral arms contains the hottest and newest stars
+			The bar contains the colder and older stars that are getting redder
+			The spiral galaxies are subdivided into three: Sa, Sb, Sc galaxies
+			The Sa's have larger bulges, tighter spiral arms, and less gass and dust than Sc's so less star formation
+			The Sb's are in between 
+			The Barred Spiral Galaxies are subdivided into SBa, SBb, SBc galaxies
+			The SBa's have tighter spiral arms than SBc's and SBb's are in between
+			
+			In the symbol for the Hubble type of a galaxy, SBc, the "B" denotes the presence of a bar
+			Nothing happen to the planets when two galaxies collide because the space between stellar systems in a galaxy is much larger than their size
+			The size of the buldge and extent of spiral arms classifies the spiral galaxy as Sa, Sb, or Sc
+			Elliptical galaxies have less gass, redder colors, and less new star formation than spiral galaxies
+			E0 galaxies are circular while E7 galaxies are more oval (E = elliptical)
+
+		Large-Scale Structure:
+			The "Hubble Deep Field" represent only a tiny patch of the sky that the Hubble Space Telescope stared at continously for 10 full days
+			There are 30 million areas the size of the Hubble Deep Field needed to cover the whole sky
+			This estimates to about 50 to 100 billion similar galaxies in the universe
+			Planck length -> the smallest unit of the fabric of space is 10^-36 m
+			The biggest planet VY Canis Majoris is almost the size of our solar system
+			Galaxies differ in form because pre-galactical clouds have different densities and rotation rates, and galaxies collide with each other creating different types
+			When galaxies collide, their mutual gravitation will greatly distort each galaxy and also cause gas and dust to collide which will form stars
+		
+			The universe is almost 14 billion years old, that means we see the most distant galaxies as they were when the universe was 1-2 billion years old
+			The spheroidal population of stars formed first in the galaxy
+			Only elliptical or irregular galaxies can be made from collisions between galaxies
+			A starburst galaxy is a galaxy with a very high rate of star formation
+			The part of spectrum the starbust galaxies are the brightest in is infrared because they are dusty
+
+	Part 2:
+		Hubble's Law:
+			distance(Mpc) = 22 kpc / angle(milliradians)
+			redshift = (observed wavelength - rest wavelength) / rest wavelength
+			velocity(km/s) = redshift * c(speed of light = 300,000 km/s)
+			
+			Hubble's Law: Galaxy speed increases with distance
+				      velocity = Hubble Constant * distance (v = H_0 * d)
+	
+			Every galaxy is moving away from ours
+			The galaxy farther from ours are moving faster than the ones nearby
+			To any given galaxy, it looks like all others are moving away from it
+
+			The parameters Hubble's Law relate to each other is galaxy recession velocity and distance
+			The technique for measuring distance to discover Hubble's Law involve Cepheus variables in galaxies and white dwarf supernovae in galaxies
+			We can use the Doppler Shifts to measure the speed of a galaxy relative to us
+			Hubble's Law states that the faster a galaxy is moving, the farther away it is
+			There is no center to the Universe, expansion is happening everywhere
+
+		Dark Matter & Dark Energy:
+			Kepler's Third Law -> P^2/a^3 = (4pi^2)/(GM)
+			The stars near the center orbit quickly, and speeds drop as you move outward to the edges
+			The total mass keeps increasing as we outward in the galaxy 
+			The orbital velocity staying the same as we move outward in the Galaxy
+			If we add dark matter all across the galaxy, the speed of the inner stars sped up and the outer stars sped up even more
+			In cluster, if majority of the mass is dark matter, the outer galaxies are moving so fast it looks like they must escape the cluster
+			We know that the universe is expanding because of the Doppler effect measured in many galaxies
+			Astronomers believe that the gravitational pull of all the matter in it might cause the expansion of the universe to slow down
+			The expansion of the universe is accelerating
+			In order to measure the acceleration of expansion we need to measure the distances of objects billions of light years away
+
+			Astronomers interpreted the unexpectedly fast rotation of galaxies as a lot of dark matter whose gravity can be felt but not seen
+			Evidence of dark matter has been building for many decades
+			Dark matter is inferred from unseen gravitational effects in galaxies
+			Dark matter is the dominant source of gravity in the universe
+			There is a lot of dark matter in clusters of galaxies because: 
+				each galaxy is moving so fast that they could not be held together by the gravity of visible matter, and
+				gravitational lensing lets us measure mass even when we can't see it
+			We know the universe's expansion is speeding up because we look at objects from different times in the past to see how expansion changes with time
+			There could be a new force that affects the universe that cause the universe to accelarate despite the gravitational pull of all the matter in it
+
+		Particle Physics:
+			There are 6 type of quarks: up, down, top, bottom, strange, and charm
+			Strange quark is strange because it lives longer than we would expect
+			The 6 of them have different masses and charges
+			There are also anti-quarks and there are 6 types, all named the same but with "anti-" in front of it
+			They have opposite charges but all the other properties are the same
+			Electrons are a type of leptons
+			There are also 6 type of leptons and their 6 corresponding anti-leptons
+			The four forces are: gravity, electromagnetic, weak, and strong
+			The particle that carries the strong force is called gluon
+			There are 6 bosons that carry the forces because there are three of them for the weak force
+			These make up the total 30 fundamental particles that builds the universe (it now 17: 6 quarks, 6 leptons, 5 bosons)
+
+			The three fundamental particles humans are made up of are up quarks, down quarks, and electrons
+			Strong force is responsible for holding the nucleus together via gluons
+			There are 30 types of fundamental particles
+			There are 6 types of quarks and 6 types of anti-quarks
+			Bosons are the particles that carries the forces
+
+		History of the Universe:
+			Atom is made up of protons, neutrons, and electrons
+			The smallest parts for a proton are two up quarks and a down quark (2/3 + 2/3 - 1/3 = +1 charge)
+			Neutron is one up quark and two down quark (2/3 - 1/3 - 1/3 = 0 charge)
+			Nuclei contains only protons and neutrons
+			Helium-4 requires 2 protons and 2 neutrons
+
+			Atoms: 4% 
+			Cold Dark Matter: 22%
+			Dark Energy: 74%
+			Hubble COnstant: 73
+			Reionization Redshift: 11
+			Spectral Index: 0.95
+
+			Quasar is when the galaxy suddenly lights up in the middle because lot of materials is falling into the supermassive black hole at the center
+
+			Events of Creating a Universe: Quark Soup -> Protons form -> Nucleosynthesis -> atoms form -> star formation
+			After the formation of atoms, the cosmic microwave background is produced
+			Most of the Helium-4 in the Universe is formed in nucleosynthesis
+			Quasar is a very luminous source due to a black hole at the center of a galaxy that is quickly growing
+			The conditions differ from the present era when the Universe is young because the young universe was hotter, more dense, and smoother
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------

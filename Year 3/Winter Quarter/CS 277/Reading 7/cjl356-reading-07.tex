@@ -1,0 +1,173 @@
+\documentclass[12pt]{article}
+
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{fancyhdr}
+\usepackage{csquotes}
+\usepackage{listings}
+
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, positioning}
+
+\setlength{\headheight}{15pt}
+\addtolength{\topmargin}{-3pt}
+\pagestyle{fancy}
+\setlist[enumerate,1]{itemsep=1em, leftmargin=1em}
+\setlist[enumerate,2]{parsep=1em}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\lhead{Caleb Liang}
+\chead{CS 277 Reading 7}
+\rhead{February 25, 2025}
+
+\cfoot{\thepage}
+
+\begin{document}
+\begin{enumerate}
+
+\item (AU ex. 11.6.1) Recall the program in AU, fig. 11.27:
+\begin{lstlisting}[language=C]
+TREE B()
+{
+    TREE firstB, secondB;
+    /* follow production 2 */
+    if( *nextTerminal == '(' ) {
+        nextTerminal++ ;
+        firstB = B() ;
+        if( firstB != FAILED && *nextTerminal == ')' ) {
+            nextTerminal++ ;
+            secondB = B() ;
+            if( secondB == FAILED )
+                return FAILED ;
+            else
+                return makeNode4(
+                    'B',
+                    makeNode0( '(' ),
+                    firstB,
+                    makeNode0( ')' ),
+                    secondB
+                ) ;
+        }
+        /* first call to B failed */
+        else 
+            return FAILED ;
+    }
+    /* follow production 1 */
+    else
+        return makeNode1( 'B', makeNode0('e') ) ;
+}
+\end{lstlisting}
+Each string is followed by the endmarker symbol, ENDM. Show the sequence 
+of calls made by the program of Fig. 11.27 on the inputs:
+\begin{enumerate}
+\item \texttt{(())}
+\begin{center}
+    \begin{tikzpicture}
+    % Draw the input symbols
+    \node at (1, 0) { ( };
+    \node at (3, 0) { ( };
+    \node at (5, 0) { ) };
+    \node at (7, 0) { ) };
+    \node at (9, 0) { ENDM };
+    
+    % Draw the call stack
+    \draw (0, -2.5) rectangle (8, -3.5) node[midway] {call 1};
+    \draw (2, -1.5) rectangle (6, -2.5) node[midway] {call 2};
+    \draw (7.5, -1.5) rectangle (8, -2.5) node[midway] {call 5};
+    \draw (3.75, -0.5) rectangle (4.25, -1.5) node[midway] {call 3};
+    \draw (5.5, -0.5) rectangle (6, -1.5) node[midway] {call 4};
+    \end{tikzpicture}
+\end{center}
+
+\newpage
+
+\item \texttt{(()())}
+\begin{center}
+    \begin{tikzpicture}
+    % Draw the input symbols
+    \node at (1, 0) { ( };
+    \node at (3, 0) { ( };
+    \node at (5, 0) { ) };
+    \node at (7, 0) { ( };
+    \node at (9, 0) { ) };
+    \node at (11, 0) { ) };
+    \node at (13, 0) { ENDM };
+    
+    % Draw the call stack
+    \draw (0, -3.5) rectangle (12, -4.5) node[midway] {call 1};
+    \draw (2, -2.5) rectangle (10, -3.5) node[midway] {call 2};
+    \draw (11.5, -2.5) rectangle (12, -3.5) node[midway] {call 7};
+    \draw (3.75, -1.5) rectangle (4.25, -2.5) node[midway] {call 3};
+    \draw (6, -1.5) rectangle (10, -2.5) node[midway] {call 4};
+    \draw (7.75, -0.5) rectangle (8.25, -1.5) node[midway] {call 5};
+    \draw (9.5, -0.5) rectangle (10, -1.5) node[midway] {call 6};
+    \end{tikzpicture}
+\end{center}
+
+\item \texttt{())(}
+\begin{center}
+    \begin{tikzpicture}
+    % Draw the input symbols
+    \node at (1, 0) { ( };
+    \node at (3, 0) { ) };
+    \node at (5, 0) { ) };
+    \node at (7, 0) { ( };
+    \node at (9, 0) { ENDM };
+    
+    % Draw the call stack
+    \draw (0, -2.5) rectangle (8, -3.5) node[midway] {call 1};
+    \draw (1.75, -1.5) rectangle (2.25, -2.5) node[midway] {call 2};
+    \draw (3.75, -1.5) rectangle (4.25, -2.5) node[midway] {call 3};
+    \draw (6, -1.5) rectangle (8, -2.5) node[midway] {call 4};
+    \draw (7.5, -0.5) rectangle (8, -1.5) node[midway] {call 5};
+    \end{tikzpicture}
+\end{center}
+
+\end{enumerate}
+
+\newpage
+
+\item (AU ex. 11.6.2) Consider the following grammar for numbers:
+\begin{align}
+<\!Number\!> \; &\to \; <\!Number\!> \; <\!Digit\!> \; \mid \; \epsilon \\
+<\!Digit\!> \; &\to \;  0 \; \mid \; 1 \; \mid \cdots \mid \; 9
+\end{align}
+Design a recursive-descent parser for this grammar; that is, write a pair of functions, one for
+$<\!Number\!>$ and the other for $<\!Digit\!>$. You may follow the style of Fig. 11.27 and assume 
+that there are functions like makeNode1 that return trees with the root having a specified number
+of children.
+
+\begin{lstlisting}[language=C, mathescape=true]
+TREE Number()
+{
+    TREE numberNode, digitNode;
+    numberNode = Number();
+    if(numberNode != FAILED) {
+        digitNode = Digit();
+        if(digitNode != FAILED) {
+            return makeNode2('Number', numberNode, digitNode);
+        }
+        else {
+            return FAILED;
+        }
+    }
+    else {
+        return makeNode1('Number', makeNode0('$\epsilon$'));
+    }
+}
+
+TREE Digit()
+{
+    if(*nextTerminal >= '0' && *nextTerminal <= '9') {
+        return makeNode1('Digit', makeNode0(*nextTerminal++));
+    }
+    else {
+        return FAILED;
+    }
+}
+\end{lstlisting}
+
+\end{enumerate}
+\end{document}

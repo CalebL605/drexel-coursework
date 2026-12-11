@@ -1,0 +1,213 @@
+\documentclass[12pt]{article}
+
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{fancyhdr}
+\usepackage{csquotes}
+\usepackage{listings}
+
+\usepackage{tikz}
+\usetikzlibrary{automata, positioning}
+
+\setlength{\headheight}{15pt}
+\addtolength{\topmargin}{-3pt}
+\pagestyle{fancy}
+\setlist[enumerate,1]{itemsep=1em, leftmargin=1em}
+\setlist[enumerate,2]{parsep=1em}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\lhead{Caleb Liang}
+\chead{CS 277 Homework 2}
+\rhead{March 17, 2025}
+
+\cfoot{\thepage}
+
+\begin{document}
+\begin{enumerate}
+
+\item Design a deterministic automaton that correctly finds all occurrences of \texttt{man} in a 
+character string. Implement this automaton as a program.
+\begin{center}
+\begin{tikzpicture}[auto] 
+      \node[state, initial] (q_0)   {$S0$}; 
+      \node[state] (q_1) [right=of q_0] {$S1$}; 
+      \node[state] (q_2) [right=of q_1] {$S2$}; 
+      \node[state, accepting] (q_3) [right=of q_2] {$S3$}; 
+
+      \path[->] 
+      (q_0) edge [loop above] node {$\lambda$-m} ()
+            edge  node {m} (q_1)
+      (q_1) edge [loop above] node {m} ()
+            edge  node {a} (q_2)
+            edge [bend left] node [below] {$\lambda$-$\{$m, a$\}$} (q_0)
+      (q_2) edge  node {n} (q_3)
+            edge [bend left] node [below] {m} (q_1)
+            edge [bend left = 80] node [below] {$\lambda$-$\{$m, a, n$\}$} (q_0)
+      (q_3) edge [loop above] node {$\lambda$} ();
+\end{tikzpicture}
+\end{center}
+
+\begin{lstlisting}[language=C, escapeinside={$}{$}]
+void findAllOccurrencesOfMan(const char *text) {
+    const int S0 = 0;
+    const int S1 = 1;
+    const int S2 = 2; 
+    const int S3 = 3; 
+
+    int state = S0;
+    int index = -1;
+    int len = strlen(text);
+    for (int i = 0; i < len; i++) {
+        char ch = text[i];
+        switch(state) {
+            case S0:
+                if (ch == 'm') {
+                    state = S1;
+                    index = i;
+                }
+                break;
+            
+            case S1:
+                if (ch == 'a') {
+                    state = S2;  
+                } else if (ch == 'm') {
+                    state = S1;
+                } else {
+                    state = S0;
+                }
+                break;
+
+            case S2:
+                if (ch == 'n') {
+                    printf($"$Found \$"$man\$"$ at index %d\n$"$, index);
+                    state = S3; 
+                } else if (ch == 'm') {
+                    state = S1;
+                } else {
+                    state = S0;
+                }
+                break;
+
+            default:
+                state = S0;
+                break;
+        }
+    }
+    return count;
+}
+\end{lstlisting}
+
+
+\item What patterns do the nondeterministic automata of Fig. 10.24 (a) to (d) recognize?
+\begin{enumerate}
+\item Figure 10.24 (a) recognizes the pattern of strings containing only \texttt{a}'s, \texttt{b}'s, 
+or both.
+\item Figure 10.24 (b) recognizes the pattern of strings containing the exact substring: \texttt{abc}.
+\item Figure 10.24 (c) recognizes the pattern of strings that contains a substring that starts with
+an \texttt{a} and is followed by either \texttt{a} or \texttt{b}, or followed by three of either 
+\texttt{a} or \texttt{b}.
+\item Figure 10.24 (d) recognizes the pattern of strings that contains one of these substrings: 
+\texttt{abc}, \texttt{ba}, or \texttt{bba}.
+\end{enumerate}
+
+\item Construct automata with $\epsilon$-transitions for the following regular expressions. Hint: 
+Remember to create a new automaton for each occurrence of operand \texttt{a}.
+\begin{enumerate}
+\item \texttt{aaa}
+\begin{center}
+    \begin{tikzpicture}[auto] 
+        \node[state, initial] (q_0) {$0$}; 
+        \node[state] (q_1) [right=of q_0] {$1$}; 
+        \node[state] (q_2) [right=of q_1] {$2$}; 
+        \node[state] (q_3) [right=of q_2] {$3$}; 
+        \node[state] (q_4) [right=of q_3] {$4$};
+        \node[state, accepting] (q_5) [right=of q_4] {$5$};  
+    
+        \path[->]
+            (q_0) edge node {\texttt{a}} (q_1)
+            (q_1) edge node {$\epsilon$} (q_2)
+            (q_2) edge node {\texttt{a}} (q_3)
+            (q_3) edge node {$\epsilon$} (q_4)
+            (q_4) edge node {\texttt{a}} (q_5);
+    \end{tikzpicture}   
+\end{center}    
+
+\newpage
+
+\item \texttt{(ab | ac)*}
+\begin{center}
+      \begin{tikzpicture}[node distance=25pt, auto] 
+            \node[state, initial] (q_0)   {$0$}; 
+            \node[state] (q_1) [right=of q_0] {$1$}; 
+            \node[state] (q_2) [above right=of q_1] {$2$}; 
+            \node[state] (q_3) [right=of q_2] {$3$};
+            \node[state] (q_4) [right=of q_3] {$4$};
+            \node[state] (q_5) [right=of q_4] {$5$}; 
+            \node[state] (q_6) [below right=of q_5] {$6$};
+            \node[state] (q_7) [below right=of q_1] {$7$}; 
+            \node[state] (q_8) [right=of q_7] {$8$};
+            \node[state] (q_9) [right=of q_8] {$9$}; 
+            \node[state] (q_10) [right=of q_9] {$10$};
+            \node[state, accepting] (q_11) [right=of q_6] {$11$}; 
+      
+            \path[->] 
+            (q_0) edge node {$\epsilon$} (q_1)
+                  edge [bend right=50] node {$\epsilon$} (q_11)
+            (q_1) edge node {$\epsilon$} (q_2)
+                  edge node {$\epsilon$} (q_7)
+            (q_2) edge node {a} (q_3)
+            (q_3) edge node {$\epsilon$} (q_4)
+            (q_4) edge node {b} (q_5)
+            (q_5) edge node {$\epsilon$} (q_6)
+            (q_6) edge node {a} (q_11)
+                  edge node {$\epsilon$} (q_1)
+            (q_7) edge node {$\epsilon$} (q_8)
+            (q_8) edge node {c} (q_9)
+            (q_9) edge node {$\epsilon$} (q_10)
+            (q_10) edge node {$\epsilon$} (q_6);
+      \end{tikzpicture}
+\end{center} 
+
+\item \texttt{(0 | 1 | 1*)*}
+\begin{center}
+      \begin{tikzpicture}[node distance=20pt, auto] 
+            \node[state, initial] (q_0)   {$0$}; 
+            \node[state] (q_1) [right=of q_0] {$1$};
+            \node[state] (q_5) [right=of q_1] {$5$}; 
+            \node[state] (q_2) [above=of q_5] {$2$};
+            \node[state] (q_7) [below=of q_5] {$7$}; 
+            \node[state] (q_8) [right=of q_7] {$8$};
+            \node[state] (q_9) [right=of q_8] {$9$}; 
+            \node[state] (q_10) [right=of q_9] {$10$};
+            \node[state] (q_6) [above=of q_10] {$6$};
+            \node[state] (q_3) [above=of q_6] {$3$};
+            \node[state] (q_4) [right=of q_6] {$4$};
+            \node[state, accepting] (q_11) [right=of q_4] {$11$};
+      
+            \path[->] 
+            (q_0) edge node {$\epsilon$} (q_1)
+                  edge [bend right=60] node {$\epsilon$} (q_11)
+            (q_1) edge node {$\epsilon$} (q_2)
+                  edge node {$\epsilon$} (q_5)
+                  edge node {$\epsilon$} (q_7)
+            (q_2) edge node {0} (q_3)
+            (q_3) edge node {$\epsilon$} (q_4)
+            (q_4) edge node {$\epsilon$} (q_11)
+                  edge [bend right=90] node [above] {$\epsilon$} (q_1)
+            (q_5) edge node {1} (q_6)
+            (q_6) edge node {$\epsilon$} (q_4)
+            (q_7) edge node {$\epsilon$} (q_8)
+                  edge [bend right] node {$\epsilon$} (q_10)
+            (q_8) edge node {1} (q_9)
+            (q_9) edge node {$\epsilon$} (q_10)
+                  edge [bend right=60] node [above] {$\epsilon$} (q_8)
+            (q_10) edge node {$\epsilon$} (q_4);
+      \end{tikzpicture}
+\end{center}      
+
+\end{enumerate}
+
+\end{enumerate}
+\end{document}

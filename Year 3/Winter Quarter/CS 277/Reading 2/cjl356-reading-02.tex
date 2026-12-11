@@ -1,0 +1,246 @@
+\documentclass[12pt]{article}
+
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{fancyhdr}
+\usepackage{csquotes}
+
+\setlength{\headheight}{15pt}
+\addtolength{\topmargin}{-3pt}
+\pagestyle{fancy}
+\setlist[enumerate,1]{itemsep=1em, leftmargin=1em}
+\setlist[enumerate,2]{parsep=1em}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\lhead{Caleb Liang}
+\chead{Reading 02}
+\rhead{Updated: \today}
+
+\lfoot{CS 277}
+\cfoot{\thepage}
+\rfoot{Week 2}
+
+\begin{document}
+\begin{enumerate}
+
+\item The following questions concern the definition of $\Theta$.
+\begin{enumerate}
+\item How many functions are in the set $\Theta(n)$? Give three examples.
+
+There are infinitely many functions in the set $\Theta(n)$. Three examples are $f(n) = n$, 
+$f(n) = 2n$, and $f(n) = n + 1$.
+
+\item Given the formal definition of $\Theta$, how do we prove a $f(n) = \Theta(g(n))$ bound? 
+How do we disprove it?
+
+To prove $f(n) = \Theta(g(n))$, we must show that there exist constants $c_1, c_2, n_0$ such that
+$0 \leq c_1g(n) \leq f(n) \leq c_2g(n)$ for all $n \geq n_0$. To disprove it, we must show that
+$f(n) \notin \text{O}(g(n))$ or $f(n) \notin \Omega(g(n))$.
+
+\end{enumerate}
+
+\item  Use definitions of Big-O and Big-Omega (or, the combined definition from CLRS) to show:
+\begin{enumerate}
+\item $6n + 5 \in \Theta(n)$
+
+To prove $6n + 5 \in \Theta(n)$, we need to show that $6n + 5 \in O(n)$ and that $6n + 5 \in 
+\Omega(n)$.
+
+If $6n + 5 \in O(n)$, then $6n + 5 \leq c_2n, \forall n \geq n_0$ for some constants $c_2$ and 
+$n_0$:
+\begin{align}
+    6n &\leq 6n &\quad \forall n \geq 0, &\qquad\qquad\\
+    5 &\leq 5n &\quad \forall n \geq 1, &\qquad\qquad\\
+    6n + 5 &\leq 11n &\quad \forall n \geq 1, &\qquad\qquad\\
+    6n + 5 &\in O(n) &\quad \forall n \geq 1. &\qquad\qquad
+\end{align}
+Thus, $6n + 5 \in O(n)$ with $c_2=11$ and $n_0=1$.
+
+If $6n + 5 \in \Omega(n)$, then $6n + 5 \geq c_1n, \forall n \geq n_0$ for some constants $c_1$ 
+and $n_0$:
+\begin{align} 
+    6n &\geq 6n &\forall n \geq 0, &\qquad\qquad\\
+    6n + 5 &\geq 6n &\forall n \geq 0, &\qquad\qquad\\
+    6n + 5 &\in \Omega(n) &\forall n \geq 0. &\qquad\qquad
+\end{align}
+Thus, $6n + 5 \in \Omega(n)$ with $c_1=6$ and $n_0=0$.
+
+Therefore, we have $6n + 5 \in \Theta(n), \forall n \geq 1$.
+
+\setcounter{equation}{0}
+
+\item $3n^{2} + 7n + 25 \in \Theta(n^{2})$
+
+To prove $3n^{2} + 7n + 25 \in \Theta(n^{2})$, we need to show that $3n^{2} + 7n + 25 \in
+O(n^{2})$ and that $3n^{2} + 7n + 25 \in \Omega(n^{2})$.
+
+If $3n^{2} + 7n + 25 \in O(n^{2})$, then $3n^{2} + 7n + 25 \leq c_2n^{2}, \forall n \geq n_0$ for 
+some constants $c_2$ and $n_0$:
+\begin{align}
+    3n^{2} &\leq 3n^{2} &\forall n \geq 0, &\qquad\qquad\\
+    7n &\leq 7n^{2} &\forall n \geq 0, &\qquad\qquad\\
+    25 &\leq 25n^{2} &\forall n \geq 1, &\qquad\qquad\\
+    3n^{2} + 7n + 25 &\leq 35n^{2} &\forall n \geq 1, &\qquad\qquad\\
+    3n^{2} + 7n + 25 &\in O(n^{2}) &\forall n \geq 1. &\qquad\qquad
+\end{align}
+Thus, $3n^{2} + 7n + 25 \in O(n^{2})$ with $c_2=35$ and $n_0=1$.
+
+If $3n^{2} + 7n + 25 \in \Omega(n^{2})$, then $3n^{2} + 7n + 25 \geq c_1n^{2}, \forall n \geq n_0$ 
+for some constants $c_1$ and $n_0$:
+\begin{align}
+    3n^{2} &\geq 3n^{2} &\forall n \geq 0, &\qquad\qquad\\
+    3n^{2} + 7n + 25 &\geq 3n^{2} &\forall n \geq 0, &\qquad\qquad\\
+    3n^{2} + 7n + 25 &\in \Omega(n^{2}) &\forall n \geq 0. &\qquad\qquad
+\end{align}
+Thus, $3n^{2} + 7n + 25 \in \Omega(n^{2})$ with $c_1=3$ and $n_0=0$.
+
+Therefore, we have $3n^{2} + 7n + 25 \in \Theta(n^{2}), \forall n \geq 1$.
+
+\setcounter{equation}{0}
+
+\item $5n^{2} + 12n + 17 \in \Theta(n)$
+
+To prove $5n^{2} + 12n + 17 \in \Theta(n)$, we need to show that $5n^{2} + 12n + 17 \in
+O(n)$ and that $5n^{2} + 12n + 17 \in \Omega(n)$.
+
+If $5n^{2} + 12n + 17 \in O(n)$, then $5n^{2} + 12n + 17 \leq c_2n, \forall n \geq n_0$ for some constants $c_2$ and
+$n_0$:
+\begin{align}
+    5n^{2} + 12n + 17 &\leq c_2n &\forall n \geq n_0, &\qquad\qquad\\
+    5n^{2} &\leq c_2n &\forall n \geq n_0, &\qquad\qquad\\
+    5n &\leq c_2 &\text{contradiction}, &\qquad\qquad\\
+    5n^{2} + 12n + 17 &\notin O(n). & &\qquad\qquad
+\end{align}
+Since we have reached a contradiction, $5n^{2} + 12n + 17 \notin O(n)$. Therefore, by the formal
+definition of $\Theta$, we can conclude that $5n^{2} + 12n + 17 \notin \Theta(n)$.
+
+\end{enumerate}
+
+\item Using ratios of functions:
+\begin{enumerate}
+\item Why does $O(g(n)) \in \Theta(g(n)) \cup o(g(n))$ and $\Omega(g(n)) \in \Theta(g(n)) \cup 
+\omega(g(n))$?
+
+$O(g(n)) \in \Theta(g(n)) \cup o(g(n))$:
+\vspace{-1em}
+\begin{itemize}
+    \item $O(g(n))$ represents the set of functions $f(n)$ such that $f(n) \leq cg(n)$ for 
+    some constant $c$ and for all $n \geq n_0$.
+    \item $\Theta(g(n))$ represents the set of functions that grow at the same rate as $g(n)$.
+    \item $o(g(n))$ represents the set of functions that grow strictly slower than $g(n)$.
+    \item Thus, $O(g(n))$ includes all functions that grow at most as fast as $g(n)$, which 
+    encompasses both $\Theta(g(n))$ (same growth rate) and $o(g(n))$ (slower growth rate).
+\end{itemize}
+\vspace{-0.5em}
+Therefore, we have: $O(g(n)) = \Theta(g(n)) \cup o(g(n))$.
+
+
+$\Omega(g(n)) = \Theta(g(n)) \cup \omega(g(n))$:
+\vspace{-1em}
+\begin{itemize}
+    \item $\Omega(g(n))$ represents the set of functions $f(n)$ such that $f(n) \geq cg(n)$ for 
+    some constant $c$ and for all $n \geq n_0$.
+    \item $\Theta(g(n))$ represents the set of functions that grow at the same rate as $g(n)$.
+    \item $\omega(g(n))$ represents the set of functions that grow strictly faster than $g(n)$.
+    \item Thus, $\Omega(g(n))$ includes all functions that grow at least as slow as $g(n)$, which 
+    encompasses both $\Theta(g(n))$ (same growth rate) and $\omega(g(n))$ (faster growth rate).
+\end{itemize}
+\vspace{-0.5em}
+Therefore, we have: $\Omega(g(n)) = \Theta(g(n)) \cup \omega(g(n))$.
+
+\item What is wrong with the following statement?
+\[
+    \lim_{n \to \infty} \frac{5n}{n^2} = \frac{\infty}{\infty} = 1 \implies 5n \in \Theta(n^2)
+\]
+
+The limit was incorrectly evaluated. The correct evaluation of the limit is:
+\[
+    \lim_{n \to \infty} \frac{5n}{n^2} = \lim_{n \to \infty} \frac{5}{n} = \frac{0}{\infty} = 0 
+    \implies 5n \in o(n^2).
+\]
+
+The original statement shows that the ratio $\frac{5n}{n^2}$ reaches $0$, not $1$. But the 
+function $5n$ grows much slower than $n^2$, which means $5n$ cannot be bounded by $\Theta(n^2)$.
+
+\end{enumerate}
+
+\item Prove each of the following bounds using the limit ratio definitions.
+\begin{enumerate}
+\item $18n^{2} + 24 \in \omega(n)$
+
+To prove $18n^{2} + 24 \in \omega(n)$, we need to show that $\lim_{n \to \infty} \frac{18n^{2} + 
+24}{n} = \infty$:
+\[
+    \lim_{n \to \infty} \frac{18n^{2} + 24}{n} = \lim_{n \to \infty} \frac{18n^{2}}{n} + 
+    \lim_{n \to \infty} \frac{24}{n} = \lim_{n \to \infty} 18n + \lim_{n \to \infty} \frac{24}{n} 
+    = \infty + 0 = \infty.
+\]
+Therefore, $18n^2 + 24 \in \omega(n)$.
+
+\item $\text{lg}(n) \in o(n)$
+
+To prove $\text{lg}(n) \in o(n)$, we need to show that $\lim_{n \to \infty} \frac{\text{lg}(n)}{n}
+= 0$.
+
+Using the change of base formula:
+\[
+    \lim_{n \to \infty} \frac{\ln(n)}{n} = \lim_{n \to \infty} \frac{\log_2(n)}{n} = \lim_{n \to 
+    \infty} \frac{\ln(n)}{\ln(2)n}.
+\]
+Using L'Hôpital's Rule:
+\[
+    \lim_{n \to \infty} \frac{\ln(n)}{\ln(2)n} = \lim_{n \to \infty} \frac{\frac{d}{dn}[\ln(n)]}
+    {\frac{d}{dn}[\ln(2)x]} = \lim_{x \to \infty} \frac{\frac{1}{n}}{ln(2)} = \lim_{n \to \infty} 
+    \frac{ln(2)}{n} = 0.
+\]
+Therefore, $\text{lg}(n) \in o(n)$.
+    
+\item $\text{log}_{a}(n) \in \Theta(\text{log}_{b}(n))$ for any positive constants $a$ and $b$
+
+To prove $\text{log}_{a}(n) \in \Theta(\text{log}_{b}(n))$, we need to show that $\lim_{n \to
+\infty} \frac{\text{log}_{a}(n)}{\text{log}_{b}(n)} = k$ for some constant $k \neq 0$.
+
+Using the change of base formula:
+\[
+    \lim_{n \to \infty} \frac{\log_a(n)}{\log_b(n)} = \lim_{n \to \infty} \frac{\frac{\ln(n)}
+    {\ln(a)}}{\frac{\ln(n)}{\ln(b)}} = \lim_{n \to \infty} \frac{\ln(b)}{\ln(a)}.
+\]
+
+Since $\ln(a)$ and $\ln(b)$ are positive constants if $a, b > 1$, the limit evaluates to a 
+constant:
+\[
+    \lim_{n \to \infty} \frac{\ln(b)}{\ln(a)} = \frac{\ln(b)}{\ln(a)}.
+\]
+
+Thus, $\log_a(n) \in \Theta(\log_b(n)), \forall a, b > 1$.
+    
+\end{enumerate}
+
+\item 
+\begin{enumerate}
+\item Why are $\Theta$ bounds called \enquote{tight} bounds? Why are $o$ and $\omega$ bounds 
+called \enquote{loose} bounds?
+
+$\Theta$ bounds are called \enquote{tight} bounds because they provide a precise description of
+the growth rate of a function. A function $f(n)$ is in $\Theta(g(n))$ if it grows at the same rate
+as $g(n)$, meaning that $f(n)$ is bounded both above and below by $g(n)$.
+
+$o$ and $\omega$ bounds are called \enquote{loose} bounds because they provide a less precise
+description of the growth rate of a function. A function $f(n)$ is in $o(g(n))$ if it grows 
+strictly slower than $g(n)$, and $f(n)$ is in $\omega(g(n))$ if it grows strictly faster than 
+$g(n)$. They only bound $f(n)$ from one side.
+    
+\item Are $O$ and $\Omega$ bounds loose or tight? Explain your answer.
+
+$O$ and $\Omega$ bounds are \enquote{loose} bounds because they also only describe bounds for one 
+side of the function. A function $f(n)$ is in $O(g(n))$ if it grows at most as fast as $g(n)$, and 
+$f(n)$ is in $\Omega(g(n))$ if it grows at least as fast as $g(n)$. They do not provide a precise 
+description of the growth rate of a function like $\Theta$ bounds do because one side is not bounded.
+
+\textbf{They can be either loose or tight depending on the function.}
+\end{enumerate}
+
+\end{enumerate}
+\end{document}

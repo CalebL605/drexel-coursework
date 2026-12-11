@@ -1,0 +1,275 @@
+% Mark Boady
+% Drexel University 2021
+% CS361 - Homework Questions
+
+%Show Answers
+%\documentclass[addpoints,answers]{exam}
+
+%To Hide Answers
+\documentclass[addpoints]{exam}
+
+
+\usepackage{listings}
+\usepackage{amsmath}
+\usepackage{algpseudocode}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{hyperref}
+\usepackage{logicproof}
+\usepackage{multicol}
+\usepackage{environ}
+\usepackage{xcolor}
+\usepackage{makecell}
+
+%These setting will make the code areas look Pretty
+\lstset{
+	escapechar=~,
+	numbers=left, 
+	%numberstyle=\tiny, 
+	stepnumber=1, 
+	firstnumber=1,
+	%numbersep=5pt,
+	language=C++,
+	stringstyle=\ttfamily,
+	%basicstyle=\footnotesize, 
+	showstringspaces=false,
+	frame=single
+}
+
+
+%Basic Header Information
+\newcommand{\class}[0]{CS 361}
+\newcommand{\week}[0]{}
+\newcommand{\lab}[0]{Homework 02 - Theory}
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Start of Document
+
+\begin{document}
+
+%Title Stuff
+\pagestyle{headandfoot}
+\runningheadrule
+\firstpageheader{\class}{\lab}{\week}
+\runningheader{\class}{\lab}{\week}
+\firstpagefooter{}{\thepage}{}
+\runningfooter{}{\thepage}{}
+
+\title{\class{} - \lab{}}
+\author{Caleb Liang}
+\date{\week}
+\maketitle
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Introduction Section
+
+%\section{Overview}
+
+
+%This homework consists of a few theory questions. The focus is on possible scenarios of execution for atomic statements.
+
+%All answers must be {\bf typed} and submitted as a single {\bf PDF}. The PDF must include your name and all questions must be clearly labeled. You do not have to repeat the question text, only label the questions clearly.
+
+%For all algorithm examples, lines that are not given numbers are considered starting conditions and not part of the algorithm. For example, if an algorithm has a local variable that starts at value $x=10$, this might not be given a line number. It is a started condition for the process.
+
+%All lines are assumed to be {\bf atomic statements}. Execution will never context switch in the middle of completing a numbered line.
+
+%When a question says {\bf Explain} that means you may give a essay style answer, you do not need a full proof.
+
+
+%\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\section{Questions}
+
+%This homework is worth \numpoints{} points.
+
+%Set up for Questions
+\begin{questions}
+\qformat{Question \thequestion{} : \totalpoints{} \points \hfill}
+
+
+\question
+
+Consider the following algorithm:
+
+\begin{center}
+\begin{tabular}{| l | c |}
+	\hline
+	\multicolumn{2}{| c |}{{\bf Algorithm Q1: Concurrent Locks}} \\ \hline
+	\multicolumn{2}{| c |}{Setup: Lock lk} \\ \hline
+	{\bf Thread P} & {\bf Thread Q} \\ \hline
+\makecell[l]{
+p1: lk.lock() \\
+p2: print("P") \\
+p3: lk.unlock()
+}
+	 & 
+\makecell[l]{
+q1: lk.lock() \\
+q2: print("Q") \\
+q3: lk.unlock()
+}
+	 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{parts}
+	\part[6] Explain what possible outputs this algorithm can print?
+
+	\vspace{1em}
+
+	The possible outputs this algorithm can print are "PQ" and "QP". If thread P executes first,
+	it will lock and cause thread Q to be on hold. Thread P will print out "P" and then unlock 
+	allowing Thread Q to run and print out "Q" creating the output "PQ". Same thing happens if
+	thread Q executes first, it locks, only letting "Q" to be printed out before unlocking which
+	allows "P" to be printed out afterwards, creating "PQ". And because of the shared single lock, 
+	these two scenarios are the only scenarios that can happen. 
+
+	\vspace{1em}
+
+	\part[6] Explain what can would if we removed the line \texttt{p3: lk.unlock()}. (make sure to 
+	state everything that can happen, not just one interleaving)
+
+	\vspace{1em}
+
+	The possible outputs this algorithm can print are "P" and "QP". If thread P executes first, it
+	will lock and cause thread Q to be on hold. Thread P will print out "P" and then Thread P will
+	end because the line \texttt{p3: lk.unlock()} was removed. This cause Thread Q to be on hold
+	indefinetly because the \texttt{lk} never unlocked which results in just "P". In the scenario
+	Thread Q executes first, it is normal, it locks, print out "Q", unlocks, which then allows 
+	Thread P to lock and print out "P" which results in "QP". These two are the only scenarios that
+	can happen. 
+
+	\vspace{1em}
+\end{parts}
+
+\newpage
+
+\question 
+
+Consider the following algorithm:
+
+\begin{center}
+\begin{tabular}{| l | c |}
+	\hline
+	\multicolumn{2}{| c |}{{\bf Algorithm Q2: Looping Locks}} \\ \hline
+	\multicolumn{2}{| c |}{Setup: Lock lk and Boolean B = False} \\ \hline
+	{\bf Thread P} & {\bf Thread Q} \\ \hline
+\makecell[lt]{
+p1: lk.lock() \\
+p2: B = True \\
+p3: lk.unlock()\\
+}
+	 & 
+\makecell[lt]{
+q1: lk.lock()\\
+q2: while not B\\
+q3: \hspace{3ex} print("*")\\
+q4: lk.unlock()
+}
+	 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{parts}
+	\part[6] What is the minimum number of "*" that can be printed? Explain Why.
+	
+	\vspace{1em}
+
+	The minimum number of "$*$" that can be printed out is 0 because if Thread P executes first, it 
+	locks causing Thread Q to be on hold until it unlocks, which allows Thread P to change the
+	boolean $B$ to True and causes Thread Q to not do anything since it will satisfy the condition 
+	of the while loop in Thread Q before it can even print out any "$*$". 	
+
+	\vspace{1em}
+
+	\part[6] What is the maximum number of "*" that can be printed? Explain Why.
+
+	\vspace{1em}
+
+	The maximum number of "$*$" that can be printed put is $\infty$ because if Thread Q executes
+	first, it locks and start an infinite loop printing out "$*$" since the only way to exit the 
+	loop is to change $B$ to True, but that will never happen since Thread P is on indefinite hold 
+	until \texttt{tl} unlocks which it can't since Thread Q is stuck in an infinite loop and will 
+	never reach that step in the thread. 
+
+	\vspace{1em}
+\end{parts}
+
+\newpage
+
+\question[16]
+
+We want to use a lock for something different. In this question, we will use it to send a {\bf signal}.
+
+You will start with the following algorithm that does not work correctly.
+
+
+\begin{center}
+\begin{tabular}{| l | c |}
+	\hline
+	\multicolumn{2}{| c |}{{\bf Algorithm Q3: Signaling}} \\ \hline
+	\multicolumn{2}{| c |}{Setup: Integer n = 0} \\ \hline
+	{\bf Thread P} & {\bf Thread Q} \\ \hline
+\makecell[lt]{
+p1: for i from 1 to 20 do \\
+p2: \hspace{3ex} temp = n \\
+p3: \hspace{3ex} n = temp + 1 \\
+}
+	 & 
+\makecell[lt]{
+q1: print(n)
+}
+	 \\ \hline
+\end{tabular}
+\end{center}
+
+Using {\bf one} lock ensure that line q1 always happens {\bf after} Thread P exits.  Thread P needs to somehow {\bf signal} Thread Q when it needs to run.
+
+Rules:
+
+\begin{itemize}
+	\item You may add {\bf one} lock, but no other variables
+	\item The code will be functionally sequential when you are done. (\lstinline{print(n)} will run when P finishes)
+\end{itemize}
+
+{\bf Hint:} You can call \lstinline{lk.lock()} in the setup phase before the threads start.
+
+\begin{center}
+\begin{tabular}{| l | c |}
+	\hline
+	\multicolumn{2}{| c |}{{\bf Algorithm Q3: Signaling}} \\ \hline
+	\multicolumn{2}{| c |}{Setup: Lock lk.lock() and Integer n = 0} \\ \hline
+	{\bf Thread P} & {\bf Thread Q} \\ \hline
+\makecell[lt]{
+p1: for i from 1 to 20 do \\
+p2: \hspace{3ex} temp = n \\
+p3: \hspace{3ex} n = temp + 1 \\
+p4: lk.unlock() \\
+}
+	 & 
+\makecell[lt]{
+q1: lk.lock() \\
+q2: print(n) \\
+q3: lk.unlock() \\
+}
+	 \\ \hline
+\end{tabular}
+\end{center}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% End of Document
+
+
+\end{questions}
+\end{document}

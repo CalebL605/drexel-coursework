@@ -1,0 +1,251 @@
+\documentclass[numbers=enddot,12pt,final,onecolumn,notitlepage]{scrartcl}%
+\usepackage{amsfonts}
+\usepackage[headsepline,footsepline,manualmark]{scrlayer-scrpage}
+\usepackage[all,cmtip]{xy}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{framed}
+\usepackage{comment}
+\usepackage{color}
+\usepackage{hyperref}
+\usepackage[sc]{mathpazo}
+\usepackage[T1]{fontenc}
+\usepackage{needspace}
+\usepackage{tabls}
+\usepackage{tikz}
+\usepackage{ytableau}
+\usepackage{skak}
+\usepackage{rotating}
+\usepackage{parskip}
+\usepackage[framemethod=tikz]{mdframed}
+%TCIDATA{OutputFilter=latex2.dll}
+%TCIDATA{Version=5.50.0.2960}
+%TCIDATA{LastRevised=Tuesday, January 09, 2024 07:35:57}
+%TCIDATA{SuppressPackageManagement}
+%TCIDATA{<META NAME="GraphicsSave" CONTENT="32">}
+%TCIDATA{<META NAME="SaveForMode" CONTENT="1">}
+%TCIDATA{BibliographyScheme=Manual}
+%BeginMSIPreambleData
+\providecommand{\U}[1]{\protect\rule{.1in}{.1in}}
+%EndMSIPreambleData
+\newcounter{exer}
+\theoremstyle{definition}
+\newtheorem{theo}{Theorem}[section]
+\newenvironment{theorem}[1][]
+{\begin{theo}[#1]\begin{leftbar}}
+{\end{leftbar}\end{theo}}
+\newtheorem{lem}[theo]{Lemma}
+\newenvironment{lemma}[1][]
+{\begin{lem}[#1]\begin{leftbar}}
+{\end{leftbar}\end{lem}}
+\newtheorem{prop}[theo]{Proposition}
+\newenvironment{proposition}[1][]
+{\begin{prop}[#1]\begin{leftbar}}
+{\end{leftbar}\end{prop}}
+\newtheorem{defi}[theo]{Definition}
+\newenvironment{definition}[1][]
+{\begin{defi}[#1]\begin{leftbar}}
+{\end{leftbar}\end{defi}}
+\newtheorem{remk}[theo]{Remark}
+\newenvironment{remark}[1][]
+{\begin{remk}[#1]\begin{leftbar}}
+{\end{leftbar}\end{remk}}
+\newtheorem{coro}[theo]{Corollary}
+\newenvironment{corollary}[1][]
+{\begin{coro}[#1]\begin{leftbar}}
+{\end{leftbar}\end{coro}}
+\newtheorem{conv}[theo]{Convention}
+\newenvironment{condition}[1][]
+{\begin{conv}[#1]\begin{leftbar}}
+{\end{leftbar}\end{conv}}
+\newtheorem{quest}[theo]{Question}
+\newenvironment{algorithm}[1][]
+{\begin{quest}[#1]\begin{leftbar}}
+{\end{leftbar}\end{quest}}
+\newtheorem{warn}[theo]{Warning}
+\newenvironment{conclusion}[1][]
+{\begin{warn}[#1]\begin{leftbar}}
+{\end{leftbar}\end{warn}}
+\newtheorem{conj}[theo]{Conjecture}
+\newenvironment{conjecture}[1][]
+{\begin{conj}[#1]\begin{leftbar}}
+{\end{leftbar}\end{conj}}
+\newtheorem{exam}[theo]{Example}
+\newenvironment{example}[1][]
+{\begin{exam}[#1]\begin{leftbar}}
+{\end{leftbar}\end{exam}}
+\newtheorem{exmp}[exer]{Exercise}
+\newenvironment{exercise}[1][]
+{\begin{exmp}[#1]\begin{leftbar}}
+{\end{leftbar}\end{exmp}}
+\newenvironment{statement}{\begin{quote}}{\end{quote}}
+\newenvironment{fns}{\begin{footnotesize}}{\end{footnotesize}}
+\iffalse
+\newenvironment{proof}[1][Proof]{\noindent\textbf{#1.} }{\ \rule{0.5em}{0.5em}}
+\fi
+\let\sumnonlimits\sum
+\let\prodnonlimits\prod
+\let\cupnonlimits\bigcup
+\let\capnonlimits\bigcap
+\renewcommand{\sum}{\sumnonlimits\limits}
+\renewcommand{\prod}{\prodnonlimits\limits}
+\renewcommand{\bigcup}{\cupnonlimits\limits}
+\renewcommand{\bigcap}{\capnonlimits\limits}
+\setlength\tablinesep{3pt}
+\setlength\arraylinesep{3pt}
+\setlength\extrarulesep{3pt}
+\voffset=0cm
+\hoffset=-0.7cm
+\setlength\textheight{22.5cm}
+\setlength\textwidth{15.5cm}
+\newenvironment{verlong}{}{}
+\newenvironment{vershort}{}{}
+\newenvironment{noncompile}{}{}
+\excludecomment{verlong}
+\includecomment{vershort}
+\excludecomment{noncompile}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\set}[1]{\left\{ #1 \right\}}
+\newcommand{\abs}[1]{\left| #1 \right|}
+\newcommand{\tup}[1]{\left( #1 \right)}
+\newcommand{\ive}[1]{\left[ #1 \right]}
+\newcommand{\underbrack}[2]{\underbrace{#1}_{\substack{#2}}}
+\newcommand{\are}{\ar@{-}}
+\newcommand{\arebi}[1][]{\ar@{<-}@/_/[#1] \ar@/^/[#1]}
+\ihead{Math 221 Winter 2024 (Darij Grinberg): homework set 4}
+\ohead{Page \thepage}
+\cfoot{}
+\begin{document}
+
+\begin{center}
+\textbf{Math 221 Winter 2024 (Darij Grinberg): Homework set 4}
+
+due date: Sunday 2024-02-18 at 11:59PM on gradescope (
+\url{https://www.gradescope.com/courses/684379} ).
+
+Please solve only \textbf{3 of the 6 exercises}.
+\end{center}
+
+\begin{exercise}
+\label{exe.24hw4.1}Let $p$ be a prime, and let $m\in\mathbb{N}$. Let $a$ and
+$b$ be two integers such that $p^{m}\mid ab$ and $p^{m}\nmid a$. Prove that
+$p\mid b$.
+\end{exercise}
+
+\begin{proof}
+    \textbf{Exercise 1.} 
+
+    Given that $p^{m} \mid ab$, we know there exists an integer $k$ such that 
+    $ab = p^{m} \cdot c$.
+
+    Given that $p^{m} \nmid a$, we can express this as $a = p^{l} \cdot d$ where 
+    $l$ is an integer less than $m$ and $d$ is an integer not divisible by $p$.
+
+    Now, substitute the expression for $a$ into $ab = p^{m} \cdot c$:
+    \[
+        (p^{l} \cdot d)b = p^{m} \cdot c
+    \]
+    \[
+        b = \dfrac{p^{m} \cdot c}{p^{l} \cdot d}
+    \]
+    \[
+        b = \dfrac{c}{d}p^{m-l}
+    \]
+
+    Since $l < m$, we know that $m - l > 0$. That implies that $p^{m-l}$ can be 
+    expressed as $p \cdot p^{m-l-1}$. 
+    
+    Therefore, we have shown that $p\mid b$.
+\end{proof}
+
+\bigskip
+
+\begin{exercise}
+Prove that $\gcd\left(  2n+3,\ 3n+4\right)  =1$ for each $n\in\mathbb{Z}$.
+\end{exercise}
+
+\begin{proof}
+    \textbf{Exercise 2.}
+
+    To prove that $\gcd\left(2n+3, 3n+4\right) = 1$ for each $n\in\mathbb{Z}$, 
+    we can use the Euclidean algorithm.
+    \begin{align*}
+        \gcd(2n+3, 3n+4) &= \gcd(2n+3, (3n+4) \% (2n+3)) \\
+        &= \gcd(2n+3, n+1) \\
+        &= \gcd(n+1, (2n+3) \% (n+1))  \\
+        &= \gcd(n+1, 1)  \\
+        &= \gcd(1, (n+1) \% 1)  \\
+        &= \gcd(1, 0) 
+    \end{align*}
+
+    By the proposition $\gcd(a, 0) = |a|$, we know that $\gcd(1, 0) = 1$.
+
+    Therefore, $\gcd\left(2n+3, 3n+4\right) = 1$ for each $n\in\mathbb{Z}$.
+\end{proof}
+
+\begin{exercise}
+Let $a\in\mathbb{Z}$ and $b\in\mathbb{Z}$ be nonzero integers. Let $\left(
+x,y\right)  $ be some Bezout pair for $\left(  a,b\right)  $.
+
+Let $g=\gcd\left(  a,b\right)  $. Let $a^{\prime}=a/g$ and $b^{\prime}=b/g$.
+
+Prove that each Bezout pair for $\left(  a,b\right)  $ can be written in the
+form $\left(  x+kb^{\prime},\ y-ka^{\prime}\right)  $ for some $k\in
+\mathbb{Z}$. \medskip
+
+[\textbf{Hint:} If $\left(  u,v\right)  $ is a Bezout pair for $\left(
+a,b\right)  $, then what is $\left(  u-x\right)  a-\left(  y-v\right)  b$ ?]
+\end{exercise}
+
+\begin{proof}
+    \textbf{Exercise 3.}
+
+    To prove that each Bezout pair for $(a, b)$ can be written in the form 
+    $(x+kb^{\prime},\ y-ka^{\prime})$ for some $k\in\mathbb{Z}$, lets first 
+    consider a Bezout pair $(u, v)$ for $(a, b)$.
+
+    Given that $(x, y)$ is a Bezout pair for $(a, b)$, we have:
+    \[
+        au + bv = ax + by = \gcd(a, b)
+    \]
+
+    Now, let's consider the expression $(u-x)a - (y-v)b$:
+    \[
+        (u-x)a - (y-v)b
+    \]
+    \[
+        ua - xa - yb + vb
+    \]
+    \[
+        (au+bv) - (ax + by)
+    \]
+    \[
+        \gcd(a, b) - \gcd(a, b)
+    \]
+
+    As we can see, $(u-x)a - (y-v)b$ equals to $0$.
+    
+    This time, let's consider the expression $((x+kb^{\prime})-x)a - (y-(y-ka^{\prime}))b$:
+    \[
+        (x+kb^{\prime}-x)a - (y-y+ka^{\prime})b
+    \]
+    \[
+        kab^{\prime} - ka^{\prime}b
+    \]
+    \[
+        \dfrac{kab}{\gcd(a, b)} - \dfrac{kab}{\gcd(a, b)}
+    \]
+
+    As we can see, $((x+kb^{\prime})-x)a - (y-(y-ka^{\prime}))b$ also equals to $0$.
+
+    Therefore, if $(u, v)$ is a Bezout pair for $(a, b)$, then $(x+kb^{\prime}, y-ka^{\prime})$
+    is also a Bezout pair for (a, b) for some $k\in\mathbb{Z}$. 
+
+\end{proof}
+
+\end{document}

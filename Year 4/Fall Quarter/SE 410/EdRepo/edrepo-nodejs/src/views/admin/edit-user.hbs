@@ -1,0 +1,117 @@
+<h1>Edit User: {{targetUser.firstName}} {{targetUser.lastName}}</h1>
+
+{{#if errors}}
+    <div class="alert alert-danger">
+        <ul class="mb-0">
+            {{#each errors}}
+                <li>{{msg}}</li>
+            {{/each}}
+        </ul>
+    </div>
+{{/if}}
+
+{{#if error}}
+    <div class="alert alert-danger">{{error}}</div>
+{{/if}}
+
+<div class="row">
+    <div class="col-md-8">
+        <form method="POST">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="firstName" class="form-label">First Name</label>
+                                <input type="text" class="form-control" id="firstName" name="firstName"
+                                       value="{{#if formData}}{{formData.firstName}}{{else}}{{targetUser.firstName}}{{/if}}" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="lastName" class="form-label">Last Name</label>
+                                <input type="text" class="form-control" id="lastName" name="lastName"
+                                       value="{{#if formData}}{{formData.lastName}}{{else}}{{targetUser.lastName}}{{/if}}" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" name="email"
+                               value="{{#if formData}}{{formData.email}}{{else}}{{targetUser.email}}{{/if}}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="permissions" class="form-label">Permissions</label>
+                        <select class="form-select" id="permissions" name="permissions">
+                            <option value="0" {{#eq (or formData.permissions targetUser.permissions) 0}}selected{{/eq}}>Viewer</option>
+                            <option value="1" {{#eq (or formData.permissions targetUser.permissions) 1}}selected{{/eq}}>Submitter</option>
+                            <option value="2" {{#eq (or formData.permissions targetUser.permissions) 2}}selected{{/eq}}>Editor</option>
+                            <option value="3" {{#eq (or formData.permissions targetUser.permissions) 3}}selected{{/eq}}>Admin</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="active" name="active" value="1"
+                                   {{#if formData}}{{#if formData.active}}checked{{/if}}{{else}}{{#if targetUser.active}}checked{{/if}}{{/if}}>
+                            <label class="form-check-label" for="active">
+                                Account Active
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+                <a href="/admin/users" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-1"></i>Back to Users
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save me-1"></i>Save Changes
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">User Information</h5>
+                <table class="table table-sm">
+                    <tbody>
+                        <tr>
+                            <td><strong>User ID:</strong></td>
+                            <td>{{targetUser.userID}}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Created:</strong></td>
+                            <td>{{formatDate targetUser.created}}</td>
+                        </tr>
+                        {{#if targetUser.lastLogin}}
+                            <tr>
+                                <td><strong>Last Login:</strong></td>
+                                <td>{{formatDate targetUser.lastLogin}}</td>
+                            </tr>
+                        {{/if}}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        {{#unless (eq targetUser.userID user.userID)}}
+            <div class="card mt-3">
+                <div class="card-body">
+                    <h5 class="card-title text-danger">Danger Zone</h5>
+                    <p class="text-muted small">Permanently delete this user account and all associated data.</p>
+                    <form method="POST" action="/admin/home/USER/delete" class="d-inline">
+                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete this user? This action cannot be undone.')">
+                            <i class="fas fa-trash me-1"></i>Delete User
+                        </button>
+                    </form>
+                </div>
+            </div>
+        {{/unless}}
+    </div>
+</div>

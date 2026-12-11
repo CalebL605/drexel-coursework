@@ -1,0 +1,238 @@
+\documentclass[12pt]{article}
+
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{fancyhdr}
+\usepackage{csquotes}
+
+\setlength{\headheight}{15pt}
+\addtolength{\topmargin}{-3pt}
+\pagestyle{fancy}
+\setlist[enumerate,1]{itemsep=1em, leftmargin=1em}
+\setlist[enumerate,2]{parsep=1em}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\lhead{Caleb Liang}
+\chead{Reading 04}
+\rhead{\today}
+
+\lfoot{CS 277}
+\cfoot{\thepage}
+\rfoot{Week 4}
+
+\begin{document}
+\begin{enumerate}
+
+\item Consider this function:
+\vspace{-10pt}
+\begin{verbatim}
+function log2(x: unsigned integer)
+    i <- 0
+    y <- 1
+    while y < x do
+        i <- i + 1   
+        y <- y * 2
+    return i
+\end{verbatim}
+
+\begin{enumerate}
+    \item Use induction to show that $y = 2^i$, after the $i^{\text{th}}$ iteration through the 
+    while loop.
+
+    \textbf{Base Case:} Before the loop starts, we initialize \( i = 0 \) and \( y = 1 \):  
+    \[ 
+    2^0 = 1 
+    \]
+    Since the statement is true, the base case holds.
+
+    \textbf{Inductive Hypothesis:} Assume that after \( k \) iterations, the invariant holds:  
+    \[
+    y = 2^k
+    \]
+
+    \textbf{Inductive Case:} In the next iteration, the loop updates \( y \) as follows:
+    \[
+    y \leftarrow y \times 2
+    \]
+    Substituting the inductive hypothesis \( y = 2^k \), we get:
+    \[
+    y = 2^k \times 2 = 2^{k+1}
+    \]
+    Thus, the invariant holds for \(k+1\). By induction, we conclude that after \(i\) iterations:
+    \[
+    y = 2^i
+    \]
+
+    \item Use this invariant to reason that the function returns $\lceil \lg x \rceil$.
+    
+    The while loop continues as long as \( y < x \). From our invariant, we have:
+    \[
+    y = 2^i
+    \]
+    The loop stops at the smallest \( i \) such that:
+    \[
+    2^i \geq x
+    \]
+    Taking the base-2 logarithm on both sides:
+    \[
+    i \geq \log_2 x
+    \]
+    Since \( i \) is an integer and must be the smallest value satisfying the condition, it 
+    follows that:
+    \[
+    i = \lceil \log_2 x \rceil = \lceil \lg x \rceil
+    \]
+    Thus, the function correctly returns \( \lceil \lg x \rceil \), for all \(x \ge 1\) .
+\end{enumerate}
+
+\item Show me that all numbers of the form $3n$ $(\forall n \ge 1)$ are elements of $S_1$, defined 
+above, by induction on $n$.
+
+\textbf{Base Case:} For \( n = 1 \), we need to show that \( 3 \cdot 1 = 3 \in S_1 \).  
+This follows directly from the definition of \( S_1 \), since \( 3 \in S_1 \) is given.
+
+\textbf{Inductive Hypothesis:} Assume that for some \( k \geq 1 \), we have:
+\[
+3k \in S_1.
+\]
+
+\textbf{Inductive Case:} We need to show that \( 3(k+1) \in S_1 \):
+\[
+3(k+1) \in S_1
+\]
+\[
+3k + 3 \in S_1.
+\]
+Since \( 3k \in S_1 \) by IH and \( 3 \in S_1 \) from the base case, the second definition of 
+\( S_1 \) shows that \( 3k + 3 \in S_1 \) is true. 
+
+Therefore we have shown that \( 3(k+1) \in S_1 \).
+
+\item Show that all binary trees with $n$ vertices have $height \ge \lg n$.
+
+\textbf{Base Case:} For \( n = 1 \) (a single-vertice tree), the height is \( 0 \).  
+\[ 
+0 \geq \lg 1
+\]
+Since the inequality holds, the base case is true.
+
+\textbf{Inductive Hypothesis:} Assume that for all binary trees with up to \( k \) vertices, the 
+height satisfies:
+\[
+\text{height} \geq \lg k.
+\]
+
+\textbf{Inductive Case:} Consider a binary tree with \( k+1 \) vertices.  
+Adding a new vertex to a binary tree can either increases its height if added to a new level of 
+the binary tree or not increase the height if added to an existing level with space for a vertex.
+
+Therefore, the height for a balanced tree with the number of vertices $k$ follows this pattern:
+\[
+k \leq 2^{h+1} - 1.
+\]
+Solving for height \( h \), we get:
+\[
+k + 1 \leq 2^{h+1}
+\]
+\[
+\lg(k + 1) \leq h + 1
+\]
+\[
+h \geq \lg (k+1) - 1.
+\]
+Since we add a vertice, \( k+1 \) stays within the bound, ensuring:
+\[
+h \geq \lg k.
+\]
+Thus, the inequality \( \text{height} \geq \lg n \) holds.
+
+\item Show that, for any full binary tree (BOT), the number of leaves $L$ is one more than the 
+number of internal vertices $I$.
+
+\textbf{Base Case:}  
+The simplest full binary tree consists of a single vertice, which is a leaf. In this case, we have:
+\[
+L = 1, \quad I = 0.
+\]
+Since \( 1 = 0 + 1 \), the statement holds.
+
+\textbf{Inductive Hypothesis:}  
+Assume that for any full binary tree with \( I \) internal vertices, the number of leaves satisfies:
+\[
+L = I + 1.
+\]
+
+\textbf{Inductive Case:}  
+Consider a larger full binary tree, which is formed by taking a root vertice and attaching two full 
+binary subtrees as its left and right children. Let the left subtree have \( I_1 \) internal 
+vertices and \( L_1 \) leaves, and the right subtree have \( I_2 \) internal vertices and \( L_2 \) 
+leaves. By the inductive hypothesis, we have:
+\[
+L_1 = I_1 + 1, \quad L_2 = I_2 + 1.
+\]
+
+The total number of internal vertices in the new tree is:
+\[
+I = I_1 + I_2 + 1.
+\]
+The total number of leaves is:
+\[
+L = L_1 + L_2.
+\]
+Substituting \( L_1 = I_1 + 1 \) and \( L_2 = I_2 + 1 \), we get:
+\[
+L = (I_1 + 1) + (I_2 + 1) = I_1 + I_2 + 2.
+\]
+Since \( I = I_1 + I_2 + 1 \), we conclude:
+\[
+L = I + 1.
+\]
+Thus, the property holds for any full binary tree.
+
+\item In classes we showed that the number of vertices $V$ in a binary tree is one more than the 
+number of edges $E$. Show this assertion holds true for more general $m$-ary trees. (Hint: This is 
+not induction over $m$. Take $m$ to be some arbitrary constant, and induct over the height of the 
+tree, as usual.)
+
+\textbf{Base Case:}  
+For a tree of height \( h = 0 \) (a single root vertice with no edges), we have:
+\[
+V = 1, \quad E = 0.
+\]
+Since \( 1 = 0 + 1 \), the assertion holds.
+
+\textbf{Inductive Hypothesis:}  
+Assume that for all \( m \)-ary trees of height \( h \), the relation holds:
+\[
+V = E + 1.
+\]
+
+\textbf{Inductive Case:}  
+Consider an \( m \)-ary tree of height \( h+1 \). This tree consists of a root vertice connected to \( k \) subtrees (where \( 0 \leq k \leq m \)), each of which is an \( m \)-ary tree of height at most \( h \). Let \( V_i \) and \( E_i \) denote the number of vertices and edges in the \( i \)-th subtree, respectively. By the inductive hypothesis, we have:
+\[
+V_i = E_i + 1 \quad \text{for each subtree } i.
+\]
+
+The total number of vertices in the new tree is:
+\[
+V = 1 + \sum_{i=1}^{k} V_i.
+\]
+The total number of edges consists of the edges within each subtree plus the \( k \) edges connecting the root to its subtrees:
+\[
+E = k + \sum_{i=1}^{k} E_i.
+\]
+
+Substituting \( V_i = E_i + 1 \), we obtain:
+\[
+V = 1 + \sum_{i=1}^{k} (E_i + 1) = 1 + \sum_{i=1}^{k} E_i + k.
+\]
+
+Since \( E = k + \sum_{i=1}^{k} E_i \), we conclude:
+\[
+V = E + 1.
+\]
+
+\end{enumerate}
+\end{document}
